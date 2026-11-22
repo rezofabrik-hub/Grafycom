@@ -35,6 +35,35 @@ MAIL = "contact@grafycom.fr"
 TEL = "07 82 92 19 81"
 TEL_URI = "+33782921981"
 
+# Les coordonnées publiées dans les données structurées.
+#
+# CE SONT CELLES DU CENTRE DE PERPIGNAN, ET CE N'EST PAS UNE APPROXIMATION
+# PARESSEUSE. Sandra travaille à domicile. Une latitude et une longitude à la
+# précision d'une maison, c'est son adresse écrite autrement : un clic sur une
+# carte et on est devant chez elle. La règle est qu'elle ne sort pas, et elle
+# ne sort pas davantage sous forme de nombres.
+#
+# Ces coordonnées ne disent donc rien de plus que l'adresse déjà publiée juste
+# à côté — « Perpignan, 66000 », sans rue. Même précision, même information.
+# C'est la seule raison pour laquelle on peut les écrire.
+#
+# Ce ne sont pas non plus celles de la fiche Google, qui pointe sur le
+# barycentre de la zone d'intervention, à 37 km à l'ouest du centre : c'est
+# précisément ce qui avait rendu la fiche introuvable dans les mesures
+# d'octobre. Recopier cette position ici reviendrait à l'amplifier.
+#
+# Le nœud s'ajoute partout où un bloc décrit L'ENTREPRISE. Jamais sur le nœud
+# Person de la page « à propos » : situer une personne et situer un studio ne
+# sont pas le même geste.
+# Le point retenu est celui de la mairie, relevé le 22 novembre 2026 sur
+# geo.api.gouv.fr (commune 66136) plutôt qu'écrit de mémoire :
+#   mairie   42.6994 / 2.8947      <- retenu
+#   centroïde de la commune        42.699 / 2.9045
+# Les deux conviendraient à cette échelle ; la mairie a l'avantage d'être
+# le point que les annuaires et les cartes désignent comme « Perpignan ».
+GEO_JSONLD = ('"geo": { "@type": "GeoCoordinates", '
+              '"latitude": 42.6994, "longitude": 2.8947 }')
+
 # Pendant les travaux, la racine sert la page de chantier et le vrai site
 # vit dans accueil.html. À l'ouverture, la page d'accueil reprend sa place
 # à la racine. Une seule constante gouverne les deux cas : la navigation,

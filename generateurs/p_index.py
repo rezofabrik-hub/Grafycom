@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from gen import page, appel, ACCUEIL
+from gen import page, appel, ACCUEIL, GEO_JSONLD
 
 JSONLD = """{
   "@context": "https://schema.org",
@@ -13,6 +13,7 @@ JSONLD = """{
   "founder": { "@type": "Person", "name": "Sandra", "jobTitle": "Infographiste et chef de projet" },
   "priceRange": "€€",
   "address": { "@type": "PostalAddress", "addressLocality": "Perpignan", "postalCode": "66000", "addressRegion": "Pyrénées-Orientales", "addressCountry": "FR" },
+""" + "  " + GEO_JSONLD + """,
   "areaServed": [ "Perpignan", "Pyrénées-Orientales", "Occitanie", "France" ],
   "email": "contact@grafycom.fr",
   "knowsLanguage": [ "fr", "es" ],

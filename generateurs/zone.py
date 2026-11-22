@@ -6,7 +6,7 @@ nommer les petites communes : une page par village de 40 habitants serait une
 page satellite, une liste sur une page utile n'en est pas une.
 """
 import json, pathlib, html
-from gen import page, appel, TEL, TEL_URI
+from gen import page, appel, TEL, TEL_URI, GEO_JSONLD
 
 com = json.load(open(pathlib.Path(__file__).resolve().parent / "communes66.json", encoding="utf-8"))
 com = sorted([c["nom"] for c in com])
@@ -138,6 +138,7 @@ JSONLD = """{
   "url": "https://grafycom.fr/zone-intervention.html",
   "telephone": "+33782921981",
   "address": { "@type": "PostalAddress", "addressLocality": "Perpignan", "postalCode": "66000", "addressCountry": "FR" },
+""" + "  " + GEO_JSONLD + """,
   "areaServed": { "@type": "AdministrativeArea", "name": "Pyrénées-Orientales" },
   "knowsLanguage": [ "fr", "es" ]
 }"""

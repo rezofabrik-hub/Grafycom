@@ -29,14 +29,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from gen import page, appel, TEL, TEL_URI, MAIL          # noqa: E402
+from gen import page, appel, TEL, TEL_URI, MAIL, GEO_JSONLD   # noqa: E402
 from p_locales import GABARIT, carte, bloc_secteur                     # noqa: E402
 
 
 def jsonld_pays(nom, slug, communes):
     lieux = ",\n    ".join(
         '{ "@type": "Place", "name": "%s" }' % c for c in communes)
-    return """{
+    return ("""{
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Grafycom — graphiste en %s",
@@ -46,6 +46,7 @@ def jsonld_pays(nom, slug, communes):
   "email": "%s",
   "slogan": "L'image qui vous ressemble",
   "address": { "@type": "PostalAddress", "addressLocality": "Perpignan", "postalCode": "66000", "addressRegion": "Pyrénées-Orientales", "addressCountry": "FR" },
+""" + "  " + GEO_JSONLD + """,
   "areaServed": {
     "@type": "AdministrativeArea",
     "name": "%s",
@@ -55,7 +56,7 @@ def jsonld_pays(nom, slug, communes):
     ]
   },
   "knowsLanguage": [ "fr", "es", "ca" ]
-}""" % (nom, nom, slug, MAIL, nom, lieux)
+}""")  % (nom, nom, slug, MAIL, nom, lieux)
 
 
 def pays(slug, nom, avec_article, communes, eyebrow, h1a, h1b, chapeau,

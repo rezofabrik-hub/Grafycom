@@ -8,7 +8,7 @@ quasi identiques déclinées partout sont traitées par Google comme des
 peu de pages qui disent chacune quelque chose de vrai sur le territoire
 qu'elles visent — zone-intervention.html couvre le reste en une page.
 """
-from gen import page, appel, TEL, TEL_URI, MAIL
+from gen import page, appel, TEL, TEL_URI, MAIL, GEO_JSONLD
 
 GABARIT = """
 <section class="heros">
@@ -169,7 +169,7 @@ def carte(picto, icone, titre, texte):
             '<h3>%s</h3><p>%s</p></article>' % (picto, icone, titre, texte))
 
 def jsonld(ville, cp, slug):
-    return """{
+    return ("""{
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "name": "Grafycom — infographiste à %s",
@@ -179,9 +179,10 @@ def jsonld(ville, cp, slug):
   "email": "%s",
   "slogan": "L'image qui vous ressemble",
   "address": { "@type": "PostalAddress", "addressLocality": "Perpignan", "postalCode": "66000", "addressRegion": "Pyrénées-Orientales", "addressCountry": "FR" },
+""" + "  " + GEO_JSONLD + """,
   "areaServed": { "@type": "City", "name": "%s", "postalCode": "%s" },
   "knowsLanguage": [ "fr", "es" ]
-}""" % (ville, ville, cp, slug, MAIL, ville, cp)
+}""")  % (ville, ville, cp, slug, MAIL, ville, cp)
 
 def locale(slug, ville, cp, eyebrow, h1a, h1b, chapeau, particularites, cartes,
            a_ville, deplacement, voisines, title, desc):
