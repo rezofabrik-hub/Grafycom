@@ -31,6 +31,33 @@ ENVOI_FORMULAIRE = "/api/contact"
 GOOGLE_VERIF = ""
 # La racine du dépôt : le dossier qui contient celui-ci.
 OUT = str(pathlib.Path(__file__).resolve().parent.parent)
+# L'ICONE DU SITE — comment elle est fabriquee, et pourquoi pas le logo.
+#
+# Jusqu'au 29 novembre 2026, l'icone etait le logo carre : un JPEG de
+# 2000x2000 pesant 211 ko, telecharge a chaque page pour dessiner un carre
+# de 16 pixels dans l'onglet. Un quart du poids de l'accueil pour ca.
+# Et /favicon.ico, que les navigateurs demandent d'office, renvoyait la
+# page 404 — 4 ko de HTML servis a la place d'une image.
+#
+# Le logo ne se contente pas d'etre lourd : il ne survit pas a la
+# reduction. A 16 px, l'aquarelle et le colibri a l'encre fine se
+# melangent en une tache. L'icone est donc un RECADRAGE sur l'oiseau,
+# devise exclue, avec l'encre legerement epaissie pour qu'elle tienne en
+# petit. A 32 px le colibri se lit encore ; a 16 px il reste une forme
+# sombre sur une tache coloree, ce qu'aucun logo ne depasse a cette
+# taille.
+#
+# Refabrication a l'identique, depuis assets/img/logo-grafycom-carre.jpg :
+#   convert logo-grafycom-carre.jpg -crop 1160x1160+400+280 +repage \
+#           -resize 512x512 -morphology Erode Octagon:1 master.png
+#   for n in 16 32 96 180; do
+#     convert master.png -resize ${n}x${n} -unsharp 0x1+0.7+0 -strip $n.png
+#     pngquant --force --quality 70-95 --output q$n.png $n.png
+#   done
+#   convert 16.png 32.png -strip favicon.ico
+#
+# Les adresses ne doivent plus changer : Google demande une URL d'icone
+# stable, et met plusieurs semaines a en reprendre une nouvelle.
 MAIL = "contact@grafycom.fr"
 TEL = "07 82 92 19 81"
 TEL_URI = "+33782921981"
@@ -119,7 +146,9 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:image" content="{ogimage}">
 <meta name="twitter:card" content="summary_large_image">{ogdate}
 
-<link rel="icon" href="assets/img/logo-grafycom-carre.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
