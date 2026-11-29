@@ -17,7 +17,7 @@ locale("graphiste-thuir.html", "Thuir", "66300",
  "à Thuir",
  "Thuir est à vingt minutes de Perpignan. Pour un domaine, la visite au chai est utile&nbsp;: on voit les bouteilles, les contenants, ce qui se vend et ce qui reste en rayon.",
  "Castelnou, Camélas, Llupia, Ponteilla, Trouillas, Terrats, Fourques, Sainte-Colombe-de-la-Commanderie",
- "Graphiste à Thuir — Grafycom",
+ "Graphiste à Thuir — Étiquettes de vin | Grafycom",
  "Graphiste à Thuir (66300) : étiquettes de vin, identité de domaine et signalétique de caveau. Devis gratuit, déplacement depuis Perpignan.")
 
 locale("graphiste-prades.html", "Prades", "66500",
@@ -36,5 +36,5 @@ locale("graphiste-prades.html", "Prades", "66500",
  "à Prades",
  "Prades est à quarante minutes de Perpignan. Le déplacement se justifie pour un premier rendez-vous ou un relevé sur place&nbsp;; pour le reste, la visio fait parfaitement l'affaire.",
  "Ria-Sirach, Codalet, Catllar, Molitg-les-Bains, Vinça, Villefranche-de-Conflent, Eus, Los Masos",
- "Graphiste à Prades — Grafycom",
+ "Graphiste à Prades — Affiches & programmes | Grafycom",
  "Graphiste à Prades (66500) : affiches, programmes, étiquettes et identité visuelle pour le Conflent. Devis gratuit, déplacement depuis Perpignan.")

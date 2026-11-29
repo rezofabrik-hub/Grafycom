@@ -83,4 +83,31 @@ if [ -n "$inconnus" ]; then
   exit 1
 fi
 
+# Deuxieme garde-fou : une page indexable absente du sitemap.
+#
+# Il est arrive. actualites.html est restee des semaines hors du sitemap
+# alors qu'elle etait en « index, follow » et liee depuis 48 pages : le
+# sitemap se tient a la main, sauf le bloc du blog, et personne n'y a
+# pense. Google ne refuse pas ces pages, il met simplement beaucoup plus
+# longtemps a les trouver.
+#
+# Le controle porte sur dist/, donc sur ce qui part vraiment en ligne, et
+# il ignore ce qui n'a rien a y faire : les pages en noindex (mentions,
+# CGV, confidentialite, merci, boutique, signature), la page 404 qui n'est
+# servie que sur erreur, et le fichier de verification Google, une ligne
+# de texte sans en-tete.
+oubliees=$(cd dist && for f in *.html; do
+  case "$f" in 404.html|google*.html) continue ;; esac
+  grep -q 'name="robots" content="noindex' "$f" && continue
+  if [ "$f" = "index.html" ]; then a="https://grafycom.fr/"; else a="https://grafycom.fr/$f"; fi
+  grep -qF "<loc>$a</loc>" sitemap.xml || echo "$f"
+done)
+
+if [ -n "$oubliees" ]; then
+  echo "ERREUR : page indexable absente de sitemap.xml, publication annulee." >&2
+  echo "Ajoutez-la au sitemap, ou passez-la en noindex si c'est voulu :" >&2
+  echo "$oubliees" >&2
+  exit 1
+fi
+
 echo "dist/ construit : $(find dist -type f | wc -l | tr -d ' ') fichiers."

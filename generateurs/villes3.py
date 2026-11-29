@@ -36,5 +36,5 @@ locale("graphiste-elne.html", "Elne", "66200",
  "à Elne",
  "Elne est à quinze minutes de Perpignan. Pour un producteur, une visite sur l'exploitation vaut toujours mieux qu'une description au téléphone&nbsp;: on voit le produit, le conditionnement, et ce qui le distingue.",
  "Saint-Cyprien, Argelès-sur-Mer, Latour-Bas-Elne, Ortaffa, Palau-del-Vidre, Alénya, Bages",
- "Graphiste à Elne — Grafycom",
+ "Graphiste à Elne — Étiquettes & enseignes | Grafycom",
  "Graphiste à Elne (66200) : étiquettes de producteur, panneaux, enseignes et identité visuelle. Devis gratuit, déplacement depuis Perpignan.")

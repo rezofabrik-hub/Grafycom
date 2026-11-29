@@ -72,7 +72,7 @@ locale(
  "au Soler",
  "Le Soler est à un quart d'heure de Perpignan par la RN116. Pour une signalétique de bord de route, le déplacement est indispensable&nbsp;: il faut voir d'où arrive le véhicule, à quelle vitesse, et où le regard se pose réellement.",
  "Baho, Pézilla-la-Rivière, Villeneuve-de-la-Rivière, Toulouges, Saint-Féliu-d'Avall, Canohès&nbsp;— la vallée de la Têt et le Ribéral.",
- "Graphiste au Soler — Grafycom",
+ "Graphiste au Soler — Vente directe & enseignes | Grafycom",
  "Graphiste au Soler (66270) : panneaux de vente directe, supports de marché et identité de commerce. Devis gratuit.")
 
 # ------------------------------------------------------------------- CLAIRA
@@ -95,7 +95,7 @@ locale(
  "à Claira",
  "Claira est à un quart d'heure de Perpignan. Pour une exploitation, la visite vaut le déplacement&nbsp;: voir les cultures, le local de conditionnement et la façon dont les produits partent donne de meilleures idées qu'une conversation téléphonique.",
  "Saint-Laurent-de-la-Salanque, Torreilles, Pia, Bompas, Le Barcarès, Rivesaltes&nbsp;— toute la Salanque.",
- "Graphiste à Claira — Grafycom",
+ "Graphiste à Claira — Étiquettes de maraîcher | Grafycom",
  "Graphiste à Claira (66530) : identité de maraîcher, supports de circuit court et enseignes de zone commerciale. Devis gratuit.")
 
 # -------------------------------------------------------- SALSES-LE-CHÂTEAU
@@ -142,7 +142,7 @@ locale(
  "à Baho",
  "Baho est à dix minutes de Perpignan. Pour une activité sans local, le déplacement est rarement nécessaire&nbsp;: un échange en visio suffit à cadrer le projet, et les épreuves se valident en ligne.",
  "Le Soler, Saint-Estève, Villeneuve-de-la-Rivière, Pézilla-la-Rivière, Peyrestortes&nbsp;— le Ribéral et la couronne ouest de Perpignan.",
- "Graphiste à Baho — Grafycom",
+ "Graphiste à Baho — Logo & cartes de visite | Grafycom",
  "Graphiste à Baho (66540) : identité visuelle, cartes de visite et papeterie pour indépendants et entreprises sans vitrine.")
 
 # ------------------------------------------------------------- PEYRESTORTES
