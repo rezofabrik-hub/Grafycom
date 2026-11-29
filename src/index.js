@@ -376,6 +376,32 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/contact") return contact(request, env);
 
+    /* Adresses courtes, pour le papier.
+     *
+     * La lettre envoyee aux entreprises qui viennent de s'immatriculer
+     * renvoyait a grafycom.fr, c'est-a-dire a l'accueil, alors que le
+     * site porte une page ecrite exactement pour son lecteur. Elle y
+     * renvoie desormais - mais une adresse recopiee a la main depuis
+     * une feuille de papier doit tenir en un mot, pas en
+     * « ouverture-commerce-66.html ».
+     *
+     * 301 et non 302 : la cible est une page de fond, et la canonique
+     * qu'elle declare empeche Google de compter deux adresses.
+     *
+     * Toute entree ajoutee ici doit l'etre aussi dans run_worker_first
+     * de wrangler.toml, sans quoi la requete part au stockage d'assets
+     * et recoit la page 404 sans jamais atteindre ce code. */
+    const COURTES = {
+      "/ouverture": "/ouverture-commerce-66.html",
+    };
+    // En minuscules : l'adresse est recopiee depuis une feuille de papier,
+    // et « /Ouverture » en debut de phrase est une faute previsible. Trouve
+    // par le test, pas a la lecture.
+    const courte = COURTES[url.pathname.toLowerCase().replace(/\/+$/, "") || "/"];
+    if (courte) {
+      return Response.redirect(new URL(courte, url).toString(), 301);
+    }
+
     // Le back-office. La page n'est pas un fichier du site : elle
     // n'existe que servie ici, apres verification. Un fichier dans
     // dist/ serait accessible a tous, garde ou pas.

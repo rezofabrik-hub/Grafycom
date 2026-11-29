@@ -113,6 +113,39 @@ BODY = """
   </div>
 </section>
 
+<!-- Quatre portes, par situation et non par prestation.
+     Ces quatre pages existaient depuis octobre et n'etaient atteignables
+     que par le pied de page : un visiteur qui vient d'immatriculer son
+     entreprise arrivait sur l'accueil et ne voyait rien qui lui parle.
+     C'est aussi la page ou atterrit le lecteur de la lettre de
+     prospection, qui est par definition dans la premiere situation. -->
+<section>
+  <div class="conteneur centre">
+    <span class="eyebrow">Où en êtes-vous</span>
+    <h2>Par où commencer, selon votre situation</h2>
+    <div class="trait"></div>
+    <p class="chapeau">Quatre pages qui répondent avant le premier échange&nbsp;: l'ordre des étapes, les délais réels, ce qui coûte cher à rattraper. À lire sans rien demander et sans laisser son adresse.</p>
+  </div>
+  <div class="conteneur grille g4" style="margin-top:46px">
+    <a class="carte carte-creme" href="ouverture-commerce-66.html" style="text-decoration:none">
+      <div class="picto p-corail"><i class="fa-solid fa-key" aria-hidden="true"></i></div>
+      <h3>Vous ouvrez un local</h3>
+      <p>Dans quel ordre préparer logo, enseigne et vitrine, les délais réels, et l'autorisation de mairie que tout le monde découvre trop tard.</p></a>
+    <a class="carte carte-creme" href="logo-auto-entrepreneur.html" style="text-decoration:none">
+      <div class="picto p-bleu"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+      <h3>Vous vous lancez seul</h3>
+      <p>Ce dont vous avez besoin le premier mois, ce qui peut attendre, et les deux erreurs qu'on ne rattrape pas.</p></a>
+    <a class="carte carte-creme" href="refaire-son-image.html" style="text-decoration:none">
+      <div class="picto p-violet"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div>
+      <h3>Votre image a vieilli</h3>
+      <p>Les signes qui ne trompent pas, et comment reprendre une identité de dix ans sans perdre ce que vos clients reconnaissent déjà.</p></a>
+    <a class="carte carte-creme" href="prix-logo-identite-visuelle.html" style="text-decoration:none">
+      <div class="picto p-orange"><i class="fa-solid fa-euro-sign" aria-hidden="true"></i></div>
+      <h3>Vous cherchez un prix</h3>
+      <p>Pourquoi un logo va de 5&nbsp;€ à plusieurs milliers, ce que vous achetez réellement, et les trois lignes à chercher sur un devis.</p></a>
+  </div>
+</section>
+
 <section class="fond-sable">
   <div class="conteneur centre">
     <span class="eyebrow">Je ne travaille pas seule</span>

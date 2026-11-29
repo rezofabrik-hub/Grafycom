@@ -125,6 +125,10 @@ GABARIT = """<article class="lettre">
   <p>Les premières semaines sont le bon moment pour y penser&nbsp;: une
   identité posée au départ coûte moins cher qu'une identité refaite deux ans
   plus tard, quand les flyers sont imprimés et l'enseigne vissée.</p>
+  <p>Sans rien me demander, vous trouverez sur <strong>%(site)s/ouverture</strong>
+  l'ordre dans lequel préparer logo, enseigne et vitrine, les délais réels de
+  chaque étape, et l'autorisation de mairie qu'on découvre souvent trop
+  tard.</p>
   <p>Si le sujet vous intéresse, je vous offre un premier échange, sans
   engagement&nbsp;: trente minutes pour comprendre votre métier et vous dire
   ce qui me semble utile — ou inutile.</p>
