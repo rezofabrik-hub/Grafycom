@@ -315,7 +315,7 @@ cible(
     """ + demarches() + """
 
     <h2>Du fichier à la pose</h2>
-    <p>Je conçois le visuel et je prépare le fichier aux normes du fabricant. Si vous le souhaitez, je consulte les enseignistes et poseurs avec qui je travaille dans la région, je compare les devis, je vérifie le bon à tirer et je contrôle la conformité à la réception. Vous gardez un seul interlocuteur du premier crayonné à la pose — et si vous avez déjà votre poseur, les fichiers sont prévus pour qu'il travaille avec.</p>
+    <p>Je conçois le visuel et je prépare le fichier aux normes du fabricant. Si vous le souhaitez, je consulte les enseignistes et poseurs avec qui je travaille dans la région, je compare les devis, je vérifie le bon à tirer et je contrôle la conformité à la réception. Vous gardez un seul interlocuteur du premier crayonné à la pose — et si vous avez déjà votre poseur, les fichiers sont prévus pour qu'il travaille avec. <strong>L'enseigniste vous facture son travail directement, au devis qu'il vous remet&nbsp;; je facture le mien.</strong> Un seul interlocuteur, deux devis que vous lisez séparément.</p>
 
     <h2>Des façades, et ce qui les accompagne</h2>
     <p><strong>Le Cayrou</strong>, restaurant : enseigne lumineuse de façade, un trait simple qui tient de nuit. <strong>Ô Fait Maison</strong> : enseigne de devanture et décoration intérieure conçues ensemble. Et <strong>Cap Loisirs</strong> : l'affiche tarifaire des activités, qui relève de la même exigence — être lue de loin, en passant.</p>
@@ -325,6 +325,11 @@ cible(
    "Quatre à six semaines sont courantes pour un caisson ou des lettres découpées, fabrication et pose comprises. Il faut y ajouter le délai d'instruction de l'autorisation préalable quand elle est nécessaire."),
   ("Mon logo actuel peut-il servir d'enseigne&nbsp;?",
    "Pas toujours tel quel. Un logo conçu pour un écran a souvent des détails trop fins, des dégradés ou des contre-formes qui disparaissent en découpe. On adapte — ou on en profite pour le remettre au net."),
+  ("Qui me facture l'enseigne&nbsp;?",
+   "L'enseigniste, directement. C'est lui qui fabrique et qui pose&nbsp;: le caisson, "
+   "les lettres ou l'adhésif vous sont facturés par lui, au devis qu'il vous a remis. "
+   "De mon côté je facture la conception et le suivi du chantier. Deux métiers, deux "
+   "factures — et vous voyez ce que coûte chaque chose."),
   ("Qui s'occupe de l'autorisation&nbsp;?",
    "La demande est au nom de l'exploitant ou du propriétaire, donc vous. Je fournis les pièces graphiques du dossier : plan coté et insertion sur photo. Beaucoup d'enseignistes accompagnent aussi la démarche."),
   ("Faut-il forcément une enseigne lumineuse&nbsp;?",
