@@ -34,7 +34,18 @@ html_handling = "none"
 # repond 404. Le back-office ne serait jamais appele - ni sa garde.
 # /ouverture est une adresse courte imprimee sur les lettres de
 # prospection : elle doit passer par le code, qui la redirige.
-run_worker_first = [ "/api/*", "/", "/admin", "/admin/*", "/ouverture" ]
+#
+# L'etoile n'est pas une coquetterie. Cette liste decide si le Worker est
+# APPELE ; le code qui suit ne decide que de ce qu'il repond. Avec le seul
+# motif « /ouverture », une barre finale ou une majuscule n'atteignaient
+# jamais le code : la requete partait au stockage d'assets et recevait la
+# page 404 — alors meme que le code, teste a part, les traitait tres bien.
+# Mesure faite en ligne, pas supposee.
+#
+# Les motifs distinguent la casse, d'ou la seconde entree : « /Ouverture »
+# est la faute previsible d'une adresse recopiee depuis du papier.
+run_worker_first = [ "/api/*", "/", "/admin", "/admin/*",
+                     "/ouverture*", "/Ouverture*" ]
 
 # ---------------------------------------------------------------------
 # Envoi du formulaire de contact.
