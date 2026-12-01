@@ -60,7 +60,25 @@ A_RELIRE = {"16": ("Le compte à rebours de Noël. L'accroche « vous êtes déj
 #   24 — « Non, pas en janvier » : programmee en janvier, elle se contredit
 URGENTES = ["21"]
 TARDIVE = "24"                          # au dernier creneau de decembre
+# LES QUATRE REALISATIONS NE SONT PAS PRETES, et c'est la decouverte qui a
+# reordonne tout ce fichier. Leurs planches se generent, mais a moitie
+# vides : cinq planches sur sept pour BIG FOOD n'ont qu'un titre sur un
+# fond nu, parce que le logo du client est un fichier que le depot n'a pas.
+# Verifie en les regardant, pas en lisant l'avertissement du generateur.
+#
+# Elles restent les meilleures publications du lot. Elles passent donc en
+# fin de liste, pas a la poubelle : le jour ou les fichiers sont deposes,
+# une commande les reconstruit.
 REALISATIONS = ["25", "26", "27", "28"] # BIG FOOD, KRUSTY, SWEET DREAM, Solaire 66
+EN_ATTENTE = {
+    "25": ["clients/big-food.png", "clients/big-food-2lignes.png"],
+    "26": ["clients/krusty.png", "clients/krusty-depliant.png"],
+    "27": ["clients/sweet-dream.png", "clients/sweet-dream-2lignes.png",
+           "clients/sweet-dream-depliant.png"],
+    "28": ["clients/solaire-66-logo.png", "clients/solaire-66-logo-mono-bleu.png",
+           "clients/solaire-66-logo-mono-blanc.png", "clients/solaire-66-carte-recto.png",
+           "clients/solaire-66-carte-verso.png", "clients/solaire-66-panneau.png"],
+}
 
 # On ne publie pas en B2B le reveillon ni le jour de l'an. Le creneau n'est
 # pas supprime, il glisse au suivant — la regle que decaler.py applique deja.
@@ -122,8 +140,8 @@ def main():
     pris = (set(URGENTES) | set(REALISATIONS) | set(ECARTEES)
             | set(A_RELIRE) | {TARDIVE})
     retenues = ([tous[n] for n in URGENTES if n in tous]
-                + [tous[n] for n in REALISATIONS if n in tous]
-                + [b for n, b in tous.items() if n not in pris])
+                + [b for n, b in tous.items() if n not in pris]
+                + [tous[n] for n in REALISATIONS if n in tous])
     quand = dates(depart, len(retenues) + 1)
 
     # « Non, pas en janvier » doit tomber en décembre, et le plus tard
@@ -151,7 +169,18 @@ def main():
     L += ["", "## À relire avant de programmer", ""]
     for n, pourquoi in A_RELIRE.items():
         L.append("- **n° %s** — %s" % (n, pourquoi))
-    L += ["", "## Le calendrier", "",
+    L += ["", "## Ce qu'il manque pour les quatre réalisations", "",
+          "Leurs planches se génèrent, mais **à moitié vides** : le titre est là,",
+          "le travail du client manque. Ce sont tes propres fichiers — dépose-les",
+          "dans `reseaux/visuels/sources/`, puis une seule commande reconstruit",
+          "tout :", "", "```", "python3 reseaux/visuels.py --tout", "```", ""]
+    for n in REALISATIONS:
+        if n in tous and n in EN_ATTENTE:
+            L.append("- **n° %s** — %s" % (n, ", ".join("`%s`" % f for f in EN_ATTENTE[n])))
+    L += ["", "Tant qu'ils ne sont pas là, ces quatre-là restent en fin de",
+          "calendrier. Déposés, elles peuvent remonter où tu veux : ce sont les",
+          "meilleures publications du lot.", "",
+          "## Le calendrier", "",
           "| Date | Heure | N° | Sujet |", "|---|---|---|---|"]
     for (d, h), b in zip(quand, retenues):
         L.append("| %s | %s | %s | %s |"
@@ -160,6 +189,11 @@ def main():
     for (d, h), b in zip(quand, retenues):
         L += ["## %s · %s — n° %s" % (en_francais(d), h, b["num"]), "",
               "*%s*" % b["format"], ""]
+        if b["num"] in EN_ATTENTE:
+            L += ["> ⚠ **Planches incomplètes.** Déposer %s dans "
+                  "`reseaux/visuels/sources/`, puis relancer "
+                  "`python3 reseaux/visuels.py --tout`."
+                  % ", ".join("`%s`" % f for f in EN_ATTENTE[b["num"]]), ""]
         if b["accroche"]:
             L += ["**Accroche** — %s" % b["accroche"], ""]
         L += ["### Légende, à copier", "", b["legende"], "",

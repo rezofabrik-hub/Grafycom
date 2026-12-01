@@ -21,38 +21,58 @@ tenant, les hashtags suivent.
 
 - **n° 16** — Le compte à rebours de Noël. L'accroche « vous êtes déjà en retard » reste vraie, mais la légende donne un calendrier « création du 1er au 15 novembre » : programmée aujourd'hui, elle conseille d'agir dans une fenêtre déjà fermée. À reprendre en deux phrases, ou à garder pour l'an prochain.
 
+## Ce qu'il manque pour les quatre réalisations
+
+Leurs planches se génèrent, mais **à moitié vides** : le titre est là,
+le travail du client manque. Ce sont tes propres fichiers — dépose-les
+dans `reseaux/visuels/sources/`, puis une seule commande reconstruit
+tout :
+
+```
+python3 reseaux/visuels.py --tout
+```
+
+- **n° 25** — `clients/big-food.png`, `clients/big-food-2lignes.png`
+- **n° 26** — `clients/krusty.png`, `clients/krusty-depliant.png`
+- **n° 27** — `clients/sweet-dream.png`, `clients/sweet-dream-2lignes.png`, `clients/sweet-dream-depliant.png`
+- **n° 28** — `clients/solaire-66-logo.png`, `clients/solaire-66-logo-mono-bleu.png`, `clients/solaire-66-logo-mono-blanc.png`, `clients/solaire-66-carte-recto.png`, `clients/solaire-66-carte-verso.png`, `clients/solaire-66-panneau.png`
+
+Tant qu'ils ne sont pas là, ces quatre-là restent en fin de
+calendrier. Déposés, elles peuvent remonter où tu veux : ce sont les
+meilleures publications du lot.
+
 ## Le calendrier
 
 | Date | Heure | N° | Sujet |
 |---|---|---|---|
 | mer 02/12 | 18 h 30 | 21 | Carrousel  ·  Pilier 4, saisonnalité & valeurs |
-| jeu 03/12 | 19 h 00 | 25 | Carrousel 7 planches  ·  Pilier « réalisations »  ·  |
-| sam 05/12 | 10 h 30 | 26 | Carrousel 8 planches  ·  Pilier « réalisations »  ·  |
-| lun 07/12 | 12 h 30 | 27 | Carrousel 8 planches  ·  Pilier « réalisations »  ·  |
-| mar 08/12 | 8 h 00 | 28 | Carrousel 8 planches  ·  Pilier « réalisations »  ·  |
-| mer 09/12 | 18 h 30 | 1 | Carrousel  ·  Pédagogie couleur |
-| jeu 10/12 | 19 h 00 | 2 | Carrousel  ·  Réglementation enseigne |
-| sam 12/12 | 10 h 30 | 3 | Dilemme A/B  ·  Interactivité |
-| lun 14/12 | 12 h 30 | 4 | REEL 24 s  ·  Matières & impression |
-| mar 15/12 | 8 h 00 | 5 | Carrousel  ·  Typographie |
-| mer 16/12 | 18 h 30 | 6 | Carrousel  ·  Droits et propriété |
-| jeu 17/12 | 19 h 00 | 7 | Quiz vrai/faux  ·  Interactivité |
-| sam 19/12 | 10 h 30 | 9 | Carrousel  ·  Pilier 1, conseils & pédagogie de marq |
-| lun 21/12 | 12 h 30 | 10 | Carrousel  ·  Pilier 2, réglementation |
-| mar 22/12 | 8 h 00 | 11 | Dilemme A/B  ·  Pilier 5, interactivité |
-| mer 23/12 | 18 h 30 | 12 | REEL 23 s  ·  Pilier 3, supports & matières |
-| lun 28/12 | 12 h 30 | 13 | Carrousel 7 planches  ·  Pilier 1, conseils & pédago |
-| mar 29/12 | 8 h 00 | 14 | Carrousel  ·  Pilier 2, réglementation |
+| jeu 03/12 | 19 h 00 | 1 | Carrousel  ·  Pédagogie couleur |
+| sam 05/12 | 10 h 30 | 2 | Carrousel  ·  Réglementation enseigne |
+| lun 07/12 | 12 h 30 | 3 | Dilemme A/B  ·  Interactivité |
+| mar 08/12 | 8 h 00 | 4 | REEL 24 s  ·  Matières & impression |
+| mer 09/12 | 18 h 30 | 5 | Carrousel  ·  Typographie |
+| jeu 10/12 | 19 h 00 | 6 | Carrousel  ·  Droits et propriété |
+| sam 12/12 | 10 h 30 | 7 | Quiz vrai/faux  ·  Interactivité |
+| lun 14/12 | 12 h 30 | 9 | Carrousel  ·  Pilier 1, conseils & pédagogie de marq |
+| mar 15/12 | 8 h 00 | 10 | Carrousel  ·  Pilier 2, réglementation |
+| mer 16/12 | 18 h 30 | 11 | Dilemme A/B  ·  Pilier 5, interactivité |
+| jeu 17/12 | 19 h 00 | 12 | REEL 23 s  ·  Pilier 3, supports & matières |
+| sam 19/12 | 10 h 30 | 13 | Carrousel 7 planches  ·  Pilier 1, conseils & pédago |
+| lun 21/12 | 12 h 30 | 14 | Carrousel  ·  Pilier 2, réglementation |
+| mar 22/12 | 8 h 00 | 15 | Quiz 4 choix  ·  Pilier 5, interactivité |
+| mer 23/12 | 18 h 30 | 15 bis | Carrousel 7 planches  ·  Pilier 1, conseils & pédago |
+| lun 28/12 | 12 h 30 | 17 | Carrousel  ·  Pilier 1, conseils stratégiques |
+| mar 29/12 | 8 h 00 | 18 | Carrousel  ·  Pilier 2, conformité |
 | mer 30/12 | 18 h 30 | 24 | REEL 30 s  ·  Pilier 7, démarche studio |
-| sam 02/01 | 10 h 30 | 15 | Quiz 4 choix  ·  Pilier 5, interactivité |
-| lun 04/01 | 12 h 30 | 15 bis | Carrousel 7 planches  ·  Pilier 1, conseils & pédago |
-| mar 05/01 | 8 h 00 | 17 | Carrousel  ·  Pilier 1, conseils stratégiques |
-| mer 06/01 | 18 h 30 | 18 | Carrousel  ·  Pilier 2, conformité |
-| jeu 07/01 | 19 h 00 | 19 | Dilemme A/B  ·  Pilier 5, interactivité |
-| sam 09/01 | 10 h 30 | 20 | REEL 24 s  ·  Pilier 3, matières & fabrication |
-| lun 11/01 | 12 h 30 | 22 | Carrousel  ·  Pilier 2, conformité |
-| mar 12/01 | 8 h 00 | 23 | Quiz  ·  Pilier 5, interactivité |
-| mer 13/01 | 18 h 30 | 29 | Carrousel 6 planches  ·  Pilier « preuve » |
+| sam 02/01 | 10 h 30 | 19 | Dilemme A/B  ·  Pilier 5, interactivité |
+| lun 04/01 | 12 h 30 | 20 | REEL 24 s  ·  Pilier 3, matières & fabrication |
+| mar 05/01 | 8 h 00 | 22 | Carrousel  ·  Pilier 2, conformité |
+| mer 06/01 | 18 h 30 | 23 | Quiz  ·  Pilier 5, interactivité |
+| jeu 07/01 | 19 h 00 | 29 | Carrousel 6 planches  ·  Pilier « preuve » |
+| sam 09/01 | 10 h 30 | 25 | Carrousel 7 planches  ·  Pilier « réalisations »  ·  |
+| lun 11/01 | 12 h 30 | 26 | Carrousel 8 planches  ·  Pilier « réalisations »  ·  |
+| mar 12/01 | 8 h 00 | 27 | Carrousel 8 planches  ·  Pilier « réalisations »  ·  |
+| mer 13/01 | 18 h 30 | 28 | Carrousel 8 planches  ·  Pilier « réalisations »  ·  |
 
 ---
 
@@ -134,305 +154,7 @@ deux, huit et vingt-cinq mètres : les horaires disparaissent avant le nom.
 
 ---
 
-## jeudi 3 décembre 2026 · 19 h 00 — n° 25
-
-*Carrousel 7 planches  ·  Pilier « réalisations »  ·  **BIG FOOD***
-
-**Accroche** — **« Pourquoi les deux O sont des burgers. »**
-
-### Légende, à copier
-
-Sur ce logo, les deux O de FOOD ne sont pas des lettres. Ce sont deux
-burgers.
-
-Ça peut passer pour une coquetterie. C'en est une si le symbole est
-posé **à côté** du nom : dans ce cas il peut s'en détacher — on le
-retire pour gagner de la place, il disparaît sur un tampon, il survit
-mal à une réduction. On a alors deux objets qui voyagent séparément.
-
-Devenu une lettre, il ne peut plus partir sans emporter le mot. C'est
-le même principe que le O de Solaire 66, et c'est ce qui fait la
-différence entre un logo et une illustration avec du texte dessous.
-
-Le reste suit la même logique. Une seule lettre en couleur, le B : une
-couleur qui touche tout ne désigne plus rien, elle devient le fond.
-Deux compositions, une ligne et deux lignes, pour que le même dessin
-serve une place large et une place courte — pas deux dessins.
-
-Et la vérification, toujours la même : on réduit, et on regarde ce qui
-lâche en premier.
-
-**Logo BIG FOOD, publié avec l'accord du client.**
-
-### Hashtags
-
-`#creationlogo #identitevisuelle #designgraphique #logodesign #restauration #foodtruck #graphistePerpignan #PyreneesOrientales #CommerceLocal66 #ArtisanDuRoussillon`
-
-### Texte alternatif
-
-**S1 et S2** — Logo BIG FOOD : le mot « BIG » puis le mot « FOOD » en
-capitales blanches sur fond violet, le B en orange, les deux O de FOOD
-remplacés par deux burgers dessinés.
-
-**S3** — Deux lignes de démonstration : le mot FOOD avec un symbole rond
-posé à sa droite, légendé « à côté » ; puis le même mot dont les deux O
-sont remplacés par ce symbole, légendé « dedans ».
-
-**S4** — Le logo BIG FOOD, avec le B orange isolé parmi les lettres
-blanches.
-
-**S5** — Le logo en deux compositions : sur une ligne, puis sur deux.
-
-**S6** — Le même logo à trois tailles décroissantes posées sur une même
-ligne, légendées « en grand », « sur une carte », « en favicon ».
-
-**S7** — Fond encre, filet multicolore, texte « Un logo se dessine pour
-être lu. »
-
-### À fournir
-
-- **Rien.** Le vectoriel est arrivé le 23 octobre avec les **deux**
-  compositions sur le même plan de travail. Le plafond de 356 px de la
-  capture est levé : la planche 5 pose la deux lignes à 470 px.
-- Une réserve, pas un manque : le vectoriel ne porte que le logo, sur
-  fond transparent. Le **violet** de la planche 2 n'y est plus — il est
-  conservé dans `reseaux/couleurs-clients.json` et reste **à confirmer
-  auprès du client**. L'orange et le blanc, eux, se relèvent toujours
-  dans le fichier.
-
----
-
-## samedi 5 décembre 2026 · 10 h 30 — n° 26
-
-*Carrousel 8 planches  ·  Pilier « réalisations »  ·  **KRUSTY***
-
-**Accroche** — **« Pourquoi les lettres sont creuses. »**
-
-### Légende, à copier
-
-Regardez n'importe quelle enseigne de restauration rapide : le logo
-doit tenir sur une devanture, sur un menu couvert de photos, sur un
-gobelet, sur un écran de borne. Jamais deux fois le même fond.
-
-C'est pour ça que les lettres de KRUSTY sont **creuses** : blanches,
-cernées de violet.
-
-Un aplat blanc plein disparaît dès que le fond s'éclaircit — une
-photo de pain, une assiette, un mur blanc. Un aplat violet plein
-disparaît dès que le fond fonce. Le cerné, lui, porte les deux : le
-blanc tient sur le foncé, le violet tient sur le clair, et il y en a
-toujours un des deux qui travaille.
-
-Ça se voit sur le dépliant du menu : trois volets, une trame
-violette, des dizaines de vignettes et de prix. Sur un fond pareil,
-un logo plein se noie. Le cerné est ce qui le tient au-dessus.
-
-**Le burger ne remplace aucune lettre.** C'est la solution facile, et
-elle coûte cher : un mot amputé se lit moins vite. Ici il se pose sur
-le Y, en débordant du bloc. Le nom reste entier, et le burger se voit
-en second — ce qui est le bon ordre.
-
-**La ligne du bas n'est pas droite.** « Tellement TASTY !! » court en
-arc. Un arc posé sous un bloc de lettres se lit comme une bouche, et
-le logo entier devient un visage sans qu'on ait dessiné de visage.
-
-Et la vérification, toujours la même : on réduit. En favicon l'arc se
-ferme et le cerné se referme sur les lettres. Il reste le burger et
-la masse du mot. C'est assez.
-
-**Vous avez un logo qui ne tient que sur un seul fond ?** C'est le
-défaut le plus courant, et il se corrige sans tout redessiner.
-
-### Hashtags
-
-`#creationlogo #identitevisuelle #designgraphique #logodesign #restaurationrapide #burger #graphistePerpignan #CommerceLocal66`
-
-### Texte alternatif
-
-Carrousel de huit planches sur le logo KRUSTY. Le logo montre le mot
-KRUSTY en lettres blanches cernées de violet, le K en orange, un
-burger posé sur le Y, et la mention « KRUSTY, Tellement TASTY !! » en
-arc au-dessous. Une planche de démonstration montre trois bandes
-tramées claires à gauche et foncées à droite, traversées chacune par
-le même mot : en blanc plein, en violet plein, puis en blanc cerné de
-violet. Une planche montre le dépliant du menu, trois volets sur fond
-violet tramé couverts de vignettes de plats et de prix, le logo posé
-sur le volet de couverture. Une autre planche souligne d'un arc corail
-la courbe de la ligne basse. La dernière planche illustrée montre le logo à trois
-tailles décroissantes alignées sur leur bas, légendées en grand, sur
-une carte, en favicon.
-
-### À fournir
-
-- **Rien.** Les huit planches sont finies. Le logo vient du fichier
-  vectoriel, les trois couleurs sont relevées dedans, le mock-up du
-  dépliant est posé.
-- **Deux vérifications avant publication**, à faire à l'œil sur la
-  planche S4 :
-  1. **La mention « Réalisation REZOFABRIK »** est imprimée en pied du
-     volet de couverture. À l'échelle du mock-up elle est illisible —
-     deux pixels de haut — donc elle ne contredit rien visuellement.
-     Mais si un jour la pièce est montrée plus grande, il faudra
-     trancher : la retirer **du fichier source**, ou l'assumer d'une
-     ligne de légende qui dit la sous-traitance. Jamais l'effacer sur
-     l'image : maquiller un crédit sur une pièce imprimée est autre
-     chose que corriger un fichier.
-  2. **Le numéro de téléphone du client** reste lisible sur le volet
-     de couverture. C'est son propre tract, le numéro est public, et
-     le montrer dans une réalisation est l'usage. À confirmer d'un mot
-     avec lui, puisque l'accord porte sur le logo.
-
----
-
-## lundi 7 décembre 2026 · 12 h 30 — n° 27
-
-*Carrousel 8 planches  ·  Pilier « réalisations »  ·  **SWEET DREAM***
-
-**Accroche** — **« L'ombre n'est pas floue. »**
-
-### Légende, à copier
-
-Regardez ce logo de près. Le relief ne vient pas d'un dégradé, ni
-d'un biseau, ni d'une ombre portée floue. C'est une **copie du
-dessin, décalée**, dans la seconde encre. Rien d'autre.
-
-Ça paraît un détail. C'est en réalité ce qui décide de tout ce qu'on
-pourra en faire.
-
-**Une ombre floue demande un dégradé.** Elle passe très bien sur un
-écran et en impression quadri. Elle meurt partout ailleurs : en
-sérigraphie sur un tablier, en flocage sur un polo, en découpe sur
-une vitrine, en broderie sur une casquette. Tous ces procédés
-travaillent par aplats, et un aplat ne sait pas faire un dégradé.
-
-**Une ombre décalée est un aplat de plus.** Elle passe partout, pour
-le prix d'une seconde couleur.
-
-**La couronne ne flotte pas non plus.** Sa base s'appuie sur les
-deux E, dont la barre se prolonge pour l'accueillir. Un objet posé
-sur un mot doit le toucher — sinon il a l'air collé dessus, et il
-l'est.
-
-Et sur le dépliant, le logo passe en blanc. L'ombre magenta, elle,
-reste. C'est elle qu'on reconnaît : **le décalage identifie le logo
-mieux que sa couleur.**
-
-**Vous avez un logo qui ne passe qu'en quadri ?** Dites-le en
-commentaire, c'est plus courant qu'on ne croit.
-
-### Hashtags
-
-`#creationlogo #identitevisuelle #designgraphique #logodesign #patisserie #dessert #graphistePerpignan #CommerceLocal66`
-
-### Texte alternatif
-
-Carrousel de huit planches sur le logo SWEET DREAM. Le logo montre les
-mots SWEET DREAM en lettres roses épaisses, doublées d'une ombre
-magenta décalée, surmontées d'une couronne dont la base repose sur les
-deux lettres E. Une planche de démonstration montre le mot SWEET deux
-fois : d'abord avec une ombre floue, puis avec l'ombre décalée du
-logo. Une autre planche présente les deux compositions, sur une ligne
-et sur deux lignes. Une autre montre le logo à trois tailles
-décroissantes, légendées en grand, sur une carte, en favicon. La
-dernière planche illustrée montre le dépliant du menu en volume : plié
-en deux, sa couverture de face, et sa face intérieure ouverte à plat au
-premier plan.
-
-### À fournir
-
-- **Rien.** Les huit planches sont finies. Le logo et ses deux
-  compositions viennent du fichier vectoriel, les deux roses sont
-  relevés dedans, et le mock-up du dépliant est calculé à partir des
-  faces fournies.
-- **Une vérification avant publication** : le dépliant porte en pied
-  la mention « Réalisation REZOFABRIK » et les coordonnées du client.
-  À l'échelle du mock-up les deux sont illisibles. Si la pièce est un
-  jour montrée plus grande, même arbitrage que pour KRUSTY.
-
----
-
-## mardi 8 décembre 2026 · 8 h 00 — n° 28
-
-*Carrousel 8 planches  ·  Pilier « réalisations »  ·  **Solaire 66***
-
-**Accroche** — « Ces deux couleurs ne sont pas un goût. »
-
-### Légende, à copier
-
-Le bleu et le jaune de ce logo ne sortent pas d'une tendance. Ils viennent
-de Canet-en-Roussillon, où l'entreprise est installée : la mer et le
-soleil. Une palette qui vient d'un lieu tient plus longtemps qu'une palette
-qui vient d'une mode — parce que le lieu, lui, ne change pas de saison.
-
-Regardez maintenant le `O` de SOLAIRE. Ce n'est pas un `O` avec un soleil
-posé dessus : c'est le soleil qui tient le rôle du `O`. La différence paraît
-minime, elle ne l'est pas. Un symbole posé à côté d'un nom peut toujours
-s'en détacher — on finit par l'oublier dans un document, le remplacer par
-une icône, le réduire jusqu'à ce qu'il disparaisse. Devenu une lettre, il ne
-peut plus partir sans emporter le mot avec lui.
-
-Et puis il y a la contrainte dont on parle le moins. Sur un panneau de
-chantier, un logo peut tout se permettre. Sur une carte de visite, il
-dispose de 85 millimètres. Dans un avatar, de quelques pixels. Brodé sur un
-polo, le fil ne descend pas en dessous d'une certaine finesse.
-
-C'est pour ça qu'une identité livrée ne contient jamais un seul fichier :
-une version complète, une version simplifiée pour les petites tailles, une
-version en une seule couleur pour la gravure et la broderie, et les fichiers
-vectoriels qui permettent de tout agrandir sans perte.
-
-Si votre logo n'existe qu'en une seule version, vous ne le découvrirez pas
-aujourd'hui. Vous le découvrirez le jour où un imprimeur vous demandera un
-fichier que vous n'avez pas.
-
-### Hashtags
-
-`#creationlogo` `#identitevisuelle` `#designgraphique` `#directionArtistique`
-`#brandingLocal` `#logodesign` `#charteGraphique` `#printdesign`
-`#graphistePerpignan` `#PyreneesOrientales`
-
-### Texte alternatif
-
-**S1 et S3** — Logo de Solaire 66 : une chaîne de montagnes bleues en
-silhouette, un soleil dessiné en spirale jaune qui remplace la lettre O du
-mot SOLAIRE, un éclair jaune traversant le relief, et le nombre 66 en jaune.
-
-**S2** — Deux disques côte à côte, l'un bleu profond légendé « la mer »,
-l'autre jaune doré légendé « le soleil ».
-
-**S4** — Les deux faces d'une carte de visite Solaire 66 posées en
-diagonale sur un fond crème : au recto le logo, au verso un QR code et les
-coordonnées du gérant.
-
-**S5** — Un panneau de chantier Solaire 66 de 120 par 80 centimètres, avec
-une carte de visite de 8,5 centimètres posée à côté, à l'échelle exacte :
-elle occupe à peine un quatorzième de la largeur.
-
-**S6** — Le logo Solaire 66 en une seule couleur : en bleu sur fond crème
-au-dessus, en blanc sur un bandeau brun foncé en dessous.
-
-**S7** — Fond crème et bandeau violet, texte « Dessiné en grand. Vérifié en
-petit. »
-
-### À fournir
-
-- **Plus rien de bloquant.** Dimensions, vectoriel et monochrome sont
-  fournis ou produits.
-- Les sept premières planches sont entièrement composées. **La huitième
-  est une photographie de toi devant l'écran**, recadrée en 4:5 et
-  validée le 18 octobre : un travail livré se raconte mieux avec la
-  personne qui l'a livré. Elle se supprime seule si tu la retires.
-
-**Les trois versions monochromes sont livrées** dans
-`reseaux/visuels/sources/` : bleu `#10638b`, noir `#1d1d1b`, et blanc pour
-les fonds sombres. Elles sont utilisables telles quelles par le client —
-gravure, broderie, tampon.
-
----
-
----
-
-## mercredi 9 décembre 2026 · 18 h 30 — n° 1
+## jeudi 3 décembre 2026 · 19 h 00 — n° 1
 
 *Carrousel  ·  Pédagogie couleur*
 
@@ -493,7 +215,7 @@ le même sur bleu marine, parfaitement lisible.
 
 ---
 
-## jeudi 10 décembre 2026 · 19 h 00 — n° 2
+## samedi 5 décembre 2026 · 10 h 30 — n° 2
 
 *Carrousel  ·  Réglementation enseigne*
 
@@ -561,7 +283,7 @@ commune.
 
 ---
 
-## samedi 12 décembre 2026 · 10 h 30 — n° 3
+## lundi 7 décembre 2026 · 12 h 30 — n° 3
 
 *Dilemme A/B  ·  Interactivité*
 
@@ -614,7 +336,7 @@ illisible, la sans-serif reste lisible.
 
 ---
 
-## lundi 14 décembre 2026 · 12 h 30 — n° 4
+## mardi 8 décembre 2026 · 8 h 00 — n° 4
 
 *REEL 24 s  ·  Matières & impression*
 
@@ -660,7 +382,7 @@ commentaire.
 
 ---
 
-## mardi 15 décembre 2026 · 8 h 00 — n° 5
+## mercredi 9 décembre 2026 · 18 h 30 — n° 5
 
 *Carrousel  ·  Typographie*
 
@@ -717,7 +439,7 @@ lecture, la tenue en petit corps, et les droits d'utilisation commerciale.
 
 ---
 
-## mercredi 16 décembre 2026 · 18 h 30 — n° 6
+## jeudi 10 décembre 2026 · 19 h 00 — n° 6
 
 *Carrousel  ·  Droits et propriété*
 
@@ -774,7 +496,7 @@ supports, le territoire et la durée.
 
 ---
 
-## jeudi 17 décembre 2026 · 19 h 00 — n° 7
+## samedi 12 décembre 2026 · 10 h 30 — n° 7
 
 *Quiz vrai/faux  ·  Interactivité*
 
@@ -821,7 +543,7 @@ faux, la réponse apparaissant sur le visuel suivant.
 
 ---
 
-## samedi 19 décembre 2026 · 10 h 30 — n° 9
+## lundi 14 décembre 2026 · 12 h 30 — n° 9
 
 *Carrousel  ·  Pilier 1, conseils & pédagogie de marque*
 
@@ -882,7 +604,7 @@ visite, polo brodé, flanc de camionnette, panneau de chantier, favicon.
 
 ---
 
-## lundi 21 décembre 2026 · 12 h 30 — n° 10
+## mardi 15 décembre 2026 · 8 h 00 — n° 10
 
 *Carrousel  ·  Pilier 2, réglementation*
 
@@ -956,7 +678,7 @@ soumises à des plages d'extinction nocturne fixées par la commune.
 
 ---
 
-## mardi 22 décembre 2026 · 8 h 00 — n° 11
+## mercredi 16 décembre 2026 · 18 h 30 — n° 11
 
 *Dilemme A/B  ·  Pilier 5, interactivité*
 
@@ -1018,7 +740,7 @@ typographie sont identiques.
 
 ---
 
-## mercredi 23 décembre 2026 · 18 h 30 — n° 12
+## jeudi 17 décembre 2026 · 19 h 00 — n° 12
 
 *REEL 23 s  ·  Pilier 3, supports & matières*
 
@@ -1089,7 +811,7 @@ terminée, éclairée de l'intérieur à la nuit tombée.
 
 ---
 
-## lundi 28 décembre 2026 · 12 h 30 — n° 13
+## samedi 19 décembre 2026 · 10 h 30 — n° 13
 
 *Carrousel 7 planches  ·  Pilier 1, conseils & pédagogie de marque*
 
@@ -1151,7 +873,7 @@ petite échelle.
 
 ---
 
-## mardi 29 décembre 2026 · 8 h 00 — n° 14
+## lundi 21 décembre 2026 · 12 h 30 — n° 14
 
 *Carrousel  ·  Pilier 2, réglementation*
 
@@ -1229,85 +951,7 @@ français en plus petit dessous.
 
 ---
 
-## mercredi 30 décembre 2026 · 18 h 30 — n° 24
-
-*REEL 30 s  ·  Pilier 7, démarche studio*
-
-**Accroche** — **Écran dessiné**, pas de tournage. Deux pages de calendrier mural côte à
-côte, décembre 2026 et janvier 2027, rigoureusement identiques sauf le nom
-du mois. Texte : **« Non, pas en janvier. »**
-
-### Légende, à copier
-
-Chaque janvier, on me demande de refaire un logo. Et souvent, je réponds
-non.
-
-Changer d'image parce que l'année change, ce n'est pas une raison : c'est
-une date. Une identité visuelle n'est pas un abonnement à renouveler, et
-un logo qu'on remplace tous les trois ans n'a jamais le temps d'être
-reconnu. La mémorisation est lente. C'est précisément ce qu'on achète.
-
-Alors avant de redessiner, trois questions. Elles se posent en fin
-d'année, quand on a du recul, et elles coûtent dix minutes.
-
-**Est-il lisible partout ?** Pas sur votre écran : sur vos supports
-réels. Brodé sur un polo, gravé sur un panneau, imprimé en 15 mm sur une
-carte, affiché sur votre vitrine. Un logo qui ne tient que dans un cas
-n'est pas fini.
-
-**Avez-vous les fichiers d'origine ?** Les vectoriels, en .AI, .EPS ou
-.PDF. Pas un JPEG, pas une capture d'écran. Sans eux, chaque nouveau
-support devient une négociation technique.
-
-**Dit-il encore ce que vous vendez aujourd'hui ?** Beaucoup d'entreprises
-ont changé de métier sans changer d'enseigne. Si votre logo raconte votre
-activité de 2019, l'écart se voit.
-
-Un « non » sur trois, c'est un problème précis, et un problème précis se
-répare : on ajuste, on redessine un détail, on prépare les fichiers
-manquants. Trois « non », là, on repart de la feuille blanche — et ça se
-décide en connaissance de cause, pas par réflexe de nouvelle année.
-
-**Faites le bilan de l'année, pas une résolution.**
-
-Vous en êtes où sur les trois questions ? Dites-le-moi en commentaire.
-
-### Hashtags
-
-`#graphistePerpignan #Perpignan #PyreneesOrientales #PaysCatalan #CommerceLocal66 #ArtisanDuRoussillon #Occitanie #IdentiteVisuelle #creationlogo #refonteLogo`
-
-### Texte alternatif
-
-Vidéo courte sur l'opportunité de refaire son logo en début d'année. Deux
-pages de calendrier dessinées, décembre et janvier, sont posées côte à côte.
-Un logo neutre est montré en deux versions presque identiques. Trois
-questions manuscrites s'affichent : le logo est-il lisible partout, les
-fichiers d'origine sont-ils disponibles, dit-il encore ce que l'entreprise
-vend aujourd'hui. Le même logo est ensuite décliné sur une carte de visite,
-un panneau et un polo brodé, où il devient une tache grossière.
-
-### À fournir
-
-- **Le logo décliné sur trois supports (15-21 s) doit être un logo neutre
-  ou le vôtre.** Le reel est écrit avec du matériel neutre, et il ne
-  nécessite donc aucun accord.
-- **Si vous préférez y mettre un avant/après réel**, c'est plus fort — et
-  dans ce cas : **accord client à obtenir avant publication**, écrit noir
-  sur blanc, même si le contrat cède les droits. Un client qui se découvre
-  sur Instagram est un client perdu.
-- **Si vous y mettez un redesign non commandé d'une marque existante**, la
-  légende doit porter en toutes lettres « exercice de style, projet non
-  commandé ». Dans ce cas, prévenez-moi : la légende se réécrit, cette
-  mention ne se glisse pas en pied.
-- **Rien à filmer.** Les cinq écrans sont dessinés et prêts.
-
----
-
----
-
----
-
-## samedi 2 janvier 2027 · 10 h 30 — n° 15
+## mardi 22 décembre 2026 · 8 h 00 — n° 15
 
 *Quiz 4 choix  ·  Pilier 5, interactivité*
 
@@ -1378,7 +1022,7 @@ leur usage.
 
 ---
 
-## lundi 4 janvier 2027 · 12 h 30 — n° 15 bis
+## mercredi 23 décembre 2026 · 18 h 30 — n° 15 bis
 
 *Carrousel 7 planches  ·  Pilier 1, conseils & pédagogie de marque*
 
@@ -1441,7 +1085,7 @@ centimètres, dix-huit centimètres, quinze centimètres et deux mètres.
 
 ---
 
-## mardi 5 janvier 2027 · 8 h 00 — n° 17
+## lundi 28 décembre 2026 · 12 h 30 — n° 17
 
 *Carrousel  ·  Pilier 1, conseils stratégiques*
 
@@ -1526,7 +1170,7 @@ compter : le texte à écrire, le fichier à préparer, les adresses à réunir.
 
 ---
 
-## mercredi 6 janvier 2027 · 18 h 30 — n° 18
+## mardi 29 décembre 2026 · 8 h 00 — n° 18
 
 *Carrousel  ·  Pilier 2, conformité*
 
@@ -1598,7 +1242,85 @@ une méthode validée, « on réserve la zone puis on dessine autour ».
 
 ---
 
-## jeudi 7 janvier 2027 · 19 h 00 — n° 19
+## mercredi 30 décembre 2026 · 18 h 30 — n° 24
+
+*REEL 30 s  ·  Pilier 7, démarche studio*
+
+**Accroche** — **Écran dessiné**, pas de tournage. Deux pages de calendrier mural côte à
+côte, décembre 2026 et janvier 2027, rigoureusement identiques sauf le nom
+du mois. Texte : **« Non, pas en janvier. »**
+
+### Légende, à copier
+
+Chaque janvier, on me demande de refaire un logo. Et souvent, je réponds
+non.
+
+Changer d'image parce que l'année change, ce n'est pas une raison : c'est
+une date. Une identité visuelle n'est pas un abonnement à renouveler, et
+un logo qu'on remplace tous les trois ans n'a jamais le temps d'être
+reconnu. La mémorisation est lente. C'est précisément ce qu'on achète.
+
+Alors avant de redessiner, trois questions. Elles se posent en fin
+d'année, quand on a du recul, et elles coûtent dix minutes.
+
+**Est-il lisible partout ?** Pas sur votre écran : sur vos supports
+réels. Brodé sur un polo, gravé sur un panneau, imprimé en 15 mm sur une
+carte, affiché sur votre vitrine. Un logo qui ne tient que dans un cas
+n'est pas fini.
+
+**Avez-vous les fichiers d'origine ?** Les vectoriels, en .AI, .EPS ou
+.PDF. Pas un JPEG, pas une capture d'écran. Sans eux, chaque nouveau
+support devient une négociation technique.
+
+**Dit-il encore ce que vous vendez aujourd'hui ?** Beaucoup d'entreprises
+ont changé de métier sans changer d'enseigne. Si votre logo raconte votre
+activité de 2019, l'écart se voit.
+
+Un « non » sur trois, c'est un problème précis, et un problème précis se
+répare : on ajuste, on redessine un détail, on prépare les fichiers
+manquants. Trois « non », là, on repart de la feuille blanche — et ça se
+décide en connaissance de cause, pas par réflexe de nouvelle année.
+
+**Faites le bilan de l'année, pas une résolution.**
+
+Vous en êtes où sur les trois questions ? Dites-le-moi en commentaire.
+
+### Hashtags
+
+`#graphistePerpignan #Perpignan #PyreneesOrientales #PaysCatalan #CommerceLocal66 #ArtisanDuRoussillon #Occitanie #IdentiteVisuelle #creationlogo #refonteLogo`
+
+### Texte alternatif
+
+Vidéo courte sur l'opportunité de refaire son logo en début d'année. Deux
+pages de calendrier dessinées, décembre et janvier, sont posées côte à côte.
+Un logo neutre est montré en deux versions presque identiques. Trois
+questions manuscrites s'affichent : le logo est-il lisible partout, les
+fichiers d'origine sont-ils disponibles, dit-il encore ce que l'entreprise
+vend aujourd'hui. Le même logo est ensuite décliné sur une carte de visite,
+un panneau et un polo brodé, où il devient une tache grossière.
+
+### À fournir
+
+- **Le logo décliné sur trois supports (15-21 s) doit être un logo neutre
+  ou le vôtre.** Le reel est écrit avec du matériel neutre, et il ne
+  nécessite donc aucun accord.
+- **Si vous préférez y mettre un avant/après réel**, c'est plus fort — et
+  dans ce cas : **accord client à obtenir avant publication**, écrit noir
+  sur blanc, même si le contrat cède les droits. Un client qui se découvre
+  sur Instagram est un client perdu.
+- **Si vous y mettez un redesign non commandé d'une marque existante**, la
+  légende doit porter en toutes lettres « exercice de style, projet non
+  commandé ». Dans ce cas, prévenez-moi : la légende se réécrit, cette
+  mention ne se glisse pas en pied.
+- **Rien à filmer.** Les cinq écrans sont dessinés et prêts.
+
+---
+
+---
+
+---
+
+## samedi 2 janvier 2027 · 10 h 30 — n° 19
 
 *Dilemme A/B  ·  Pilier 5, interactivité*
 
@@ -1658,7 +1380,7 @@ personnel.
 
 ---
 
-## samedi 9 janvier 2027 · 10 h 30 — n° 20
+## lundi 4 janvier 2027 · 12 h 30 — n° 20
 
 *REEL 24 s  ·  Pilier 3, matières & fabrication*
 
@@ -1724,7 +1446,7 @@ brillant sous un angle et sombre sous un autre.
 
 ---
 
-## lundi 11 janvier 2027 · 12 h 30 — n° 22
+## mardi 5 janvier 2027 · 8 h 00 — n° 22
 
 *Carrousel  ·  Pilier 2, conformité*
 
@@ -1809,7 +1531,7 @@ en vigueur est le Cerfa 16308\*01 et que le 14798\*01 est périmé.
 
 ---
 
-## mardi 12 janvier 2027 · 8 h 00 — n° 23
+## mercredi 6 janvier 2027 · 18 h 30 — n° 23
 
 *Quiz  ·  Pilier 5, interactivité*
 
@@ -1873,7 +1595,7 @@ violet pour la dernière.
 
 ---
 
-## mercredi 13 janvier 2027 · 18 h 30 — n° 29
+## jeudi 7 janvier 2027 · 19 h 00 — n° 29
 
 *Carrousel 6 planches  ·  Pilier « preuve »*
 
@@ -1941,6 +1663,312 @@ résume la méthode qui en découle.
 - **Rien n'est reformulé pour autant.** Les cinq textes restent
   recopiés mot pour mot. Un accord porte sur ce qu'on a écrit, pas sur
   une version arrangée.
+
+---
+
+---
+
+## samedi 9 janvier 2027 · 10 h 30 — n° 25
+
+*Carrousel 7 planches  ·  Pilier « réalisations »  ·  **BIG FOOD***
+
+> ⚠ **Planches incomplètes.** Déposer `clients/big-food.png`, `clients/big-food-2lignes.png` dans `reseaux/visuels/sources/`, puis relancer `python3 reseaux/visuels.py --tout`.
+
+**Accroche** — **« Pourquoi les deux O sont des burgers. »**
+
+### Légende, à copier
+
+Sur ce logo, les deux O de FOOD ne sont pas des lettres. Ce sont deux
+burgers.
+
+Ça peut passer pour une coquetterie. C'en est une si le symbole est
+posé **à côté** du nom : dans ce cas il peut s'en détacher — on le
+retire pour gagner de la place, il disparaît sur un tampon, il survit
+mal à une réduction. On a alors deux objets qui voyagent séparément.
+
+Devenu une lettre, il ne peut plus partir sans emporter le mot. C'est
+le même principe que le O de Solaire 66, et c'est ce qui fait la
+différence entre un logo et une illustration avec du texte dessous.
+
+Le reste suit la même logique. Une seule lettre en couleur, le B : une
+couleur qui touche tout ne désigne plus rien, elle devient le fond.
+Deux compositions, une ligne et deux lignes, pour que le même dessin
+serve une place large et une place courte — pas deux dessins.
+
+Et la vérification, toujours la même : on réduit, et on regarde ce qui
+lâche en premier.
+
+**Logo BIG FOOD, publié avec l'accord du client.**
+
+### Hashtags
+
+`#creationlogo #identitevisuelle #designgraphique #logodesign #restauration #foodtruck #graphistePerpignan #PyreneesOrientales #CommerceLocal66 #ArtisanDuRoussillon`
+
+### Texte alternatif
+
+**S1 et S2** — Logo BIG FOOD : le mot « BIG » puis le mot « FOOD » en
+capitales blanches sur fond violet, le B en orange, les deux O de FOOD
+remplacés par deux burgers dessinés.
+
+**S3** — Deux lignes de démonstration : le mot FOOD avec un symbole rond
+posé à sa droite, légendé « à côté » ; puis le même mot dont les deux O
+sont remplacés par ce symbole, légendé « dedans ».
+
+**S4** — Le logo BIG FOOD, avec le B orange isolé parmi les lettres
+blanches.
+
+**S5** — Le logo en deux compositions : sur une ligne, puis sur deux.
+
+**S6** — Le même logo à trois tailles décroissantes posées sur une même
+ligne, légendées « en grand », « sur une carte », « en favicon ».
+
+**S7** — Fond encre, filet multicolore, texte « Un logo se dessine pour
+être lu. »
+
+### À fournir
+
+- **Rien.** Le vectoriel est arrivé le 23 octobre avec les **deux**
+  compositions sur le même plan de travail. Le plafond de 356 px de la
+  capture est levé : la planche 5 pose la deux lignes à 470 px.
+- Une réserve, pas un manque : le vectoriel ne porte que le logo, sur
+  fond transparent. Le **violet** de la planche 2 n'y est plus — il est
+  conservé dans `reseaux/couleurs-clients.json` et reste **à confirmer
+  auprès du client**. L'orange et le blanc, eux, se relèvent toujours
+  dans le fichier.
+
+---
+
+## lundi 11 janvier 2027 · 12 h 30 — n° 26
+
+*Carrousel 8 planches  ·  Pilier « réalisations »  ·  **KRUSTY***
+
+> ⚠ **Planches incomplètes.** Déposer `clients/krusty.png`, `clients/krusty-depliant.png` dans `reseaux/visuels/sources/`, puis relancer `python3 reseaux/visuels.py --tout`.
+
+**Accroche** — **« Pourquoi les lettres sont creuses. »**
+
+### Légende, à copier
+
+Regardez n'importe quelle enseigne de restauration rapide : le logo
+doit tenir sur une devanture, sur un menu couvert de photos, sur un
+gobelet, sur un écran de borne. Jamais deux fois le même fond.
+
+C'est pour ça que les lettres de KRUSTY sont **creuses** : blanches,
+cernées de violet.
+
+Un aplat blanc plein disparaît dès que le fond s'éclaircit — une
+photo de pain, une assiette, un mur blanc. Un aplat violet plein
+disparaît dès que le fond fonce. Le cerné, lui, porte les deux : le
+blanc tient sur le foncé, le violet tient sur le clair, et il y en a
+toujours un des deux qui travaille.
+
+Ça se voit sur le dépliant du menu : trois volets, une trame
+violette, des dizaines de vignettes et de prix. Sur un fond pareil,
+un logo plein se noie. Le cerné est ce qui le tient au-dessus.
+
+**Le burger ne remplace aucune lettre.** C'est la solution facile, et
+elle coûte cher : un mot amputé se lit moins vite. Ici il se pose sur
+le Y, en débordant du bloc. Le nom reste entier, et le burger se voit
+en second — ce qui est le bon ordre.
+
+**La ligne du bas n'est pas droite.** « Tellement TASTY !! » court en
+arc. Un arc posé sous un bloc de lettres se lit comme une bouche, et
+le logo entier devient un visage sans qu'on ait dessiné de visage.
+
+Et la vérification, toujours la même : on réduit. En favicon l'arc se
+ferme et le cerné se referme sur les lettres. Il reste le burger et
+la masse du mot. C'est assez.
+
+**Vous avez un logo qui ne tient que sur un seul fond ?** C'est le
+défaut le plus courant, et il se corrige sans tout redessiner.
+
+### Hashtags
+
+`#creationlogo #identitevisuelle #designgraphique #logodesign #restaurationrapide #burger #graphistePerpignan #CommerceLocal66`
+
+### Texte alternatif
+
+Carrousel de huit planches sur le logo KRUSTY. Le logo montre le mot
+KRUSTY en lettres blanches cernées de violet, le K en orange, un
+burger posé sur le Y, et la mention « KRUSTY, Tellement TASTY !! » en
+arc au-dessous. Une planche de démonstration montre trois bandes
+tramées claires à gauche et foncées à droite, traversées chacune par
+le même mot : en blanc plein, en violet plein, puis en blanc cerné de
+violet. Une planche montre le dépliant du menu, trois volets sur fond
+violet tramé couverts de vignettes de plats et de prix, le logo posé
+sur le volet de couverture. Une autre planche souligne d'un arc corail
+la courbe de la ligne basse. La dernière planche illustrée montre le logo à trois
+tailles décroissantes alignées sur leur bas, légendées en grand, sur
+une carte, en favicon.
+
+### À fournir
+
+- **Rien.** Les huit planches sont finies. Le logo vient du fichier
+  vectoriel, les trois couleurs sont relevées dedans, le mock-up du
+  dépliant est posé.
+- **Deux vérifications avant publication**, à faire à l'œil sur la
+  planche S4 :
+  1. **La mention « Réalisation REZOFABRIK »** est imprimée en pied du
+     volet de couverture. À l'échelle du mock-up elle est illisible —
+     deux pixels de haut — donc elle ne contredit rien visuellement.
+     Mais si un jour la pièce est montrée plus grande, il faudra
+     trancher : la retirer **du fichier source**, ou l'assumer d'une
+     ligne de légende qui dit la sous-traitance. Jamais l'effacer sur
+     l'image : maquiller un crédit sur une pièce imprimée est autre
+     chose que corriger un fichier.
+  2. **Le numéro de téléphone du client** reste lisible sur le volet
+     de couverture. C'est son propre tract, le numéro est public, et
+     le montrer dans une réalisation est l'usage. À confirmer d'un mot
+     avec lui, puisque l'accord porte sur le logo.
+
+---
+
+## mardi 12 janvier 2027 · 8 h 00 — n° 27
+
+*Carrousel 8 planches  ·  Pilier « réalisations »  ·  **SWEET DREAM***
+
+> ⚠ **Planches incomplètes.** Déposer `clients/sweet-dream.png`, `clients/sweet-dream-2lignes.png`, `clients/sweet-dream-depliant.png` dans `reseaux/visuels/sources/`, puis relancer `python3 reseaux/visuels.py --tout`.
+
+**Accroche** — **« L'ombre n'est pas floue. »**
+
+### Légende, à copier
+
+Regardez ce logo de près. Le relief ne vient pas d'un dégradé, ni
+d'un biseau, ni d'une ombre portée floue. C'est une **copie du
+dessin, décalée**, dans la seconde encre. Rien d'autre.
+
+Ça paraît un détail. C'est en réalité ce qui décide de tout ce qu'on
+pourra en faire.
+
+**Une ombre floue demande un dégradé.** Elle passe très bien sur un
+écran et en impression quadri. Elle meurt partout ailleurs : en
+sérigraphie sur un tablier, en flocage sur un polo, en découpe sur
+une vitrine, en broderie sur une casquette. Tous ces procédés
+travaillent par aplats, et un aplat ne sait pas faire un dégradé.
+
+**Une ombre décalée est un aplat de plus.** Elle passe partout, pour
+le prix d'une seconde couleur.
+
+**La couronne ne flotte pas non plus.** Sa base s'appuie sur les
+deux E, dont la barre se prolonge pour l'accueillir. Un objet posé
+sur un mot doit le toucher — sinon il a l'air collé dessus, et il
+l'est.
+
+Et sur le dépliant, le logo passe en blanc. L'ombre magenta, elle,
+reste. C'est elle qu'on reconnaît : **le décalage identifie le logo
+mieux que sa couleur.**
+
+**Vous avez un logo qui ne passe qu'en quadri ?** Dites-le en
+commentaire, c'est plus courant qu'on ne croit.
+
+### Hashtags
+
+`#creationlogo #identitevisuelle #designgraphique #logodesign #patisserie #dessert #graphistePerpignan #CommerceLocal66`
+
+### Texte alternatif
+
+Carrousel de huit planches sur le logo SWEET DREAM. Le logo montre les
+mots SWEET DREAM en lettres roses épaisses, doublées d'une ombre
+magenta décalée, surmontées d'une couronne dont la base repose sur les
+deux lettres E. Une planche de démonstration montre le mot SWEET deux
+fois : d'abord avec une ombre floue, puis avec l'ombre décalée du
+logo. Une autre planche présente les deux compositions, sur une ligne
+et sur deux lignes. Une autre montre le logo à trois tailles
+décroissantes, légendées en grand, sur une carte, en favicon. La
+dernière planche illustrée montre le dépliant du menu en volume : plié
+en deux, sa couverture de face, et sa face intérieure ouverte à plat au
+premier plan.
+
+### À fournir
+
+- **Rien.** Les huit planches sont finies. Le logo et ses deux
+  compositions viennent du fichier vectoriel, les deux roses sont
+  relevés dedans, et le mock-up du dépliant est calculé à partir des
+  faces fournies.
+- **Une vérification avant publication** : le dépliant porte en pied
+  la mention « Réalisation REZOFABRIK » et les coordonnées du client.
+  À l'échelle du mock-up les deux sont illisibles. Si la pièce est un
+  jour montrée plus grande, même arbitrage que pour KRUSTY.
+
+---
+
+## mercredi 13 janvier 2027 · 18 h 30 — n° 28
+
+*Carrousel 8 planches  ·  Pilier « réalisations »  ·  **Solaire 66***
+
+> ⚠ **Planches incomplètes.** Déposer `clients/solaire-66-logo.png`, `clients/solaire-66-logo-mono-bleu.png`, `clients/solaire-66-logo-mono-blanc.png`, `clients/solaire-66-carte-recto.png`, `clients/solaire-66-carte-verso.png`, `clients/solaire-66-panneau.png` dans `reseaux/visuels/sources/`, puis relancer `python3 reseaux/visuels.py --tout`.
+
+**Accroche** — « Ces deux couleurs ne sont pas un goût. »
+
+### Légende, à copier
+
+Le bleu et le jaune de ce logo ne sortent pas d'une tendance. Ils viennent
+de Canet-en-Roussillon, où l'entreprise est installée : la mer et le
+soleil. Une palette qui vient d'un lieu tient plus longtemps qu'une palette
+qui vient d'une mode — parce que le lieu, lui, ne change pas de saison.
+
+Regardez maintenant le `O` de SOLAIRE. Ce n'est pas un `O` avec un soleil
+posé dessus : c'est le soleil qui tient le rôle du `O`. La différence paraît
+minime, elle ne l'est pas. Un symbole posé à côté d'un nom peut toujours
+s'en détacher — on finit par l'oublier dans un document, le remplacer par
+une icône, le réduire jusqu'à ce qu'il disparaisse. Devenu une lettre, il ne
+peut plus partir sans emporter le mot avec lui.
+
+Et puis il y a la contrainte dont on parle le moins. Sur un panneau de
+chantier, un logo peut tout se permettre. Sur une carte de visite, il
+dispose de 85 millimètres. Dans un avatar, de quelques pixels. Brodé sur un
+polo, le fil ne descend pas en dessous d'une certaine finesse.
+
+C'est pour ça qu'une identité livrée ne contient jamais un seul fichier :
+une version complète, une version simplifiée pour les petites tailles, une
+version en une seule couleur pour la gravure et la broderie, et les fichiers
+vectoriels qui permettent de tout agrandir sans perte.
+
+Si votre logo n'existe qu'en une seule version, vous ne le découvrirez pas
+aujourd'hui. Vous le découvrirez le jour où un imprimeur vous demandera un
+fichier que vous n'avez pas.
+
+### Hashtags
+
+`#creationlogo` `#identitevisuelle` `#designgraphique` `#directionArtistique`
+`#brandingLocal` `#logodesign` `#charteGraphique` `#printdesign`
+`#graphistePerpignan` `#PyreneesOrientales`
+
+### Texte alternatif
+
+**S1 et S3** — Logo de Solaire 66 : une chaîne de montagnes bleues en
+silhouette, un soleil dessiné en spirale jaune qui remplace la lettre O du
+mot SOLAIRE, un éclair jaune traversant le relief, et le nombre 66 en jaune.
+
+**S2** — Deux disques côte à côte, l'un bleu profond légendé « la mer »,
+l'autre jaune doré légendé « le soleil ».
+
+**S4** — Les deux faces d'une carte de visite Solaire 66 posées en
+diagonale sur un fond crème : au recto le logo, au verso un QR code et les
+coordonnées du gérant.
+
+**S5** — Un panneau de chantier Solaire 66 de 120 par 80 centimètres, avec
+une carte de visite de 8,5 centimètres posée à côté, à l'échelle exacte :
+elle occupe à peine un quatorzième de la largeur.
+
+**S6** — Le logo Solaire 66 en une seule couleur : en bleu sur fond crème
+au-dessus, en blanc sur un bandeau brun foncé en dessous.
+
+**S7** — Fond crème et bandeau violet, texte « Dessiné en grand. Vérifié en
+petit. »
+
+### À fournir
+
+- **Plus rien de bloquant.** Dimensions, vectoriel et monochrome sont
+  fournis ou produits.
+- Les sept premières planches sont entièrement composées. **La huitième
+  est une photographie de toi devant l'écran**, recadrée en 4:5 et
+  validée le 18 octobre : un travail livré se raconte mieux avec la
+  personne qui l'a livré. Elle se supprime seule si tu la retires.
+
+**Les trois versions monochromes sont livrées** dans
+`reseaux/visuels/sources/` : bleu `#10638b`, noir `#1d1d1b`, et blanc pour
+les fonds sombres. Elles sont utilisables telles quelles par le client —
+gravure, broderie, tampon.
 
 ---
 
