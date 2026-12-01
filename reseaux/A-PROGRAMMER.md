@@ -41,44 +41,53 @@ Tant qu'ils ne sont pas là, ces quatre-là restent en fin de
 calendrier. Déposés, elles peuvent remonter où tu veux : ce sont les
 meilleures publications du lot.
 
+## Trois publications sans visuel
+
+Les n° 14, 18 et 22 portaient « hors calendrier » dans le document
+source : écrites et validées, jamais mises en production. Elles n'ont
+aucune planche. Elles ferment le calendrier, et n'y entrent vraiment
+que le jour où leurs visuels existent.
+
 ## Le calendrier
 
-| Date | Heure | N° | Sujet |
-|---|---|---|---|
-| mer 02/12 | 18 h 30 | 21 | Carrousel  ·  Pilier 4, saisonnalité & valeurs |
-| jeu 03/12 | 19 h 00 | 1 | Carrousel  ·  Pédagogie couleur |
-| sam 05/12 | 10 h 30 | 2 | Carrousel  ·  Réglementation enseigne |
-| lun 07/12 | 12 h 30 | 3 | Dilemme A/B  ·  Interactivité |
-| mar 08/12 | 8 h 00 | 4 | REEL 24 s  ·  Matières & impression |
-| mer 09/12 | 18 h 30 | 5 | Carrousel  ·  Typographie |
-| jeu 10/12 | 19 h 00 | 6 | Carrousel  ·  Droits et propriété |
-| sam 12/12 | 10 h 30 | 7 | Quiz vrai/faux  ·  Interactivité |
-| lun 14/12 | 12 h 30 | 9 | Carrousel  ·  Pilier 1, conseils & pédagogie de marq |
-| mar 15/12 | 8 h 00 | 10 | Carrousel  ·  Pilier 2, réglementation |
-| mer 16/12 | 18 h 30 | 11 | Dilemme A/B  ·  Pilier 5, interactivité |
-| jeu 17/12 | 19 h 00 | 12 | REEL 23 s  ·  Pilier 3, supports & matières |
-| sam 19/12 | 10 h 30 | 13 | Carrousel 7 planches  ·  Pilier 1, conseils & pédago |
-| lun 21/12 | 12 h 30 | 14 | Carrousel  ·  Pilier 2, réglementation |
-| mar 22/12 | 8 h 00 | 15 | Quiz 4 choix  ·  Pilier 5, interactivité |
-| mer 23/12 | 18 h 30 | 15 bis | Carrousel 7 planches  ·  Pilier 1, conseils & pédago |
-| lun 28/12 | 12 h 30 | 17 | Carrousel  ·  Pilier 1, conseils stratégiques |
-| mar 29/12 | 8 h 00 | 18 | Carrousel  ·  Pilier 2, conformité |
-| mer 30/12 | 18 h 30 | 24 | REEL 30 s  ·  Pilier 7, démarche studio |
-| sam 02/01 | 10 h 30 | 19 | Dilemme A/B  ·  Pilier 5, interactivité |
-| lun 04/01 | 12 h 30 | 20 | REEL 24 s  ·  Pilier 3, matières & fabrication |
-| mar 05/01 | 8 h 00 | 22 | Carrousel  ·  Pilier 2, conformité |
-| mer 06/01 | 18 h 30 | 23 | Quiz  ·  Pilier 5, interactivité |
-| jeu 07/01 | 19 h 00 | 29 | Carrousel 6 planches  ·  Pilier « preuve » |
-| sam 09/01 | 10 h 30 | 25 | Carrousel 7 planches  ·  Pilier « réalisations »  ·  |
-| lun 11/01 | 12 h 30 | 26 | Carrousel 8 planches  ·  Pilier « réalisations »  ·  |
-| mar 12/01 | 8 h 00 | 27 | Carrousel 8 planches  ·  Pilier « réalisations »  ·  |
-| mer 13/01 | 18 h 30 | 28 | Carrousel 8 planches  ·  Pilier « réalisations »  ·  |
+| Date | Heure | N° | Sujet | Planches |
+|---|---|---|---|---|
+| mer 02/12 | 18 h 30 | 21 | Carrousel  ·  Pilier 4, saisonnalité & valeurs | reseaux/visuels/2026-11-30-vitrine-trottoir/ |
+| jeu 03/12 | 19 h 00 | 1 | Carrousel  ·  Pédagogie couleur | reseaux/visuels/2026-10-26-couleurs/ |
+| sam 05/12 | 10 h 30 | 2 | Carrousel  ·  Réglementation enseigne | reseaux/visuels/2026-11-10-enseigne/ |
+| lun 07/12 | 12 h 30 | 3 | Dilemme A/B  ·  Interactivité | reseaux/visuels/2026-10-29-dilemme/ |
+| mar 08/12 | 8 h 00 | 4 | REEL 24 s  ·  Matières & impression | reseaux/visuels/2026-11-06-reel-cmjn/ |
+| mer 09/12 | 18 h 30 | 5 | Carrousel  ·  Typographie | reseaux/visuels/2026-11-02-typographie/ |
+| jeu 10/12 | 19 h 00 | 6 | Carrousel  ·  Droits et propriété | reseaux/visuels/2026-11-03-droits/ |
+| sam 12/12 | 10 h 30 | 7 | Quiz vrai/faux  ·  Interactivité | reseaux/visuels/2026-11-05-quiz/ |
+| lun 14/12 | 12 h 30 | 9 | Carrousel  ·  Pilier 1, conseils & pédagogie d | reseaux/visuels/2026-11-14-logo-reduction/ |
+| mar 15/12 | 8 h 00 | 10 | Carrousel  ·  Pilier 2, réglementation | reseaux/visuels/2026-10-27-enseigne-hiver/ |
+| mer 16/12 | 18 h 30 | 11 | Dilemme A/B  ·  Pilier 5, interactivité | reseaux/visuels/2026-11-12-dilemme-carte/ |
+| jeu 17/12 | 19 h 00 | 12 | REEL 23 s  ·  Pilier 3, supports & matières | reseaux/visuels/2026-11-13-reel-vitrophanie/ |
+| sam 19/12 | 10 h 30 | 13 | Carrousel 7 planches  ·  Pilier 1, conseils &  | reseaux/visuels/2026-11-16-fichier-vectoriel/ |
+| lun 21/12 | 12 h 30 | 15 | Quiz 4 choix  ·  Pilier 5, interactivité | reseaux/visuels/2026-11-19-quiz-matieres/ |
+| mar 22/12 | 8 h 00 | 15 bis | Carrousel 7 planches  ·  Pilier 1, conseils &  | reseaux/visuels/2026-11-21-quatre-supports/ |
+| mer 23/12 | 18 h 30 | 17 | Carrousel  ·  Pilier 1, conseils stratégiques | reseaux/visuels/2026-11-23-retroplanning/ |
+| lun 28/12 | 12 h 30 | 19 | Dilemme A/B  ·  Pilier 5, interactivité | reseaux/visuels/2026-11-26-dilemme-voeux/ |
+| mar 29/12 | 8 h 00 | 20 | REEL 24 s  ·  Pilier 3, matières & fabrication | reseaux/visuels/2026-11-27-reel-matieres/ |
+| mer 30/12 | 18 h 30 | 24 | REEL 30 s  ·  Pilier 7, démarche studio | reseaux/visuels/2026-12-05-reel-bilan/ |
+| sam 02/01 | 10 h 30 | 23 | Quiz  ·  Pilier 5, interactivité | reseaux/visuels/2026-12-03-quiz-fin-annee/ |
+| lun 04/01 | 12 h 30 | 29 | Carrousel 6 planches  ·  Pilier « preuve » | reseaux/visuels/2026-12-01-avis-clients/ |
+| mar 05/01 | 8 h 00 | 25 | Carrousel 7 planches  ·  Pilier « réalisations | reseaux/visuels/2026-11-07-big-food/ |
+| mer 06/01 | 18 h 30 | 26 | Carrousel 8 planches  ·  Pilier « réalisations | reseaux/visuels/2026-11-18-krusty/ |
+| jeu 07/01 | 19 h 00 | 27 | Carrousel 8 planches  ·  Pilier « réalisations | reseaux/visuels/2026-12-02-sweet-dream/ |
+| sam 09/01 | 10 h 30 | 28 | Carrousel 8 planches  ·  Pilier « réalisations | reseaux/visuels/2026-11-25-solaire-66/ |
+| lun 11/01 | 12 h 30 | 14 | Carrousel  ·  Pilier 2, réglementation | — |
+| mar 12/01 | 8 h 00 | 18 | Carrousel  ·  Pilier 2, conformité | — |
+| mer 13/01 | 18 h 30 | 22 | Carrousel  ·  Pilier 2, conformité | — |
 
 ---
 
 ## mercredi 2 décembre 2026 · 18 h 30 — n° 21
 
 *Carrousel  ·  Pilier 4, saisonnalité & valeurs*
+
+**Planches** — `reseaux/visuels/2026-11-30-vitrine-trottoir/` — 7 planches
 
 **Accroche** — **« Votre vitrine de Noël est faite pour celui qui passe. Pas pour celui qui est dedans. »**
 
@@ -158,6 +167,8 @@ deux, huit et vingt-cinq mètres : les horaires disparaissent avant le nom.
 
 *Carrousel  ·  Pédagogie couleur*
 
+**Planches** — `reseaux/visuels/2026-10-26-couleurs/` — 7 planches
+
 **Accroche** — **« Votre couleur dit déjà ce que vous vendez. »**
 
 ### Légende, à copier
@@ -218,6 +229,8 @@ le même sur bleu marine, parfaitement lisible.
 ## samedi 5 décembre 2026 · 10 h 30 — n° 2
 
 *Carrousel  ·  Réglementation enseigne*
+
+**Planches** — `reseaux/visuels/2026-11-10-enseigne/` — 7 planches
 
 **Accroche** — **« Votre enseigne a besoin d'une autorisation. Pas d'une déclaration. »**
 
@@ -287,6 +300,8 @@ commune.
 
 *Dilemme A/B  ·  Interactivité*
 
+**Planches** — `reseaux/visuels/2026-10-29-dilemme/` — 2 planches
+
 **Accroche** — **« Laquelle se lit depuis le trottoir d'en face ? »**
 
 ### Légende, à copier
@@ -340,6 +355,8 @@ illisible, la sans-serif reste lisible.
 
 *REEL 24 s  ·  Matières & impression*
 
+**Planches** — `reseaux/visuels/2026-11-06-reel-cmjn/` — 5 planches
+
 ### Légende, à copier
 
 Votre bleu à l'écran n'existe pas sur le papier.
@@ -385,6 +402,8 @@ commentaire.
 ## mercredi 9 décembre 2026 · 18 h 30 — n° 5
 
 *Carrousel  ·  Typographie*
+
+**Planches** — `reseaux/visuels/2026-11-02-typographie/` — 6 planches
 
 **Accroche** — **« Cette police est magnifique. Et elle va vous coûter des clients. »**
 
@@ -443,6 +462,8 @@ lecture, la tenue en petit corps, et les droits d'utilisation commerciale.
 
 *Carrousel  ·  Droits et propriété*
 
+**Planches** — `reseaux/visuels/2026-11-03-droits/` — 5 planches
+
 **Accroche** — **« Qui possède votre logo ? »**
 
 ### Légende, à copier
@@ -500,6 +521,8 @@ supports, le territoire et la durée.
 
 *Quiz vrai/faux  ·  Interactivité*
 
+**Planches** — `reseaux/visuels/2026-11-05-quiz/` — 5 planches
+
 **Accroche** — **« 4 idées reçues. Combien allez-vous rater ? »**
 
 ### Légende, à copier
@@ -546,6 +569,8 @@ faux, la réponse apparaissant sur le visuel suivant.
 ## lundi 14 décembre 2026 · 12 h 30 — n° 9
 
 *Carrousel  ·  Pilier 1, conseils & pédagogie de marque*
+
+**Planches** — `reseaux/visuels/2026-11-14-logo-reduction/` — 6 planches
 
 **Accroche** — **« Votre logo tient-il sur un stylo ? »**
 
@@ -607,6 +632,8 @@ visite, polo brodé, flanc de camionnette, panneau de chantier, favicon.
 ## mardi 15 décembre 2026 · 8 h 00 — n° 10
 
 *Carrousel  ·  Pilier 2, réglementation*
+
+**Planches** — `reseaux/visuels/2026-10-27-enseigne-hiver/` — 6 planches
 
 **Accroche** — **« Depuis dimanche, votre enseigne s'allume une heure plus tôt. »**
 
@@ -682,6 +709,8 @@ soumises à des plages d'extinction nocturne fixées par la commune.
 
 *Dilemme A/B  ·  Pilier 5, interactivité*
 
+**Planches** — `reseaux/visuels/2026-11-12-dilemme-carte/` — 2 planches
+
 **Accroche** — **« Même carte, mêmes prix. Une seule fait commander le plat le plus cher. »**
 
 ### Légende, à copier
@@ -743,6 +772,8 @@ typographie sont identiques.
 ## jeudi 17 décembre 2026 · 19 h 00 — n° 12
 
 *REEL 23 s  ·  Pilier 3, supports & matières*
+
+**Planches** — `reseaux/visuels/2026-11-13-reel-vitrophanie/` — 5 planches
 
 **Accroche** — **Écran dessiné**, pas de tournage. Une vitrine nue en élévation, avec sa
 cote de 6 m² tracée dessous. Texte : **« Vous avez un panneau de 6 m². Il
@@ -815,6 +846,8 @@ terminée, éclairée de l'intérieur à la nuit tombée.
 
 *Carrousel 7 planches  ·  Pilier 1, conseils & pédagogie de marque*
 
+**Planches** — `reseaux/visuels/2026-11-16-fichier-vectoriel/` — 7 planches
+
 **Accroche** — **« Pourquoi je vous demande un fichier vectoriel. »**
 
 ### Légende, à copier
@@ -873,87 +906,11 @@ petite échelle.
 
 ---
 
-## lundi 21 décembre 2026 · 12 h 30 — n° 14
-
-*Carrousel  ·  Pilier 2, réglementation*
-
-**Accroche** — **« Votre slogan en anglais est-il légal ? »**
-
-### Légende, à copier
-
-La question revient à chaque création d'entreprise, et la réponse
-surprend : oui, vous pouvez appeler votre boutique comme vous voulez. Mais
-ce que vous **écrivez autour** suit une autre logique.
-
-Le principe tient en une phrase. En France, l'information du consommateur
-et la publicité doivent être compréhensibles en français — c'est ce qu'on
-appelle couramment la loi Toubon.
-
-La ligne de partage serait celle-ci, et je l'écris au conditionnel parce
-que je préfère vous dire ce que je n'ai pas vérifié plutôt que de vous
-donner une certitude fausse.
-
-Ce qui vous **nomme** — une dénomination sociale, un nom commercial, une
-marque déposée, une enseigne — relèverait de votre identité, et resterait
-libre. « Sunset Coffee » ne serait pas en cause.
-
-Ce qui **informe** — un slogan, un descriptif de service, une promotion,
-une mention sur un flyer ou un menu — serait attendu en français, ou
-accompagné d'une version française. « Best coffee in town, open all day »
-sur un store, c'est de l'information.
-
-La parade n'est pas juridique, elle est graphique. On ne retire rien : on
-ajoute une ligne. Le nom reste en grand, et la promesse se lit en français
-dessous, dans un corps plus petit. Bien fait, ça n'alourdit pas le visuel,
-ça le hiérarchise — et ça parle à la moitié des clients qui ne lisent pas
-l'anglais.
-
-Pour le catalan, la question ne se pose pas dans les mêmes termes : une
-carte bilingue français/catalan contient du français. C'est l'unilingue
-étranger qui expose.
-
-**Vous avez un slogan en anglais ?** Postez-le en commentaire : je vous
-propose la ligne française qui va dessous sans casser votre mise en page.
-
-### Hashtags
-
-`#graphistePerpignan #Perpignan #PaysCatalan #CommerceLocal66 #ArtisanDuRoussillon #Occitanie #identitevisuelle #charteGraphique`
-
-### Texte alternatif
-
-Carrousel de six visuels sur l'obligation d'emploi du français dans la
-publicité. Une devanture portant un slogan en anglais ouvre la série. Un
-visuel sépare en deux colonnes ce qui nomme une entreprise — nom, marque,
-enseigne — et ce qui informe le client — slogan, descriptif, promotion. Une
-mise en situation montre un nom anglais en grand avec la même promesse en
-français en plus petit dessous.
-
-### À fournir
-
-- **Trois vérifications à la source, sur Légifrance ou service-public.gouv.fr
-  — sans elles, ce carrousel ne part pas :**
-  1. le périmètre exact de l'obligation de français (publicité ? information
-     du consommateur ? enseigne ?) ;
-  2. le **régime des marques déposées et des noms commerciaux** : l'exemption
-     existe-t-elle, et jusqu'où ;
-  3. si une **traduction** est exigée, et sous quelle forme (même support ?
-     lisibilité équivalente ?).
-  Chaque point confirmé peut passer de « serait » à « est » dans la légende
-  et sur les slides. **Chaque point non confirmé reste au conditionnel.**
-- ~~La photo de devanture de la S1~~ : **plus rien à fournir**. Les six
-  planches sont dessinées. Leur dossier n'existe plus sur le disque
-  depuis la sortie du calendrier — le gabarit `francais-devanture` les
-  reproduit à l'identique dès que sa clé est remise.
-- Quand les trois points seront confirmés, **ajoutez-les à la liste des faits
-  réglementaires vérifiés** du cahier des charges, avec leur date.
-
----
-
----
-
-## mardi 22 décembre 2026 · 8 h 00 — n° 15
+## lundi 21 décembre 2026 · 12 h 30 — n° 15
 
 *Quiz 4 choix  ·  Pilier 5, interactivité*
+
+**Planches** — `reseaux/visuels/2026-11-19-quiz-matieres/` — 5 planches
 
 **Accroche** — **« Quatre supports en gros plan. Vous en reconnaissez combien ? »**
 
@@ -1022,9 +979,11 @@ leur usage.
 
 ---
 
-## mercredi 23 décembre 2026 · 18 h 30 — n° 15 bis
+## mardi 22 décembre 2026 · 8 h 00 — n° 15 bis
 
 *Carrousel 7 planches  ·  Pilier 1, conseils & pédagogie de marque*
+
+**Planches** — `reseaux/visuels/2026-11-21-quatre-supports/` — 7 planches
 
 **Accroche** — **« Un visuel. Quatre supports. Quatre dessins. »**
 
@@ -1085,9 +1044,11 @@ centimètres, dix-huit centimètres, quinze centimètres et deux mètres.
 
 ---
 
-## lundi 28 décembre 2026 · 12 h 30 — n° 17
+## mercredi 23 décembre 2026 · 18 h 30 — n° 17
 
 *Carrousel  ·  Pilier 1, conseils stratégiques*
+
+**Planches** — `reseaux/visuels/2026-11-23-retroplanning/` — 6 planches
 
 **Accroche** — **« Pour Noël, c'est passé. Pour janvier, c'est maintenant. »**
 
@@ -1170,81 +1131,141 @@ compter : le texte à écrire, le fichier à préparer, les adresses à réunir.
 
 ---
 
-## mardi 29 décembre 2026 · 8 h 00 — n° 18
+## lundi 28 décembre 2026 · 12 h 30 — n° 19
 
-*Carrousel  ·  Pilier 2, conformité*
+*Dilemme A/B  ·  Pilier 5, interactivité*
 
-**Accroche** — **« Votre bel emballage de fête a une mention à porter. »**
+**Planches** — `reseaux/visuels/2026-11-26-dilemme-voeux/` — 2 planches
+
+**Accroche** — **« Laquelle finit sur le frigo ? »**
 
 ### Légende, à copier
 
-Un emballage, ce n'est pas qu'un décor. C'est aussi un support
-réglementé — et c'est la mauvaise surprise classique du mois de novembre.
+Deux cartes de vœux. Même papier, même logo, même budget d'impression.
 
-Un emballage destiné au grand public devrait porter une signalétique de
-tri : le pictogramme accompagné de la consigne, élément par élément. Le
-cadre généralement cité est la loi AGEC de 2020.
+La A dit « Joyeuses fêtes et bonne année ». La B dit merci d'être venu,
+donne la date de réouverture et promet la table du fond.
 
-Je vous donne ce point au conditionnel, et volontairement. Les règles
-précises — ce qui est concerné, les allègements pour les très petites
-surfaces, les exclusions — je ne les ai pas confirmées sur une fiche
-officielle à jour, et je préfère vous le dire que vous servir un chiffre
-faux. Les deux interlocuteurs qui répondent vraiment sont votre
-éco-organisme et votre imprimeur.
+La A est irréprochable. Elle est aussi interchangeable : changez le logo,
+elle marche pour n'importe quelle entreprise de France. C'est précisément
+le problème. Une carte qui pourrait venir de n'importe qui ne vient de
+personne.
 
-Mais l'essentiel ne dépend pas du détail de la règle, et c'est ça qui vous
-concerne aujourd'hui.
+La B prend un risque. Elle est moins centrée, moins propre, et elle dit
+quelque chose que vous seul pouvez dire. Elle a une date dedans. Elle
+donne une raison de la garder.
 
-Cette signalétique prend de la place. Un emplacement, une taille minimale
-pour rester lisible, une zone propre autour. Si elle n'est pas prévue au
-moment du dessin, elle finit collée en travers d'un visuel qu'on avait
-soigné — ou elle oblige à refaire le fichier.
+Une carte de vœux imprimée coûte plus cher qu'un e-mail groupé. Ce qu'on
+achète en payant ce prix, ce n'est pas le papier : c'est le fait qu'elle
+reste posée quelque part pendant trois semaines. Un vœu générique ne
+reste pas posé. Il est lu une fois, puis jeté.
 
-Le bon ordre est simple. L'éco-organisme dit ce qu'il faut afficher.
-L'imprimeur dit à quelle taille c'est lisible sur le support choisi. Le
-dessin se construit avec les deux, pas contre eux.
+Alors la question n'est pas « quel visuel ». C'est « qu'est-ce que j'ai à
+dire à ces gens-là, que personne d'autre ne peut leur dire ».
 
-Un emballage de Noël qui se refait, c'est un emballage qui arrive en
-janvier.
+Le reste, la mise en page, c'est mon travail.
 
-**Vous préparez un emballage pour les fêtes ?** Dites-moi en commentaire
-ce que vous vendez : je vous dis quelles questions poser, et à qui.
+**A ou B ?** Votez en commentaire, et dites-moi pourquoi : c'est le
+pourquoi qui m'intéresse.
 
 ### Hashtags
 
-`#printdesign #designgraphique #identitevisuelle #charteGraphique #directionArtistique #brandingLocal #packaging #commercantsPerpignan #PyreneesOrientales #ArtisanDuRoussillon`
+`#identitevisuelle #creationlogo #designgraphique #charteGraphique #directionArtistique #graphismeFrance #printdesign #carteDeVoeux #graphistePerpignan #PaysCatalan`
 
 ### Texte alternatif
 
-Carrousel de sept visuels sur la place de la signalétique de tri dans le
-dessin d'un emballage. Un sachet cadeau est montré de face, puis au trait
-avec un rectangle vide cerné de corail réservé au dos. Deux colonnes
-opposent une méthode barrée, « on dessine puis on cherche où la mettre », à
-une méthode validée, « on réserve la zone puis on dessine autour ».
+Deux cartes de vœux comparées côte à côte, même papier et même logo. La
+carte A, étiquetée en bleu marine, porte un logo centré et la seule mention
+« Joyeuses fêtes et bonne année ». La carte B, étiquetée en violet, place le
+logo en pied et consacre le haut de la carte à un message daté et
+personnel.
 
 ### À fournir
 
-- **La vérification réglementaire, avant toute publication.** Trois points à
-  trancher : (1) la fiche de `entreprendre.service-public.gouv.fr` sur la
-  signalétique de tri, qui porte sa date de mise à jour ; (2) la consigne
-  écrite de l'éco-organisme concerné — Citeo ou Adelphe selon le cas ; (3)
-  la règle applicable à un emballage remis en boutique par un commerçant,
-  qui n'est pas forcément celle d'un produit vendu en grande surface. Si la
-  vérification contredit le carrousel, la slide 3 et le troisième paragraphe
-  de la légende se réécrivent — pas le reste.
-- ~~Les 7 slides~~ et ~~un sachet à photographier~~ : **faits**. Le
-  gabarit `emballage-tri` dessine les sept planches, sachet kraft
-  compris. Il n'est plus appelé par le cycle depuis le 23 octobre —
-  donc plus de dossier dans `reseaux/visuels/` — et il reproduira tout
-  le jour où sa clé revient dans `GABARITS`.
+- Les 2 images. Même papier, même logo, même lumière : la comparaison ne
+  vaut que si la seule variable est le texte. C'est le piège de ce format.
+- Le logo neutre utilisé ne doit ressembler à aucun client. Un pictogramme
+  abstrait suffit.
+- **Préparez votre réponse aux commentaires.** Ce format fait parler : la
+  moitié de son intérêt est dans les réponses sous 24 h.
 
 ---
+
+---
+
+## mardi 29 décembre 2026 · 8 h 00 — n° 20
+
+*REEL 24 s  ·  Pilier 3, matières & fabrication*
+
+**Planches** — `reseaux/visuels/2026-11-27-reel-matieres/` — 5 planches
+
+**Accroche** — **Écran dessiné**, pas de tournage. Un gaufrage en plein cadre, rendu par une
+ombre et une lumière décalées — comme il se voit quand la lampe est posée
+presque à plat. Texte : **« Ce que vos clients sentent avant de lire. »**
+
+### Légende, à copier
+
+Votre client touche votre carte avant de la lire.
+
+C'est la partie du travail qu'on ne voit pas sur un écran, et c'est
+souvent celle qui décide si le support est gardé ou jeté.
+
+Le grammage d'abord. C'est le poids du papier. Un cent vingt grammes se
+plie entre les doigts. Un trois cent cinquante grammes tient droit, se
+pose debout, et fait un petit bruit sec quand on le dépose. L'écart de
+prix est faible. L'écart de perception, non.
+
+Le gaufrage ensuite. C'est un relief pressé dans la fibre : pas d'encre,
+pas de couleur. Il n'apparaît que lorsque la lumière arrive de côté. Sur
+une photo de face, il est invisible — ce qui explique qu'on l'oublie au
+moment de choisir, et qu'on le remarque toujours en main.
+
+La dorure à chaud enfin. Ce n'est pas de l'encre jaune : c'est une
+feuille métallisée pressée à chaud sur le papier. Elle réfléchit la
+lumière, elle change selon l'angle, et elle coûte un passage de plus en
+atelier. C'est le genre de détail qui se garde sur un buffet pendant
+trois semaines.
+
+Un seul conseil pour vos supports de fin d'année : **choisissez la matière
+avant le dessin**, pas après. Un visuel soigné sur un papier triste
+déçoit. Un visuel sobre sur un beau papier se garde. ✨
+
+**Lequel des trois vous attire le plus ?** Dites-le en commentaire.
+
+### Hashtags
+
+`#graphistePerpignan #Perpignan #PyreneesOrientales #PaysCatalan #CommerceLocal66 #ArtisanDuRoussillon #Occitanie #IdentiteVisuelle #printdesign #charteGraphique`
+
+### Texte alternatif
+
+Vidéo courte sur les matières d'une carte imprimée. Un motif gaufré est
+dessiné en lumière rasante, puis montré deux fois côte à côte, éclairé de
+côté puis de face — de face le relief disparaît presque. Deux feuilles vues
+sur la tranche montrent qu'un cent vingt grammes s'affaisse là où un trois
+cent cinquante grammes reste droit. Un filet de dorure est montré deux fois,
+brillant sous un angle et sombre sous un autre.
+
+### À fournir
+
+- **Rien à filmer.** Les cinq écrans sont dessinés et prêts.
+- *C'est le reel que je referais en priorité le jour où ce sera possible*,
+  et c'est le seul dont je le dise. Les échantillons — un papier léger, un
+  papier épais, un gaufrage, une dorure — vos imprimeurs partenaires en ont
+  des chutes et ils les donnent. Le seul point technique est **la lumière
+  rasante** : une lampe posée presque à plat sur la table, pas au plafond.
+  Sans ça le gaufrage ne se voit pas, et le plan ne raconte rien.
+- Les écrans se remplacent **un par un** : une vraie macro de gaufrage peut
+  prendre la place de l'écran 1 sans toucher aux quatre autres.
+
+# SEMAINE 6 — du lundi 30 novembre au dimanche 6 décembre
 
 ---
 
 ## mercredi 30 décembre 2026 · 18 h 30 — n° 24
 
 *REEL 30 s  ·  Pilier 7, démarche studio*
+
+**Planches** — `reseaux/visuels/2026-12-05-reel-bilan/` — 6 planches
 
 **Accroche** — **Écran dessiné**, pas de tournage. Deux pages de calendrier mural côte à
 côte, décembre 2026 et janvier 2027, rigoureusement identiques sauf le nom
@@ -1320,220 +1341,11 @@ un panneau et un polo brodé, où il devient une tache grossière.
 
 ---
 
-## samedi 2 janvier 2027 · 10 h 30 — n° 19
-
-*Dilemme A/B  ·  Pilier 5, interactivité*
-
-**Accroche** — **« Laquelle finit sur le frigo ? »**
-
-### Légende, à copier
-
-Deux cartes de vœux. Même papier, même logo, même budget d'impression.
-
-La A dit « Joyeuses fêtes et bonne année ». La B dit merci d'être venu,
-donne la date de réouverture et promet la table du fond.
-
-La A est irréprochable. Elle est aussi interchangeable : changez le logo,
-elle marche pour n'importe quelle entreprise de France. C'est précisément
-le problème. Une carte qui pourrait venir de n'importe qui ne vient de
-personne.
-
-La B prend un risque. Elle est moins centrée, moins propre, et elle dit
-quelque chose que vous seul pouvez dire. Elle a une date dedans. Elle
-donne une raison de la garder.
-
-Une carte de vœux imprimée coûte plus cher qu'un e-mail groupé. Ce qu'on
-achète en payant ce prix, ce n'est pas le papier : c'est le fait qu'elle
-reste posée quelque part pendant trois semaines. Un vœu générique ne
-reste pas posé. Il est lu une fois, puis jeté.
-
-Alors la question n'est pas « quel visuel ». C'est « qu'est-ce que j'ai à
-dire à ces gens-là, que personne d'autre ne peut leur dire ».
-
-Le reste, la mise en page, c'est mon travail.
-
-**A ou B ?** Votez en commentaire, et dites-moi pourquoi : c'est le
-pourquoi qui m'intéresse.
-
-### Hashtags
-
-`#identitevisuelle #creationlogo #designgraphique #charteGraphique #directionArtistique #graphismeFrance #printdesign #carteDeVoeux #graphistePerpignan #PaysCatalan`
-
-### Texte alternatif
-
-Deux cartes de vœux comparées côte à côte, même papier et même logo. La
-carte A, étiquetée en bleu marine, porte un logo centré et la seule mention
-« Joyeuses fêtes et bonne année ». La carte B, étiquetée en violet, place le
-logo en pied et consacre le haut de la carte à un message daté et
-personnel.
-
-### À fournir
-
-- Les 2 images. Même papier, même logo, même lumière : la comparaison ne
-  vaut que si la seule variable est le texte. C'est le piège de ce format.
-- Le logo neutre utilisé ne doit ressembler à aucun client. Un pictogramme
-  abstrait suffit.
-- **Préparez votre réponse aux commentaires.** Ce format fait parler : la
-  moitié de son intérêt est dans les réponses sous 24 h.
-
----
-
----
-
-## lundi 4 janvier 2027 · 12 h 30 — n° 20
-
-*REEL 24 s  ·  Pilier 3, matières & fabrication*
-
-**Accroche** — **Écran dessiné**, pas de tournage. Un gaufrage en plein cadre, rendu par une
-ombre et une lumière décalées — comme il se voit quand la lampe est posée
-presque à plat. Texte : **« Ce que vos clients sentent avant de lire. »**
-
-### Légende, à copier
-
-Votre client touche votre carte avant de la lire.
-
-C'est la partie du travail qu'on ne voit pas sur un écran, et c'est
-souvent celle qui décide si le support est gardé ou jeté.
-
-Le grammage d'abord. C'est le poids du papier. Un cent vingt grammes se
-plie entre les doigts. Un trois cent cinquante grammes tient droit, se
-pose debout, et fait un petit bruit sec quand on le dépose. L'écart de
-prix est faible. L'écart de perception, non.
-
-Le gaufrage ensuite. C'est un relief pressé dans la fibre : pas d'encre,
-pas de couleur. Il n'apparaît que lorsque la lumière arrive de côté. Sur
-une photo de face, il est invisible — ce qui explique qu'on l'oublie au
-moment de choisir, et qu'on le remarque toujours en main.
-
-La dorure à chaud enfin. Ce n'est pas de l'encre jaune : c'est une
-feuille métallisée pressée à chaud sur le papier. Elle réfléchit la
-lumière, elle change selon l'angle, et elle coûte un passage de plus en
-atelier. C'est le genre de détail qui se garde sur un buffet pendant
-trois semaines.
-
-Un seul conseil pour vos supports de fin d'année : **choisissez la matière
-avant le dessin**, pas après. Un visuel soigné sur un papier triste
-déçoit. Un visuel sobre sur un beau papier se garde. ✨
-
-**Lequel des trois vous attire le plus ?** Dites-le en commentaire.
-
-### Hashtags
-
-`#graphistePerpignan #Perpignan #PyreneesOrientales #PaysCatalan #CommerceLocal66 #ArtisanDuRoussillon #Occitanie #IdentiteVisuelle #printdesign #charteGraphique`
-
-### Texte alternatif
-
-Vidéo courte sur les matières d'une carte imprimée. Un motif gaufré est
-dessiné en lumière rasante, puis montré deux fois côte à côte, éclairé de
-côté puis de face — de face le relief disparaît presque. Deux feuilles vues
-sur la tranche montrent qu'un cent vingt grammes s'affaisse là où un trois
-cent cinquante grammes reste droit. Un filet de dorure est montré deux fois,
-brillant sous un angle et sombre sous un autre.
-
-### À fournir
-
-- **Rien à filmer.** Les cinq écrans sont dessinés et prêts.
-- *C'est le reel que je referais en priorité le jour où ce sera possible*,
-  et c'est le seul dont je le dise. Les échantillons — un papier léger, un
-  papier épais, un gaufrage, une dorure — vos imprimeurs partenaires en ont
-  des chutes et ils les donnent. Le seul point technique est **la lumière
-  rasante** : une lampe posée presque à plat sur la table, pas au plafond.
-  Sans ça le gaufrage ne se voit pas, et le plan ne raconte rien.
-- Les écrans se remplacent **un par un** : une vraie macro de gaufrage peut
-  prendre la place de l'écran 1 sans toucher aux quatre autres.
-
-# SEMAINE 6 — du lundi 30 novembre au dimanche 6 décembre
-
----
-
-## mardi 5 janvier 2027 · 8 h 00 — n° 22
-
-*Carrousel  ·  Pilier 2, conformité*
-
-**Accroche** — **« Un sticker de Noël sur votre vitrine : enseigne, publicité, ou rien du tout ? »**
-
-### Légende, à copier
-
-*Troisième et dernier volet. On a vu la matière, puis la composition
-vue du trottoir. Il reste ce que personne ne demande avant de
-commander.*
-
-Décembre arrive, et avec lui les adhésifs de vitrine. Flocons, sapins,
-« -30 % jusqu'au 24 ». Personne ne se demande si c'est encadré. C'est en
-partie le cas.
-
-La distinction de base, d'abord, parce qu'elle est mal connue et qu'elle
-est au cœur du sujet. Une **enseigne** dit qui vous êtes et où vous êtes :
-elle fait l'objet d'une **autorisation préalable** du maire, au titre de
-l'article L.581-18 du code de l'environnement. Une **publicité** ou une
-préenseigne dit ce que vous vendez et à quel prix : on la **déclare**.
-
-Ce n'est pas une nuance de vocabulaire. Une déclaration, on la dépose et
-on avance. Une autorisation, on l'attend.
-
-Un décor de Noël purement décoratif n'est pas une enseigne. Un adhésif
-« -30 % » qui couvre la moitié de votre vitrine, en revanche, relèverait
-plutôt de la publicité. Je vous le donne au conditionnel : la réponse
-dépend du Règlement Local de Publicité de votre commune, de la surface
-concernée et de la durée, et aucun post Instagram ne peut la trancher pour
-votre rue.
-
-Ce que je peux vous dire avec certitude, c'est où aller chercher. Le RLP
-et le PLU de votre commune fixent les surfaces admises, les durées, les
-règles d'éclairage et les horaires d'extinction nocturne. Et à Perpignan,
-une partie du centre ancien est en secteur patrimonial protégé :
-l'architecte des Bâtiments de France y donne son accord, y compris sur des
-choses qu'on n'attend pas, comme la saturation des couleurs.
-
-Un point de vigilance, celui-là vérifié. Si vous touchez à l'enseigne
-elle-même pour l'occasion, le formulaire est le **Cerfa n° 16308\*01**,
-avec sa notice 52393#01. Pas le 14798\*01 : il est périmé, et depuis le
-1er juillet 2026 un dossier déposé avec l'ancien formulaire est considéré
-comme incomplet. Il remonte encore massivement dans les recherches, y
-compris sur des pages de mairies.
-
-Le réflexe utile tient en un appel. Le service urbanisme de votre mairie
-répond, c'est gratuit, et ça prend dix minutes avant de commander
-l'adhésif plutôt qu'après.
-
-**Dites-moi votre commune en commentaire** : je vous dis quelle question
-poser.
-
-### Hashtags
-
-`#enseigne #signaletique #commercantsPerpignan #restaurateur66 #ouvertureCommerce #nouvelleEntreprise #reglementation #vitrophanie #graphistePerpignan #IdentiteVisuelle`
-
-### Texte alternatif
-
-Carrousel de cinq visuels sur les règles d'affichage d'une vitrine de fin
-d'année. Deux blocs opposent l'enseigne, encadrée en violet, qui fait
-l'objet d'une autorisation, et la publicité, encadrée en bleu marine, qui
-fait l'objet d'une déclaration. Un encadré corail rappelle que le formulaire
-en vigueur est le Cerfa 16308\*01 et que le 14798\*01 est périmé.
-
-### À fournir
-
-- **Deux vérifications avant publication**, toutes deux au service urbanisme
-  de Perpignan ou de la commune concernée : (1) la qualification d'un
-  adhésif promotionnel temporaire de vitrine — publicité ou dispositif
-  exempté, et à partir de quelle surface ; (2) les règles d'extinction
-  nocturne applicables localement. Ce sont les deux seuls points du
-  carrousel au conditionnel ; si la réponse est claire, on peut remplacer le
-  conditionnel par du factuel, et la publication gagne beaucoup.
-- ~~Une photo de vitrine avec adhésifs de fêtes~~ et ~~les 6 slides~~ :
-  **faits**. Gabarit `sticker-enseigne`, six planches. Leur dossier
-  n'existe plus sur le disque depuis la sortie du calendrier ; le
-  gabarit les reproduit à l'identique dès que sa clé est remise.
-  L'astérisque du numéro de Cerfa avait été contrôlée sur l'image :
-  `16308*01` sortait entier, sur la S5 et dans le texte de la S5.
-
----
-
----
-
-## mercredi 6 janvier 2027 · 18 h 30 — n° 23
+## samedi 2 janvier 2027 · 10 h 30 — n° 23
 
 *Quiz  ·  Pilier 5, interactivité*
+
+**Planches** — `reseaux/visuels/2026-12-03-quiz-fin-annee/` — 6 planches
 
 **Accroche** — **« 4 idées reçues sur vos impressions de fin d'année. Vous en avez combien de justes ? »**
 
@@ -1595,9 +1407,11 @@ violet pour la dernière.
 
 ---
 
-## jeudi 7 janvier 2027 · 19 h 00 — n° 29
+## lundi 4 janvier 2027 · 12 h 30 — n° 29
 
 *Carrousel 6 planches  ·  Pilier « preuve »*
+
+**Planches** — `reseaux/visuels/2026-12-01-avis-clients/` — 6 planches
 
 **Accroche** — **« Ils parlent d'écoute avant de parler du dessin. Et ça m'a touchée plus que je ne l'aurais cru. »**
 
@@ -1668,9 +1482,11 @@ résume la méthode qui en découle.
 
 ---
 
-## samedi 9 janvier 2027 · 10 h 30 — n° 25
+## mardi 5 janvier 2027 · 8 h 00 — n° 25
 
 *Carrousel 7 planches  ·  Pilier « réalisations »  ·  **BIG FOOD***
+
+**Planches** — `reseaux/visuels/2026-11-07-big-food/` — 7 planches
 
 > ⚠ **Planches incomplètes.** Déposer `clients/big-food.png`, `clients/big-food-2lignes.png` dans `reseaux/visuels/sources/`, puis relancer `python3 reseaux/visuels.py --tout`.
 
@@ -1738,9 +1554,11 @@ ligne, légendées « en grand », « sur une carte », « en favicon ».
 
 ---
 
-## lundi 11 janvier 2027 · 12 h 30 — n° 26
+## mercredi 6 janvier 2027 · 18 h 30 — n° 26
 
 *Carrousel 8 planches  ·  Pilier « réalisations »  ·  **KRUSTY***
+
+**Planches** — `reseaux/visuels/2026-11-18-krusty/` — 8 planches
 
 > ⚠ **Planches incomplètes.** Déposer `clients/krusty.png`, `clients/krusty-depliant.png` dans `reseaux/visuels/sources/`, puis relancer `python3 reseaux/visuels.py --tout`.
 
@@ -1822,9 +1640,11 @@ une carte, en favicon.
 
 ---
 
-## mardi 12 janvier 2027 · 8 h 00 — n° 27
+## jeudi 7 janvier 2027 · 19 h 00 — n° 27
 
 *Carrousel 8 planches  ·  Pilier « réalisations »  ·  **SWEET DREAM***
+
+**Planches** — `reseaux/visuels/2026-12-02-sweet-dream/` — 8 planches
 
 > ⚠ **Planches incomplètes.** Déposer `clients/sweet-dream.png`, `clients/sweet-dream-2lignes.png`, `clients/sweet-dream-depliant.png` dans `reseaux/visuels/sources/`, puis relancer `python3 reseaux/visuels.py --tout`.
 
@@ -1891,9 +1711,11 @@ premier plan.
 
 ---
 
-## mercredi 13 janvier 2027 · 18 h 30 — n° 28
+## samedi 9 janvier 2027 · 10 h 30 — n° 28
 
 *Carrousel 8 planches  ·  Pilier « réalisations »  ·  **Solaire 66***
+
+**Planches** — `reseaux/visuels/2026-11-25-solaire-66/` — 8 planches
 
 > ⚠ **Planches incomplètes.** Déposer `clients/solaire-66-logo.png`, `clients/solaire-66-logo-mono-bleu.png`, `clients/solaire-66-logo-mono-blanc.png`, `clients/solaire-66-carte-recto.png`, `clients/solaire-66-carte-verso.png`, `clients/solaire-66-panneau.png` dans `reseaux/visuels/sources/`, puis relancer `python3 reseaux/visuels.py --tout`.
 
@@ -1969,6 +1791,253 @@ petit. »
 `reseaux/visuels/sources/` : bleu `#10638b`, noir `#1d1d1b`, et blanc pour
 les fonds sombres. Elles sont utilisables telles quelles par le client —
 gravure, broderie, tampon.
+
+---
+
+---
+
+## lundi 11 janvier 2027 · 12 h 30 — n° 14
+
+*Carrousel  ·  Pilier 2, réglementation*
+
+**Planches** — hors calendrier d'origine — pas de dossier de planches
+
+> ⚠ **Aucune planche produite.** Le texte est écrit et validé, le visuel reste entièrement à faire. À programmer seulement une fois les planches dessinées.
+
+**Accroche** — **« Votre slogan en anglais est-il légal ? »**
+
+### Légende, à copier
+
+La question revient à chaque création d'entreprise, et la réponse
+surprend : oui, vous pouvez appeler votre boutique comme vous voulez. Mais
+ce que vous **écrivez autour** suit une autre logique.
+
+Le principe tient en une phrase. En France, l'information du consommateur
+et la publicité doivent être compréhensibles en français — c'est ce qu'on
+appelle couramment la loi Toubon.
+
+La ligne de partage serait celle-ci, et je l'écris au conditionnel parce
+que je préfère vous dire ce que je n'ai pas vérifié plutôt que de vous
+donner une certitude fausse.
+
+Ce qui vous **nomme** — une dénomination sociale, un nom commercial, une
+marque déposée, une enseigne — relèverait de votre identité, et resterait
+libre. « Sunset Coffee » ne serait pas en cause.
+
+Ce qui **informe** — un slogan, un descriptif de service, une promotion,
+une mention sur un flyer ou un menu — serait attendu en français, ou
+accompagné d'une version française. « Best coffee in town, open all day »
+sur un store, c'est de l'information.
+
+La parade n'est pas juridique, elle est graphique. On ne retire rien : on
+ajoute une ligne. Le nom reste en grand, et la promesse se lit en français
+dessous, dans un corps plus petit. Bien fait, ça n'alourdit pas le visuel,
+ça le hiérarchise — et ça parle à la moitié des clients qui ne lisent pas
+l'anglais.
+
+Pour le catalan, la question ne se pose pas dans les mêmes termes : une
+carte bilingue français/catalan contient du français. C'est l'unilingue
+étranger qui expose.
+
+**Vous avez un slogan en anglais ?** Postez-le en commentaire : je vous
+propose la ligne française qui va dessous sans casser votre mise en page.
+
+### Hashtags
+
+`#graphistePerpignan #Perpignan #PaysCatalan #CommerceLocal66 #ArtisanDuRoussillon #Occitanie #identitevisuelle #charteGraphique`
+
+### Texte alternatif
+
+Carrousel de six visuels sur l'obligation d'emploi du français dans la
+publicité. Une devanture portant un slogan en anglais ouvre la série. Un
+visuel sépare en deux colonnes ce qui nomme une entreprise — nom, marque,
+enseigne — et ce qui informe le client — slogan, descriptif, promotion. Une
+mise en situation montre un nom anglais en grand avec la même promesse en
+français en plus petit dessous.
+
+### À fournir
+
+- **Trois vérifications à la source, sur Légifrance ou service-public.gouv.fr
+  — sans elles, ce carrousel ne part pas :**
+  1. le périmètre exact de l'obligation de français (publicité ? information
+     du consommateur ? enseigne ?) ;
+  2. le **régime des marques déposées et des noms commerciaux** : l'exemption
+     existe-t-elle, et jusqu'où ;
+  3. si une **traduction** est exigée, et sous quelle forme (même support ?
+     lisibilité équivalente ?).
+  Chaque point confirmé peut passer de « serait » à « est » dans la légende
+  et sur les slides. **Chaque point non confirmé reste au conditionnel.**
+- ~~La photo de devanture de la S1~~ : **plus rien à fournir**. Les six
+  planches sont dessinées. Leur dossier n'existe plus sur le disque
+  depuis la sortie du calendrier — le gabarit `francais-devanture` les
+  reproduit à l'identique dès que sa clé est remise.
+- Quand les trois points seront confirmés, **ajoutez-les à la liste des faits
+  réglementaires vérifiés** du cahier des charges, avec leur date.
+
+---
+
+---
+
+## mardi 12 janvier 2027 · 8 h 00 — n° 18
+
+*Carrousel  ·  Pilier 2, conformité*
+
+**Planches** — hors calendrier d'origine — pas de dossier de planches
+
+> ⚠ **Aucune planche produite.** Le texte est écrit et validé, le visuel reste entièrement à faire. À programmer seulement une fois les planches dessinées.
+
+**Accroche** — **« Votre bel emballage de fête a une mention à porter. »**
+
+### Légende, à copier
+
+Un emballage, ce n'est pas qu'un décor. C'est aussi un support
+réglementé — et c'est la mauvaise surprise classique du mois de novembre.
+
+Un emballage destiné au grand public devrait porter une signalétique de
+tri : le pictogramme accompagné de la consigne, élément par élément. Le
+cadre généralement cité est la loi AGEC de 2020.
+
+Je vous donne ce point au conditionnel, et volontairement. Les règles
+précises — ce qui est concerné, les allègements pour les très petites
+surfaces, les exclusions — je ne les ai pas confirmées sur une fiche
+officielle à jour, et je préfère vous le dire que vous servir un chiffre
+faux. Les deux interlocuteurs qui répondent vraiment sont votre
+éco-organisme et votre imprimeur.
+
+Mais l'essentiel ne dépend pas du détail de la règle, et c'est ça qui vous
+concerne aujourd'hui.
+
+Cette signalétique prend de la place. Un emplacement, une taille minimale
+pour rester lisible, une zone propre autour. Si elle n'est pas prévue au
+moment du dessin, elle finit collée en travers d'un visuel qu'on avait
+soigné — ou elle oblige à refaire le fichier.
+
+Le bon ordre est simple. L'éco-organisme dit ce qu'il faut afficher.
+L'imprimeur dit à quelle taille c'est lisible sur le support choisi. Le
+dessin se construit avec les deux, pas contre eux.
+
+Un emballage de Noël qui se refait, c'est un emballage qui arrive en
+janvier.
+
+**Vous préparez un emballage pour les fêtes ?** Dites-moi en commentaire
+ce que vous vendez : je vous dis quelles questions poser, et à qui.
+
+### Hashtags
+
+`#printdesign #designgraphique #identitevisuelle #charteGraphique #directionArtistique #brandingLocal #packaging #commercantsPerpignan #PyreneesOrientales #ArtisanDuRoussillon`
+
+### Texte alternatif
+
+Carrousel de sept visuels sur la place de la signalétique de tri dans le
+dessin d'un emballage. Un sachet cadeau est montré de face, puis au trait
+avec un rectangle vide cerné de corail réservé au dos. Deux colonnes
+opposent une méthode barrée, « on dessine puis on cherche où la mettre », à
+une méthode validée, « on réserve la zone puis on dessine autour ».
+
+### À fournir
+
+- **La vérification réglementaire, avant toute publication.** Trois points à
+  trancher : (1) la fiche de `entreprendre.service-public.gouv.fr` sur la
+  signalétique de tri, qui porte sa date de mise à jour ; (2) la consigne
+  écrite de l'éco-organisme concerné — Citeo ou Adelphe selon le cas ; (3)
+  la règle applicable à un emballage remis en boutique par un commerçant,
+  qui n'est pas forcément celle d'un produit vendu en grande surface. Si la
+  vérification contredit le carrousel, la slide 3 et le troisième paragraphe
+  de la légende se réécrivent — pas le reste.
+- ~~Les 7 slides~~ et ~~un sachet à photographier~~ : **faits**. Le
+  gabarit `emballage-tri` dessine les sept planches, sachet kraft
+  compris. Il n'est plus appelé par le cycle depuis le 23 octobre —
+  donc plus de dossier dans `reseaux/visuels/` — et il reproduira tout
+  le jour où sa clé revient dans `GABARITS`.
+
+---
+
+---
+
+## mercredi 13 janvier 2027 · 18 h 30 — n° 22
+
+*Carrousel  ·  Pilier 2, conformité*
+
+**Planches** — hors calendrier d'origine — pas de dossier de planches
+
+> ⚠ **Aucune planche produite.** Le texte est écrit et validé, le visuel reste entièrement à faire. À programmer seulement une fois les planches dessinées.
+
+**Accroche** — **« Un sticker de Noël sur votre vitrine : enseigne, publicité, ou rien du tout ? »**
+
+### Légende, à copier
+
+*Troisième et dernier volet. On a vu la matière, puis la composition
+vue du trottoir. Il reste ce que personne ne demande avant de
+commander.*
+
+Décembre arrive, et avec lui les adhésifs de vitrine. Flocons, sapins,
+« -30 % jusqu'au 24 ». Personne ne se demande si c'est encadré. C'est en
+partie le cas.
+
+La distinction de base, d'abord, parce qu'elle est mal connue et qu'elle
+est au cœur du sujet. Une **enseigne** dit qui vous êtes et où vous êtes :
+elle fait l'objet d'une **autorisation préalable** du maire, au titre de
+l'article L.581-18 du code de l'environnement. Une **publicité** ou une
+préenseigne dit ce que vous vendez et à quel prix : on la **déclare**.
+
+Ce n'est pas une nuance de vocabulaire. Une déclaration, on la dépose et
+on avance. Une autorisation, on l'attend.
+
+Un décor de Noël purement décoratif n'est pas une enseigne. Un adhésif
+« -30 % » qui couvre la moitié de votre vitrine, en revanche, relèverait
+plutôt de la publicité. Je vous le donne au conditionnel : la réponse
+dépend du Règlement Local de Publicité de votre commune, de la surface
+concernée et de la durée, et aucun post Instagram ne peut la trancher pour
+votre rue.
+
+Ce que je peux vous dire avec certitude, c'est où aller chercher. Le RLP
+et le PLU de votre commune fixent les surfaces admises, les durées, les
+règles d'éclairage et les horaires d'extinction nocturne. Et à Perpignan,
+une partie du centre ancien est en secteur patrimonial protégé :
+l'architecte des Bâtiments de France y donne son accord, y compris sur des
+choses qu'on n'attend pas, comme la saturation des couleurs.
+
+Un point de vigilance, celui-là vérifié. Si vous touchez à l'enseigne
+elle-même pour l'occasion, le formulaire est le **Cerfa n° 16308\*01**,
+avec sa notice 52393#01. Pas le 14798\*01 : il est périmé, et depuis le
+1er juillet 2026 un dossier déposé avec l'ancien formulaire est considéré
+comme incomplet. Il remonte encore massivement dans les recherches, y
+compris sur des pages de mairies.
+
+Le réflexe utile tient en un appel. Le service urbanisme de votre mairie
+répond, c'est gratuit, et ça prend dix minutes avant de commander
+l'adhésif plutôt qu'après.
+
+**Dites-moi votre commune en commentaire** : je vous dis quelle question
+poser.
+
+### Hashtags
+
+`#enseigne #signaletique #commercantsPerpignan #restaurateur66 #ouvertureCommerce #nouvelleEntreprise #reglementation #vitrophanie #graphistePerpignan #IdentiteVisuelle`
+
+### Texte alternatif
+
+Carrousel de cinq visuels sur les règles d'affichage d'une vitrine de fin
+d'année. Deux blocs opposent l'enseigne, encadrée en violet, qui fait
+l'objet d'une autorisation, et la publicité, encadrée en bleu marine, qui
+fait l'objet d'une déclaration. Un encadré corail rappelle que le formulaire
+en vigueur est le Cerfa 16308\*01 et que le 14798\*01 est périmé.
+
+### À fournir
+
+- **Deux vérifications avant publication**, toutes deux au service urbanisme
+  de Perpignan ou de la commune concernée : (1) la qualification d'un
+  adhésif promotionnel temporaire de vitrine — publicité ou dispositif
+  exempté, et à partir de quelle surface ; (2) les règles d'extinction
+  nocturne applicables localement. Ce sont les deux seuls points du
+  carrousel au conditionnel ; si la réponse est claire, on peut remplacer le
+  conditionnel par du factuel, et la publication gagne beaucoup.
+- ~~Une photo de vitrine avec adhésifs de fêtes~~ et ~~les 6 slides~~ :
+  **faits**. Gabarit `sticker-enseigne`, six planches. Leur dossier
+  n'existe plus sur le disque depuis la sortie du calendrier ; le
+  gabarit les reproduit à l'identique dès que sa clé est remise.
+  L'astérisque du numéro de Cerfa avait été contrôlée sur l'image :
+  `16308*01` sortait entier, sur la S5 et dans le texte de la S5.
 
 ---
 

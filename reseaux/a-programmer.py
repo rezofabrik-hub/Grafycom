@@ -40,6 +40,7 @@ import argparse, datetime, pathlib, re, sys
 ICI = pathlib.Path(__file__).resolve().parent
 SOURCE = ICI / "propositions" / "a-valider" / "instagram-facebook.md"
 SORTIE = ICI / "A-PROGRAMMER.md"
+VISUELS = ICI / "visuels"
 
 # Les creneaux du calendrier d'origine, gardes tels quels : ils ont ete
 # choisis sur le rythme de lecture, pas au hasard.
@@ -50,6 +51,11 @@ ECARTEES = {"8": "Halloween — la date est passée, le propos ne se rattrape pa
 
 # Ni programmable en l'etat, ni a jeter : le texte renvoie a une fenetre de
 # calendrier qui s'est refermee. Il faut le relire avant, pas le supprimer.
+# Ecrites, jamais mises en production : elles portaient « HORS CALENDRIER »
+# dans le document source, donc aucune date, donc aucun dossier de planches.
+# Le texte est pret, le visuel reste entierement a faire.
+SANS_PLANCHE = ["14", "18", "22"]
+
 A_RELIRE = {"16": ("Le compte à rebours de Noël. L'accroche « vous êtes déjà en "
                    "retard » reste vraie, mais la légende donne un calendrier "
                    "« création du 1er au 15 novembre » : programmée aujourd'hui, "
@@ -92,6 +98,29 @@ en_francais = lambda d: "%s %d %s %d" % (JOURS[d.weekday()], d.day,
 court = lambda d: "%s %02d/%02d" % (JOURS[d.weekday()][:3], d.day, d.month)
 
 
+def dossier_planches(tete):
+    """Relie une publication à son dossier de planches.
+
+    Le lien n'est écrit nulle part : les dossiers portent la DATE D'ORIGINE
+    et un intitulé (« 2026-11-30-vitrine-trottoir »), la publication porte un
+    numéro. Le seul pont est la date du titre. Sans ça, le programme dit
+    « n° 21 » et laisse chercher parmi vingt-huit dossiers — ce qu'il faisait
+    dans sa première version.
+    """
+    m = re.search(r"(\d{1,2})(?:er)?\s+(%s)" % "|".join(MOIS), tete, re.I)
+    if not m:
+        return None, "hors calendrier d'origine — pas de dossier de planches"
+    prefixe = "2026-%02d-%02d" % (MOIS.index(m.group(2).lower()) + 1, int(m.group(1)))
+    if VISUELS.is_dir():
+        for d in sorted(VISUELS.iterdir()):
+            if d.name.startswith(prefixe):
+                n = len(list(d.glob("*.png")))
+                return d.name, "`reseaux/visuels/%s/` — %d planche%s" % (
+                    d.name, n, "s" if n > 1 else "")
+    return prefixe, ("`reseaux/visuels/%s-…/` (lancer "
+                     "`python3 reseaux/visuels.py --tout`)" % prefixe)
+
+
 def blocs():
     txt = SOURCE.read_text(encoding="utf-8")
     morceaux = re.split(r"^## (?=\d)", txt, flags=re.M)[1:]
@@ -113,6 +142,7 @@ def blocs():
             "hashtags": champ("Hashtags").strip(" `"),
             "alt": champ("Texte alternatif"),
             "fournir": champ("À fournir par Sandra"),
+            "planches": dossier_planches(tete)[1],
         })
     return out
 
@@ -138,10 +168,11 @@ def main():
 
     tous = {b["num"]: b for b in blocs()}
     pris = (set(URGENTES) | set(REALISATIONS) | set(ECARTEES)
-            | set(A_RELIRE) | {TARDIVE})
+            | set(A_RELIRE) | set(SANS_PLANCHE) | {TARDIVE})
     retenues = ([tous[n] for n in URGENTES if n in tous]
                 + [b for n, b in tous.items() if n not in pris]
-                + [tous[n] for n in REALISATIONS if n in tous])
+                + [tous[n] for n in REALISATIONS if n in tous]
+                + [tous[n] for n in SANS_PLANCHE if n in tous])
     quand = dates(depart, len(retenues) + 1)
 
     # « Non, pas en janvier » doit tomber en décembre, et le plus tard
@@ -180,15 +211,26 @@ def main():
     L += ["", "Tant qu'ils ne sont pas là, ces quatre-là restent en fin de",
           "calendrier. Déposés, elles peuvent remonter où tu veux : ce sont les",
           "meilleures publications du lot.", "",
+          "## Trois publications sans visuel", "",
+          "Les n° 14, 18 et 22 portaient « hors calendrier » dans le document",
+          "source : écrites et validées, jamais mises en production. Elles n'ont",
+          "aucune planche. Elles ferment le calendrier, et n'y entrent vraiment",
+          "que le jour où leurs visuels existent.", "",
           "## Le calendrier", "",
-          "| Date | Heure | N° | Sujet |", "|---|---|---|---|"]
+          "| Date | Heure | N° | Sujet | Planches |", "|---|---|---|---|---|"]
     for (d, h), b in zip(quand, retenues):
-        L.append("| %s | %s | %s | %s |"
-                 % (court(d), h, b["num"], b["format"][:52]))
+        L.append("| %s | %s | %s | %s | %s |"
+                 % (court(d), h, b["num"], b["format"][:46],
+                    b["planches"].split("`")[1] if "`" in b["planches"] else "—"))
     L += ["", "---", ""]
     for (d, h), b in zip(quand, retenues):
         L += ["## %s · %s — n° %s" % (en_francais(d), h, b["num"]), "",
-              "*%s*" % b["format"], ""]
+              "*%s*" % b["format"], "",
+              "**Planches** — %s" % b["planches"], ""]
+        if b["num"] in SANS_PLANCHE:
+            L += ["> ⚠ **Aucune planche produite.** Le texte est écrit et validé, "
+                  "le visuel reste entièrement à faire. À programmer seulement "
+                  "une fois les planches dessinées.", ""]
         if b["num"] in EN_ATTENTE:
             L += ["> ⚠ **Planches incomplètes.** Déposer %s dans "
                   "`reseaux/visuels/sources/`, puis relancer "
