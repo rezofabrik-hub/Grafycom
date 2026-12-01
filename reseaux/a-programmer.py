@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Sort les publications Instagram prêtes à coller dans Meta Business Suite.
+
+POURQUOI CET OUTIL EXISTE.
+
+Les publications sont écrites et validées depuis octobre, dans
+propositions/a-valider/instagram-facebook.md : 3 135 lignes où chaque
+publication mêle la direction visuelle, l'accroche, la légende, le texte
+alternatif, les hashtags et ce que Sandra doit fournir. C'est le bon
+format pour RELIRE et valider. C'est le mauvais format pour PROGRAMMER :
+il faut chercher, trier, recopier par morceaux.
+
+Le calendrier s'est arrêté le 27 octobre. Pas par panne — rien ne publie
+tout seul sur Instagram, et c'est la règle — mais parce que programmer à
+la main depuis ce document demande une heure de fouille à chaque fois.
+
+Ce script produit l'inverse : un bloc par publication, dans l'ordre où
+les programmer, avec la date, l'heure, la légende d'un seul tenant et les
+hashtags. Rien à chercher, rien à reconstituer.
+
+    python3 reseaux/a-programmer.py                 # à partir de demain
+    python3 reseaux/a-programmer.py --debut 2026-12-08
+
+L'ORDRE N'EST PAS CELUI DU CALENDRIER D'ORIGINE, et c'est volontaire.
+
+1. Ce qui périme passe devant. La n° 16 est un compte à rebours jusqu'au
+   24 décembre : chaque jour d'attente lui retire de la force, et après la
+   mi-décembre elle ne veut plus rien dire.
+2. Les réalisations ensuite. Après un mois de silence, du travail réel
+   vaut mieux que de la pédagogie : c'est ce qui prouve le métier.
+3. Le reste comble, dans son ordre d'origine. Rien n'y est périssable.
+
+DEUX PUBLICATIONS SONT ÉCARTÉES, et le fichier le dit en tête :
+la n° 8 (Halloween) et la n° 4 bis (annonce du lancement du site). Les
+deux étaient datées d'octobre et ne se rattrapent pas.
+"""
+import argparse, datetime, pathlib, re, sys
+
+ICI = pathlib.Path(__file__).resolve().parent
+SOURCE = ICI / "propositions" / "a-valider" / "instagram-facebook.md"
+SORTIE = ICI / "A-PROGRAMMER.md"
+
+# Les creneaux du calendrier d'origine, gardes tels quels : ils ont ete
+# choisis sur le rythme de lecture, pas au hasard.
+CRENEAUX = [(0, "12 h 30"), (1, "8 h 00"), (2, "18 h 30"), (3, "19 h 00"), (5, "10 h 30")]
+
+ECARTEES = {"8": "Halloween — la date est passée, le propos ne se rattrape pas.",
+            "4 bis": "Annonce du lancement du site — annoncé depuis longtemps."}
+
+# Ni programmable en l'etat, ni a jeter : le texte renvoie a une fenetre de
+# calendrier qui s'est refermee. Il faut le relire avant, pas le supprimer.
+A_RELIRE = {"16": ("Le compte à rebours de Noël. L'accroche « vous êtes déjà en "
+                   "retard » reste vraie, mais la légende donne un calendrier "
+                   "« création du 1er au 15 novembre » : programmée aujourd'hui, "
+                   "elle conseille d'agir dans une fenêtre déjà fermée. À "
+                   "reprendre en deux phrases, ou à garder pour l'an prochain.")}
+# Les trois publications qui perissent avec Noel, verifiees une par une :
+#   21 — « Votre vitrine de Noel est faite pour celui qui passe »
+#   24 — « Non, pas en janvier » : programmee en janvier, elle se contredit
+URGENTES = ["21"]
+TARDIVE = "24"                          # au dernier creneau de decembre
+REALISATIONS = ["25", "26", "27", "28"] # BIG FOOD, KRUSTY, SWEET DREAM, Solaire 66
+
+# On ne publie pas en B2B le reveillon ni le jour de l'an. Le creneau n'est
+# pas supprime, il glisse au suivant — la regle que decaler.py applique deja.
+SILENCIEUX = {(12, 24), (12, 25), (12, 26), (12, 31), (1, 1)}
+
+JOURS = "lundi mardi mercredi jeudi vendredi samedi dimanche".split()
+MOIS = ("janvier février mars avril mai juin juillet août septembre "
+        "octobre novembre décembre").split()
+en_francais = lambda d: "%s %d %s %d" % (JOURS[d.weekday()], d.day,
+                                         MOIS[d.month - 1], d.year)
+court = lambda d: "%s %02d/%02d" % (JOURS[d.weekday()][:3], d.day, d.month)
+
+
+def blocs():
+    txt = SOURCE.read_text(encoding="utf-8")
+    morceaux = re.split(r"^## (?=\d)", txt, flags=re.M)[1:]
+    out = []
+    for m in morceaux:
+        tete, _, corps = m.partition("\n")
+        num = re.match(r"([\d]+(?: bis)?)\s*—", tete)
+        if not num:
+            continue
+        champ = lambda nom: (re.search(r"^### %s[^\n]*\n(.*?)(?=^### |\Z)" % nom,
+                                       corps, re.M | re.S) or [None, ""])[1].strip()
+        legende = re.sub(r"^> ?", "", champ("Légende"), flags=re.M).strip()
+        out.append({
+            "num": num.group(1),
+            "tete": tete.strip(),
+            "format": " · ".join(tete.split("·")[1:]).strip() or "—",
+            "accroche": champ("Accroche"),
+            "legende": legende,
+            "hashtags": champ("Hashtags").strip(" `"),
+            "alt": champ("Texte alternatif"),
+            "fournir": champ("À fournir par Sandra"),
+        })
+    return out
+
+
+def dates(depart, combien):
+    """Les créneaux libres à partir de `depart`, dans l'ordre."""
+    jours, d = [], depart
+    while len(jours) < combien:
+        if (d.month, d.day) not in SILENCIEUX:
+            for jsem, heure in CRENEAUX:
+                if d.weekday() == jsem:
+                    jours.append((d, heure))
+        d += datetime.timedelta(days=1)
+    return jours[:combien]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--debut", help="première date, au format AAAA-MM-JJ")
+    a = p.parse_args()
+    depart = (datetime.date.fromisoformat(a.debut) if a.debut
+              else datetime.date.today() + datetime.timedelta(days=1))
+
+    tous = {b["num"]: b for b in blocs()}
+    pris = (set(URGENTES) | set(REALISATIONS) | set(ECARTEES)
+            | set(A_RELIRE) | {TARDIVE})
+    retenues = ([tous[n] for n in URGENTES if n in tous]
+                + [tous[n] for n in REALISATIONS if n in tous]
+                + [b for n, b in tous.items() if n not in pris])
+    quand = dates(depart, len(retenues) + 1)
+
+    # « Non, pas en janvier » doit tomber en décembre, et le plus tard
+    # possible : c'est un rappel de dernière minute, pas une ouverture.
+    if TARDIVE in tous:
+        i = max((k for k, (d, _) in enumerate(quand) if d.month == 12),
+                default=len(quand) - 1)
+        retenues.insert(i, tous[TARDIVE])
+    quand = quand[:len(retenues)]
+
+    L = ["# À programmer — Instagram et Facebook", "",
+         "Généré par `reseaux/a-programmer.py`. **Ne pas modifier à la main :**",
+         "le texte de référence reste `propositions/a-valider/instagram-facebook.md`.",
+         "",
+         "Tout est déjà écrit et validé. Il ne reste qu'à programmer, depuis Meta",
+         "Business Suite. Un bloc = une publication : la légende se copie d'un seul",
+         "tenant, les hashtags suivent.", "",
+         "> **Vérifie d'abord ce qui est déjà parti.** Le dépôt n'en garde aucune",
+         "> trace et la base de publications est vide : la liste ci-dessous suppose",
+         "> qu'aucune n'a été publiée depuis fin octobre. Raye celles que tu",
+         "> retrouves sur le compte.", "",
+         "## Écartées", ""]
+    for n, pourquoi in ECARTEES.items():
+        L.append("- **n° %s** — %s" % (n, pourquoi))
+    L += ["", "## À relire avant de programmer", ""]
+    for n, pourquoi in A_RELIRE.items():
+        L.append("- **n° %s** — %s" % (n, pourquoi))
+    L += ["", "## Le calendrier", "",
+          "| Date | Heure | N° | Sujet |", "|---|---|---|---|"]
+    for (d, h), b in zip(quand, retenues):
+        L.append("| %s | %s | %s | %s |"
+                 % (court(d), h, b["num"], b["format"][:52]))
+    L += ["", "---", ""]
+    for (d, h), b in zip(quand, retenues):
+        L += ["## %s · %s — n° %s" % (en_francais(d), h, b["num"]), "",
+              "*%s*" % b["format"], ""]
+        if b["accroche"]:
+            L += ["**Accroche** — %s" % b["accroche"], ""]
+        L += ["### Légende, à copier", "", b["legende"], "",
+              "### Hashtags", "", "`%s`" % b["hashtags"], ""]
+        if b["alt"]:
+            L += ["### Texte alternatif", "", b["alt"], ""]
+        if b["fournir"]:
+            L += ["### À fournir", "", b["fournir"], ""]
+        L += ["---", ""]
+
+    SORTIE.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("%s : %d publications, du %s au %s"
+          % (SORTIE.name, len(retenues),
+             quand[0][0].isoformat(), quand[-1][0].isoformat()))
+    print("écartées : %s" % ", ".join("n° " + n for n in ECARTEES))
+    print("à relire : %s" % ", ".join("n° " + n for n in A_RELIRE))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
