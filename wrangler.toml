@@ -151,7 +151,7 @@ database_id = "bfa19a4a-2a9c-4053-bf1d-5a14105b42cb"
 # pour en changer il faudrait creer un autre seau et tout recopier.
 # La ligne du binding doit repeter la juridiction, sinon le Worker
 # cherche le seau dans la juridiction par defaut et ne le trouve pas.
-# [[r2_buckets]]
-# binding = "FICHIERS"
-# bucket_name = "grafycom-photos"
-# jurisdiction = "eu"
+[[r2_buckets]]
+binding = "FICHIERS"
+bucket_name = "grafycom-photos"
+jurisdiction = "eu"
