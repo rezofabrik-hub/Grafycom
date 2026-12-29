@@ -35,7 +35,7 @@ DEUX PUBLICATIONS SONT ÉCARTÉES, et le fichier le dit en tête :
 la n° 8 (Halloween) et la n° 4 bis (annonce du lancement du site). Les
 deux étaient datées d'octobre et ne se rattrapent pas.
 """
-import argparse, datetime, pathlib, re, sys
+import argparse, datetime, hashlib, pathlib, re, sys
 
 ICI = pathlib.Path(__file__).resolve().parent
 SOURCE = ICI / "propositions" / "a-valider" / "instagram-facebook.md"
@@ -56,15 +56,19 @@ ECARTEES = {"8": "Halloween — la date est passée, le propos ne se rattrape pa
 # Le texte est pret, le visuel reste entierement a faire.
 SANS_PLANCHE = ["14", "18", "22"]
 
-A_RELIRE = {"16": ("Le compte à rebours de Noël. L'accroche « vous êtes déjà en "
+A_RELIRE = {"21": ("« Votre vitrine de Noël est faite pour celui qui passe. » "
+                   "Écrite pour début décembre, jamais programmée, et Noël est "
+                   "passé. Le fond — où regarde le passant, à quelle hauteur — "
+                   "reste juste toute l'année : il suffit de retirer Noël de "
+                   "l'accroche et des planches. À garder, pas à jeter."),
+            "16": ("Le compte à rebours de Noël. L'accroche « vous êtes déjà en "
                    "retard » reste vraie, mais la légende donne un calendrier "
                    "« création du 1er au 15 novembre » : programmée aujourd'hui, "
                    "elle conseille d'agir dans une fenêtre déjà fermée. À "
                    "reprendre en deux phrases, ou à garder pour l'an prochain.")}
 # Les trois publications qui perissent avec Noel, verifiees une par une :
-#   21 — « Votre vitrine de Noel est faite pour celui qui passe »
 #   24 — « Non, pas en janvier » : programmee en janvier, elle se contredit
-URGENTES = ["21"]
+URGENTES = []
 TARDIVE = "24"                          # au dernier creneau de decembre
 # LES QUATRE REALISATIONS NE SONT PAS PRETES, et c'est la decouverte qui a
 # reordonne tout ce fichier. Leurs planches se generent, mais a moitie
@@ -159,9 +163,95 @@ def dates(depart, combien):
     return jours[:combien]
 
 
+def titre_court(b):
+    """Un titre qui se lit dans une liste.
+
+    Le gabarit ne donne que « Carrousel · Pilier 4, saisonnalite & valeurs »,
+    ce qui ne dit rien du sujet. L'accroche, elle, EST le sujet : c'est la
+    phrase qui ouvre la publication. On la prend quand elle existe.
+    """
+    acc = re.sub(r"\*+", "", b["accroche"] or "")
+    m = re.search(r"[«\"]\s*(.+?)\s*[»\"]", acc, re.S)
+    sujet = re.sub(r"\s+", " ", (m.group(1) if m else "")).strip(" .")
+    if not sujet or len(sujet) < 8:
+        sujet = re.sub(r"\s+", " ", b["format"]).strip()
+    if len(sujet) > 80:
+        sujet = sujet[:77].rstrip() + "…"
+    return "n° %s — %s" % (b["num"], sujet)
+
+
+def sql(retenues, quand, tous):
+    """Les lignes du back-office, prêtes à insérer.
+
+    L'identifiant est calculé sur (jour, heure, canal, titre), comme le fait
+    outils/importer-cycle.py : rejouer ce SQL met à jour au lieu de créer des
+    doublons.
+
+    LE STATUT EST « valide », ET C'EST UN CHOIX. Ces publications ont été
+    relues et validées en octobre ; les remettre en « à relire » ferait
+    refaire un travail déjà fait. Seule la n° 16 arrive en « propose » :
+    sa légende renvoie à une fenêtre de calendrier refermée, et elle doit
+    être reprise avant de partir.
+    """
+    q = lambda t: "'" + str(t or "").replace("'", "''") + "'"
+    out = ["-- Reprise du calendrier Instagram + Facebook.",
+           "-- Produit par reseaux/a-programmer.py --sql, le %s."
+           % datetime.date.today().isoformat(), ""]
+    rang = 0
+    for (d, h), b in zip(quand, retenues):
+        rang += 1
+        titre = titre_court(b)
+        cle = "%s|%s|%s|%s" % (d.isoformat(), h, "Instagram + Facebook", titre)
+        ident = hashlib.sha1(cle.encode("utf-8")).hexdigest()[:16]
+        texte = (re.sub(r"\*+", "", b["accroche"]).strip() + "\n\n" + b["legende"]).strip()
+        note = ""
+        if b["num"] in EN_ATTENTE:
+            note = ("Planches incomplètes : déposer %s dans reseaux/visuels/sources/, "
+                    "puis relancer python3 reseaux/visuels.py --tout."
+                    % ", ".join(EN_ATTENTE[b["num"]]))
+        elif b["num"] in SANS_PLANCHE:
+            note = "Aucune planche produite : le texte est écrit, le visuel reste à faire."
+        out.append(
+            "INSERT INTO publications (id,cycle,jour,heure,canal,pilier,titre,texte,"
+            "hashtags,visuel,statut,note,rang,maj) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%d,%s)\n"
+            "ON CONFLICT(id) DO UPDATE SET jour=excluded.jour, heure=excluded.heure,\n"
+            "  titre=excluded.titre, texte=excluded.texte, hashtags=excluded.hashtags,\n"
+            "  visuel=excluded.visuel, note=excluded.note, rang=excluded.rang,\n"
+            "  maj=excluded.maj;"
+            % (q(ident), q("reprise-2026-12"), q(d.isoformat()), q(h),
+               q("Instagram + Facebook"), q(re.sub(r"\s+", " ", b["format"])),
+               q(titre), q(texte), q(b["hashtags"]),
+               q(b["planches"].split("`")[1] if "`" in b["planches"] else ""),
+               q("valide"), q(note), rang, q(datetime.datetime.now().isoformat(timespec="seconds"))))
+
+    # La n 16 n'a pas de date : elle attend une reecriture. Elle entre quand
+    # meme, en « a relire », pour que rien ne se perde hors du depot.
+    for num, pourquoi in A_RELIRE.items():
+        if num not in tous:
+            continue
+        b = tous[num]
+        rang += 1
+        jour = (quand[-1][0] + datetime.timedelta(days=1)).isoformat()
+        titre = titre_court(b)
+        ident = hashlib.sha1(("%s||%s|%s" % (jour, "Instagram + Facebook", titre))
+                             .encode("utf-8")).hexdigest()[:16]
+        out.append(
+            "INSERT INTO publications (id,cycle,jour,heure,canal,pilier,titre,texte,"
+            "hashtags,visuel,statut,note,rang,maj) VALUES (%s,%s,%s,'',%s,%s,%s,%s,%s,'',%s,%s,%d,%s)\n"
+            "ON CONFLICT(id) DO UPDATE SET note=excluded.note, maj=excluded.maj;"
+            % (q(ident), q("reprise-2026-12"), q(jour), q("Instagram + Facebook"),
+               q(re.sub(r"\s+", " ", b["format"])), q(titre),
+               q((re.sub(r"\*+", "", b["accroche"]).strip() + "\n\n" + b["legende"]).strip()),
+               q(b["hashtags"]), q("propose"), q(pourquoi), rang,
+               q(datetime.datetime.now().isoformat(timespec="seconds"))))
+    return "\n".join(out)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--debut", help="première date, au format AAAA-MM-JJ")
+    p.add_argument("--sql", action="store_true",
+                   help="écrire le SQL pour le back-office au lieu du pense-bête")
     a = p.parse_args()
     depart = (datetime.date.fromisoformat(a.debut) if a.debut
               else datetime.date.today() + datetime.timedelta(days=1))
@@ -182,6 +272,10 @@ def main():
                 default=len(quand) - 1)
         retenues.insert(i, tous[TARDIVE])
     quand = quand[:len(retenues)]
+
+    if a.sql:
+        print(sql(retenues, quand, tous))
+        return 0
 
     L = ["# À programmer — Instagram et Facebook", "",
          "Généré par `reseaux/a-programmer.py`. **Ne pas modifier à la main :**",

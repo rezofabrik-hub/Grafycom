@@ -19,6 +19,7 @@ tenant, les hashtags suivent.
 
 ## À relire avant de programmer
 
+- **n° 21** — « Votre vitrine de Noël est faite pour celui qui passe. » Écrite pour début décembre, jamais programmée, et Noël est passé. Le fond — où regarde le passant, à quelle hauteur — reste juste toute l'année : il suffit de retirer Noël de l'accroche et des planches. À garder, pas à jeter.
 - **n° 16** — Le compte à rebours de Noël. L'accroche « vous êtes déjà en retard » reste vraie, mais la légende donne un calendrier « création du 1er au 15 novembre » : programmée aujourd'hui, elle conseille d'agir dans une fenêtre déjà fermée. À reprendre en deux phrases, ou à garder pour l'an prochain.
 
 ## Ce qu'il manque pour les quatre réalisations
@@ -52,118 +53,117 @@ que le jour où leurs visuels existent.
 
 | Date | Heure | N° | Sujet | Planches |
 |---|---|---|---|---|
-| mer 02/12 | 18 h 30 | 21 | Carrousel  ·  Pilier 4, saisonnalité & valeurs | reseaux/visuels/2026-11-30-vitrine-trottoir/ |
-| jeu 03/12 | 19 h 00 | 1 | Carrousel  ·  Pédagogie couleur | reseaux/visuels/2026-10-26-couleurs/ |
-| sam 05/12 | 10 h 30 | 2 | Carrousel  ·  Réglementation enseigne | reseaux/visuels/2026-11-10-enseigne/ |
-| lun 07/12 | 12 h 30 | 3 | Dilemme A/B  ·  Interactivité | reseaux/visuels/2026-10-29-dilemme/ |
-| mar 08/12 | 8 h 00 | 4 | REEL 24 s  ·  Matières & impression | reseaux/visuels/2026-11-06-reel-cmjn/ |
-| mer 09/12 | 18 h 30 | 5 | Carrousel  ·  Typographie | reseaux/visuels/2026-11-02-typographie/ |
-| jeu 10/12 | 19 h 00 | 6 | Carrousel  ·  Droits et propriété | reseaux/visuels/2026-11-03-droits/ |
-| sam 12/12 | 10 h 30 | 7 | Quiz vrai/faux  ·  Interactivité | reseaux/visuels/2026-11-05-quiz/ |
-| lun 14/12 | 12 h 30 | 9 | Carrousel  ·  Pilier 1, conseils & pédagogie d | reseaux/visuels/2026-11-14-logo-reduction/ |
-| mar 15/12 | 8 h 00 | 10 | Carrousel  ·  Pilier 2, réglementation | reseaux/visuels/2026-10-27-enseigne-hiver/ |
-| mer 16/12 | 18 h 30 | 11 | Dilemme A/B  ·  Pilier 5, interactivité | reseaux/visuels/2026-11-12-dilemme-carte/ |
-| jeu 17/12 | 19 h 00 | 12 | REEL 23 s  ·  Pilier 3, supports & matières | reseaux/visuels/2026-11-13-reel-vitrophanie/ |
-| sam 19/12 | 10 h 30 | 13 | Carrousel 7 planches  ·  Pilier 1, conseils &  | reseaux/visuels/2026-11-16-fichier-vectoriel/ |
-| lun 21/12 | 12 h 30 | 15 | Quiz 4 choix  ·  Pilier 5, interactivité | reseaux/visuels/2026-11-19-quiz-matieres/ |
-| mar 22/12 | 8 h 00 | 15 bis | Carrousel 7 planches  ·  Pilier 1, conseils &  | reseaux/visuels/2026-11-21-quatre-supports/ |
-| mer 23/12 | 18 h 30 | 17 | Carrousel  ·  Pilier 1, conseils stratégiques | reseaux/visuels/2026-11-23-retroplanning/ |
-| lun 28/12 | 12 h 30 | 19 | Dilemme A/B  ·  Pilier 5, interactivité | reseaux/visuels/2026-11-26-dilemme-voeux/ |
-| mar 29/12 | 8 h 00 | 20 | REEL 24 s  ·  Pilier 3, matières & fabrication | reseaux/visuels/2026-11-27-reel-matieres/ |
 | mer 30/12 | 18 h 30 | 24 | REEL 30 s  ·  Pilier 7, démarche studio | reseaux/visuels/2026-12-05-reel-bilan/ |
-| sam 02/01 | 10 h 30 | 23 | Quiz  ·  Pilier 5, interactivité | reseaux/visuels/2026-12-03-quiz-fin-annee/ |
-| lun 04/01 | 12 h 30 | 29 | Carrousel 6 planches  ·  Pilier « preuve » | reseaux/visuels/2026-12-01-avis-clients/ |
-| mar 05/01 | 8 h 00 | 25 | Carrousel 7 planches  ·  Pilier « réalisations | reseaux/visuels/2026-11-07-big-food/ |
-| mer 06/01 | 18 h 30 | 26 | Carrousel 8 planches  ·  Pilier « réalisations | reseaux/visuels/2026-11-18-krusty/ |
-| jeu 07/01 | 19 h 00 | 27 | Carrousel 8 planches  ·  Pilier « réalisations | reseaux/visuels/2026-12-02-sweet-dream/ |
-| sam 09/01 | 10 h 30 | 28 | Carrousel 8 planches  ·  Pilier « réalisations | reseaux/visuels/2026-11-25-solaire-66/ |
-| lun 11/01 | 12 h 30 | 14 | Carrousel  ·  Pilier 2, réglementation | — |
-| mar 12/01 | 8 h 00 | 18 | Carrousel  ·  Pilier 2, conformité | — |
-| mer 13/01 | 18 h 30 | 22 | Carrousel  ·  Pilier 2, conformité | — |
+| sam 02/01 | 10 h 30 | 1 | Carrousel  ·  Pédagogie couleur | reseaux/visuels/2026-10-26-couleurs/ |
+| lun 04/01 | 12 h 30 | 2 | Carrousel  ·  Réglementation enseigne | reseaux/visuels/2026-11-10-enseigne/ |
+| mar 05/01 | 8 h 00 | 3 | Dilemme A/B  ·  Interactivité | reseaux/visuels/2026-10-29-dilemme/ |
+| mer 06/01 | 18 h 30 | 4 | REEL 24 s  ·  Matières & impression | reseaux/visuels/2026-11-06-reel-cmjn/ |
+| jeu 07/01 | 19 h 00 | 5 | Carrousel  ·  Typographie | reseaux/visuels/2026-11-02-typographie/ |
+| sam 09/01 | 10 h 30 | 6 | Carrousel  ·  Droits et propriété | reseaux/visuels/2026-11-03-droits/ |
+| lun 11/01 | 12 h 30 | 7 | Quiz vrai/faux  ·  Interactivité | reseaux/visuels/2026-11-05-quiz/ |
+| mar 12/01 | 8 h 00 | 9 | Carrousel  ·  Pilier 1, conseils & pédagogie d | reseaux/visuels/2026-11-14-logo-reduction/ |
+| mer 13/01 | 18 h 30 | 10 | Carrousel  ·  Pilier 2, réglementation | reseaux/visuels/2026-10-27-enseigne-hiver/ |
+| jeu 14/01 | 19 h 00 | 11 | Dilemme A/B  ·  Pilier 5, interactivité | reseaux/visuels/2026-11-12-dilemme-carte/ |
+| sam 16/01 | 10 h 30 | 12 | REEL 23 s  ·  Pilier 3, supports & matières | reseaux/visuels/2026-11-13-reel-vitrophanie/ |
+| lun 18/01 | 12 h 30 | 13 | Carrousel 7 planches  ·  Pilier 1, conseils &  | reseaux/visuels/2026-11-16-fichier-vectoriel/ |
+| mar 19/01 | 8 h 00 | 15 | Quiz 4 choix  ·  Pilier 5, interactivité | reseaux/visuels/2026-11-19-quiz-matieres/ |
+| mer 20/01 | 18 h 30 | 15 bis | Carrousel 7 planches  ·  Pilier 1, conseils &  | reseaux/visuels/2026-11-21-quatre-supports/ |
+| jeu 21/01 | 19 h 00 | 17 | Carrousel  ·  Pilier 1, conseils stratégiques | reseaux/visuels/2026-11-23-retroplanning/ |
+| sam 23/01 | 10 h 30 | 19 | Dilemme A/B  ·  Pilier 5, interactivité | reseaux/visuels/2026-11-26-dilemme-voeux/ |
+| lun 25/01 | 12 h 30 | 20 | REEL 24 s  ·  Pilier 3, matières & fabrication | reseaux/visuels/2026-11-27-reel-matieres/ |
+| mar 26/01 | 8 h 00 | 23 | Quiz  ·  Pilier 5, interactivité | reseaux/visuels/2026-12-03-quiz-fin-annee/ |
+| mer 27/01 | 18 h 30 | 29 | Carrousel 6 planches  ·  Pilier « preuve » | reseaux/visuels/2026-12-01-avis-clients/ |
+| jeu 28/01 | 19 h 00 | 25 | Carrousel 7 planches  ·  Pilier « réalisations | reseaux/visuels/2026-11-07-big-food/ |
+| sam 30/01 | 10 h 30 | 26 | Carrousel 8 planches  ·  Pilier « réalisations | reseaux/visuels/2026-11-18-krusty/ |
+| lun 01/02 | 12 h 30 | 27 | Carrousel 8 planches  ·  Pilier « réalisations | reseaux/visuels/2026-12-02-sweet-dream/ |
+| mar 02/02 | 8 h 00 | 28 | Carrousel 8 planches  ·  Pilier « réalisations | reseaux/visuels/2026-11-25-solaire-66/ |
+| mer 03/02 | 18 h 30 | 14 | Carrousel  ·  Pilier 2, réglementation | — |
+| jeu 04/02 | 19 h 00 | 18 | Carrousel  ·  Pilier 2, conformité | — |
+| sam 06/02 | 10 h 30 | 22 | Carrousel  ·  Pilier 2, conformité | — |
 
 ---
 
-## mercredi 2 décembre 2026 · 18 h 30 — n° 21
+## mercredi 30 décembre 2026 · 18 h 30 — n° 24
 
-*Carrousel  ·  Pilier 4, saisonnalité & valeurs*
+*REEL 30 s  ·  Pilier 7, démarche studio*
 
-**Planches** — `reseaux/visuels/2026-11-30-vitrine-trottoir/` — 7 planches
+**Planches** — `reseaux/visuels/2026-12-05-reel-bilan/` — 6 planches
 
-**Accroche** — **« Votre vitrine de Noël est faite pour celui qui passe. Pas pour celui qui est dedans. »**
+**Accroche** — **Écran dessiné**, pas de tournage. Deux pages de calendrier mural côte à
+côte, décembre 2026 et janvier 2027, rigoureusement identiques sauf le nom
+du mois. Texte : **« Non, pas en janvier. »**
 
 ### Légende, à copier
 
-*On a vu quoi poser sur une vitrine — dépoli, microperforé, lettres
-découpées. Reste où le poser, et c'est une autre question.*
+Chaque janvier, on me demande de refaire un logo. Et souvent, je réponds
+non.
 
-Décembre est le seul mois de l'année où les gens regardent les vitrines
-pour le plaisir. C'est dommage de le passer à décorer de l'intérieur.
+Changer d'image parce que l'année change, ce n'est pas une raison : c'est
+une date. Une identité visuelle n'est pas un abonnement à renouveler, et
+un logo qu'on remplace tous les trois ans n'a jamais le temps d'être
+reconnu. La mémorisation est lente. C'est précisément ce qu'on achète.
 
-Parce que c'est l'erreur de départ, et elle est très humaine : on
-installe le décor en étant dans la boutique, on recule de deux mètres, on
-trouve ça joli. Le client, lui, est à huit mètres, sur le trottoir d'en
-face, et il marche.
+Alors avant de redessiner, trois questions. Elles se posent en fin
+d'année, quand on a du recul, et elles coûtent dix minutes.
 
-Quatre choses qui changent tout, vues d'en face.
+**Est-il lisible partout ?** Pas sur votre écran : sur vos supports
+réels. Brodé sur un polo, gravé sur un panneau, imprimé en 15 mm sur une
+carte, affiché sur votre vitrine. Un logo qui ne tient que dans un cas
+n'est pas fini.
 
-La hauteur des yeux. Entre un mètre quarante et un mètre soixante-dix, à
-peu près. C'est la seule zone réellement lue ; au-dessus et en dessous,
-c'est deviné. Un message important collé en haut de la vitrine ne sera pas
-lu, même en grand.
+**Avez-vous les fichiers d'origine ?** Les vectoriels, en .AI, .EPS ou
+.PDF. Pas un JPEG, pas une capture d'écran. Sans eux, chaque nouveau
+support devient une négociation technique.
 
-Le verre libre. On entre dans un commerce pour ce qu'on aperçoit à
-l'intérieur : du monde, de la lumière, des gens qui sourient. Un décor qui
-couvre toute la surface met votre boutique à l'abri des regards. En
-décembre, c'est exactement le contraire de ce que vous voulez.
+**Dit-il encore ce que vous vendez aujourd'hui ?** Beaucoup d'entreprises
+ont changé de métier sans changer d'enseigne. Si votre logo raconte votre
+activité de 2019, l'écart se voit.
 
-La nuit. À 17 h, il fait noir. Une vitrine dont l'intérieur n'est pas
-éclairé devient un miroir : votre client s'y voit lui-même, et il passe.
-La lumière doit venir de l'intérieur vers l'extérieur.
+Un « non » sur trois, c'est un problème précis, et un problème précis se
+répare : on ajuste, on redessine un détail, on prépare les fichiers
+manquants. Trois « non », là, on repart de la feuille blanche — et ça se
+décide en connaissance de cause, pas par réflexe de nouvelle année.
 
-Le fond. Un texte collé sur le verre ne se lit pas contre le verre : il se
-lit contre ce qu'il y a derrière. Et derrière, il y a des rayonnages, des
-clients, des cartons. Ça bouge toute la journée. Un texte important a
-besoin d'un fond uni derrière lui.
+**Faites le bilan de l'année, pas une résolution.**
 
-Une vitrine de fêtes réussie n'est pas la plus chargée. C'est celle qui
-donne envie d'être dedans plutôt que dehors. 🎄
-
-**Photographiez votre vitrine depuis le trottoir d'en face et
-envoyez-la-moi en message** : je vous dis ce qui se lit et ce qui se perd.
+Vous en êtes où sur les trois questions ? Dites-le-moi en commentaire.
 
 ### Hashtags
 
-`#enseigne #signaletique #commercantsPerpignan #restaurateur66 #ouvertureCommerce #vitrine #carteDeRestaurant #graphistePerpignan #CommerceLocal66 #PaysCatalan`
+`#graphistePerpignan #Perpignan #PyreneesOrientales #PaysCatalan #CommerceLocal66 #ArtisanDuRoussillon #Occitanie #IdentiteVisuelle #creationlogo #refonteLogo`
 
 ### Texte alternatif
 
-Carrousel de sept visuels sur la lisibilité d'une vitrine de fin d'année vue
-depuis le trottoir. Une devanture éclairée est dessinée de nuit, vue depuis
-le trottoir d'en face. Un dessin au trait, avec une échelle en mètres,
-surligne en corail la bande de hauteur des yeux entre un mètre quarante et un
-mètre soixante-dix. Deux vitrines sont comparées, l'une couverte de décor
-jusqu'en haut, l'autre avec un bandeau décoré et du verre libre au centre. Un
-détail montre un texte blanc illisible devant un rayonnage encombré, puis
-lisible devant un panneau uni. Le dernier dessin montre la même devanture à
-deux, huit et vingt-cinq mètres : les horaires disparaissent avant le nom.
+Vidéo courte sur l'opportunité de refaire son logo en début d'année. Deux
+pages de calendrier dessinées, décembre et janvier, sont posées côte à côte.
+Un logo neutre est montré en deux versions presque identiques. Trois
+questions manuscrites s'affichent : le logo est-il lisible partout, les
+fichiers d'origine sont-ils disponibles, dit-il encore ce que l'entreprise
+vend aujourd'hui. Le même logo est ensuite décliné sur une carte de visite,
+un panneau et un polo brodé, où il devient une tache grossière.
 
 ### À fournir
 
-- **Rien à fournir.** Les sept planches sont dessinées, dans
-  `reseaux/visuels/2026-11-30-vitrine-trottoir/`. La vitrine de nuit, les
-  deux détails de la S5 et la démonstration des trois distances sortent du
-  même gabarit, donc de la même devanture : c'est ce qui rend les
-  comparaisons honnêtes.
-- La seule chose qui reste de l'ancienne liste : **si** un jour une vraie
-  vitrine de nuit est photographiée, elle remplacera la S1 sans toucher au
-  reste. Et dans ce cas seulement, l'accord du commerce redevient
-  nécessaire.
+- **Le logo décliné sur trois supports (15-21 s) doit être un logo neutre
+  ou le vôtre.** Le reel est écrit avec du matériel neutre, et il ne
+  nécessite donc aucun accord.
+- **Si vous préférez y mettre un avant/après réel**, c'est plus fort — et
+  dans ce cas : **accord client à obtenir avant publication**, écrit noir
+  sur blanc, même si le contrat cède les droits. Un client qui se découvre
+  sur Instagram est un client perdu.
+- **Si vous y mettez un redesign non commandé d'une marque existante**, la
+  légende doit porter en toutes lettres « exercice de style, projet non
+  commandé ». Dans ce cas, prévenez-moi : la légende se réécrit, cette
+  mention ne se glisse pas en pied.
+- **Rien à filmer.** Les cinq écrans sont dessinés et prêts.
 
 ---
 
 ---
 
-## jeudi 3 décembre 2026 · 19 h 00 — n° 1
+---
+
+## samedi 2 janvier 2027 · 10 h 30 — n° 1
 
 *Carrousel  ·  Pédagogie couleur*
 
@@ -226,7 +226,7 @@ le même sur bleu marine, parfaitement lisible.
 
 ---
 
-## samedi 5 décembre 2026 · 10 h 30 — n° 2
+## lundi 4 janvier 2027 · 12 h 30 — n° 2
 
 *Carrousel  ·  Réglementation enseigne*
 
@@ -296,7 +296,7 @@ commune.
 
 ---
 
-## lundi 7 décembre 2026 · 12 h 30 — n° 3
+## mardi 5 janvier 2027 · 8 h 00 — n° 3
 
 *Dilemme A/B  ·  Interactivité*
 
@@ -351,7 +351,7 @@ illisible, la sans-serif reste lisible.
 
 ---
 
-## mardi 8 décembre 2026 · 8 h 00 — n° 4
+## mercredi 6 janvier 2027 · 18 h 30 — n° 4
 
 *REEL 24 s  ·  Matières & impression*
 
@@ -399,7 +399,7 @@ commentaire.
 
 ---
 
-## mercredi 9 décembre 2026 · 18 h 30 — n° 5
+## jeudi 7 janvier 2027 · 19 h 00 — n° 5
 
 *Carrousel  ·  Typographie*
 
@@ -458,7 +458,7 @@ lecture, la tenue en petit corps, et les droits d'utilisation commerciale.
 
 ---
 
-## jeudi 10 décembre 2026 · 19 h 00 — n° 6
+## samedi 9 janvier 2027 · 10 h 30 — n° 6
 
 *Carrousel  ·  Droits et propriété*
 
@@ -517,7 +517,7 @@ supports, le territoire et la durée.
 
 ---
 
-## samedi 12 décembre 2026 · 10 h 30 — n° 7
+## lundi 11 janvier 2027 · 12 h 30 — n° 7
 
 *Quiz vrai/faux  ·  Interactivité*
 
@@ -566,7 +566,7 @@ faux, la réponse apparaissant sur le visuel suivant.
 
 ---
 
-## lundi 14 décembre 2026 · 12 h 30 — n° 9
+## mardi 12 janvier 2027 · 8 h 00 — n° 9
 
 *Carrousel  ·  Pilier 1, conseils & pédagogie de marque*
 
@@ -629,7 +629,7 @@ visite, polo brodé, flanc de camionnette, panneau de chantier, favicon.
 
 ---
 
-## mardi 15 décembre 2026 · 8 h 00 — n° 10
+## mercredi 13 janvier 2027 · 18 h 30 — n° 10
 
 *Carrousel  ·  Pilier 2, réglementation*
 
@@ -705,7 +705,7 @@ soumises à des plages d'extinction nocturne fixées par la commune.
 
 ---
 
-## mercredi 16 décembre 2026 · 18 h 30 — n° 11
+## jeudi 14 janvier 2027 · 19 h 00 — n° 11
 
 *Dilemme A/B  ·  Pilier 5, interactivité*
 
@@ -769,7 +769,7 @@ typographie sont identiques.
 
 ---
 
-## jeudi 17 décembre 2026 · 19 h 00 — n° 12
+## samedi 16 janvier 2027 · 10 h 30 — n° 12
 
 *REEL 23 s  ·  Pilier 3, supports & matières*
 
@@ -842,7 +842,7 @@ terminée, éclairée de l'intérieur à la nuit tombée.
 
 ---
 
-## samedi 19 décembre 2026 · 10 h 30 — n° 13
+## lundi 18 janvier 2027 · 12 h 30 — n° 13
 
 *Carrousel 7 planches  ·  Pilier 1, conseils & pédagogie de marque*
 
@@ -906,7 +906,7 @@ petite échelle.
 
 ---
 
-## lundi 21 décembre 2026 · 12 h 30 — n° 15
+## mardi 19 janvier 2027 · 8 h 00 — n° 15
 
 *Quiz 4 choix  ·  Pilier 5, interactivité*
 
@@ -979,7 +979,7 @@ leur usage.
 
 ---
 
-## mardi 22 décembre 2026 · 8 h 00 — n° 15 bis
+## mercredi 20 janvier 2027 · 18 h 30 — n° 15 bis
 
 *Carrousel 7 planches  ·  Pilier 1, conseils & pédagogie de marque*
 
@@ -1044,7 +1044,7 @@ centimètres, dix-huit centimètres, quinze centimètres et deux mètres.
 
 ---
 
-## mercredi 23 décembre 2026 · 18 h 30 — n° 17
+## jeudi 21 janvier 2027 · 19 h 00 — n° 17
 
 *Carrousel  ·  Pilier 1, conseils stratégiques*
 
@@ -1131,7 +1131,7 @@ compter : le texte à écrire, le fichier à préparer, les adresses à réunir.
 
 ---
 
-## lundi 28 décembre 2026 · 12 h 30 — n° 19
+## samedi 23 janvier 2027 · 10 h 30 — n° 19
 
 *Dilemme A/B  ·  Pilier 5, interactivité*
 
@@ -1193,7 +1193,7 @@ personnel.
 
 ---
 
-## mardi 29 décembre 2026 · 8 h 00 — n° 20
+## lundi 25 janvier 2027 · 12 h 30 — n° 20
 
 *REEL 24 s  ·  Pilier 3, matières & fabrication*
 
@@ -1261,87 +1261,7 @@ brillant sous un angle et sombre sous un autre.
 
 ---
 
-## mercredi 30 décembre 2026 · 18 h 30 — n° 24
-
-*REEL 30 s  ·  Pilier 7, démarche studio*
-
-**Planches** — `reseaux/visuels/2026-12-05-reel-bilan/` — 6 planches
-
-**Accroche** — **Écran dessiné**, pas de tournage. Deux pages de calendrier mural côte à
-côte, décembre 2026 et janvier 2027, rigoureusement identiques sauf le nom
-du mois. Texte : **« Non, pas en janvier. »**
-
-### Légende, à copier
-
-Chaque janvier, on me demande de refaire un logo. Et souvent, je réponds
-non.
-
-Changer d'image parce que l'année change, ce n'est pas une raison : c'est
-une date. Une identité visuelle n'est pas un abonnement à renouveler, et
-un logo qu'on remplace tous les trois ans n'a jamais le temps d'être
-reconnu. La mémorisation est lente. C'est précisément ce qu'on achète.
-
-Alors avant de redessiner, trois questions. Elles se posent en fin
-d'année, quand on a du recul, et elles coûtent dix minutes.
-
-**Est-il lisible partout ?** Pas sur votre écran : sur vos supports
-réels. Brodé sur un polo, gravé sur un panneau, imprimé en 15 mm sur une
-carte, affiché sur votre vitrine. Un logo qui ne tient que dans un cas
-n'est pas fini.
-
-**Avez-vous les fichiers d'origine ?** Les vectoriels, en .AI, .EPS ou
-.PDF. Pas un JPEG, pas une capture d'écran. Sans eux, chaque nouveau
-support devient une négociation technique.
-
-**Dit-il encore ce que vous vendez aujourd'hui ?** Beaucoup d'entreprises
-ont changé de métier sans changer d'enseigne. Si votre logo raconte votre
-activité de 2019, l'écart se voit.
-
-Un « non » sur trois, c'est un problème précis, et un problème précis se
-répare : on ajuste, on redessine un détail, on prépare les fichiers
-manquants. Trois « non », là, on repart de la feuille blanche — et ça se
-décide en connaissance de cause, pas par réflexe de nouvelle année.
-
-**Faites le bilan de l'année, pas une résolution.**
-
-Vous en êtes où sur les trois questions ? Dites-le-moi en commentaire.
-
-### Hashtags
-
-`#graphistePerpignan #Perpignan #PyreneesOrientales #PaysCatalan #CommerceLocal66 #ArtisanDuRoussillon #Occitanie #IdentiteVisuelle #creationlogo #refonteLogo`
-
-### Texte alternatif
-
-Vidéo courte sur l'opportunité de refaire son logo en début d'année. Deux
-pages de calendrier dessinées, décembre et janvier, sont posées côte à côte.
-Un logo neutre est montré en deux versions presque identiques. Trois
-questions manuscrites s'affichent : le logo est-il lisible partout, les
-fichiers d'origine sont-ils disponibles, dit-il encore ce que l'entreprise
-vend aujourd'hui. Le même logo est ensuite décliné sur une carte de visite,
-un panneau et un polo brodé, où il devient une tache grossière.
-
-### À fournir
-
-- **Le logo décliné sur trois supports (15-21 s) doit être un logo neutre
-  ou le vôtre.** Le reel est écrit avec du matériel neutre, et il ne
-  nécessite donc aucun accord.
-- **Si vous préférez y mettre un avant/après réel**, c'est plus fort — et
-  dans ce cas : **accord client à obtenir avant publication**, écrit noir
-  sur blanc, même si le contrat cède les droits. Un client qui se découvre
-  sur Instagram est un client perdu.
-- **Si vous y mettez un redesign non commandé d'une marque existante**, la
-  légende doit porter en toutes lettres « exercice de style, projet non
-  commandé ». Dans ce cas, prévenez-moi : la légende se réécrit, cette
-  mention ne se glisse pas en pied.
-- **Rien à filmer.** Les cinq écrans sont dessinés et prêts.
-
----
-
----
-
----
-
-## samedi 2 janvier 2027 · 10 h 30 — n° 23
+## mardi 26 janvier 2027 · 8 h 00 — n° 23
 
 *Quiz  ·  Pilier 5, interactivité*
 
@@ -1407,7 +1327,7 @@ violet pour la dernière.
 
 ---
 
-## lundi 4 janvier 2027 · 12 h 30 — n° 29
+## mercredi 27 janvier 2027 · 18 h 30 — n° 29
 
 *Carrousel 6 planches  ·  Pilier « preuve »*
 
@@ -1482,7 +1402,7 @@ résume la méthode qui en découle.
 
 ---
 
-## mardi 5 janvier 2027 · 8 h 00 — n° 25
+## jeudi 28 janvier 2027 · 19 h 00 — n° 25
 
 *Carrousel 7 planches  ·  Pilier « réalisations »  ·  **BIG FOOD***
 
@@ -1554,7 +1474,7 @@ ligne, légendées « en grand », « sur une carte », « en favicon ».
 
 ---
 
-## mercredi 6 janvier 2027 · 18 h 30 — n° 26
+## samedi 30 janvier 2027 · 10 h 30 — n° 26
 
 *Carrousel 8 planches  ·  Pilier « réalisations »  ·  **KRUSTY***
 
@@ -1640,7 +1560,7 @@ une carte, en favicon.
 
 ---
 
-## jeudi 7 janvier 2027 · 19 h 00 — n° 27
+## lundi 1 février 2027 · 12 h 30 — n° 27
 
 *Carrousel 8 planches  ·  Pilier « réalisations »  ·  **SWEET DREAM***
 
@@ -1711,7 +1631,7 @@ premier plan.
 
 ---
 
-## samedi 9 janvier 2027 · 10 h 30 — n° 28
+## mardi 2 février 2027 · 8 h 00 — n° 28
 
 *Carrousel 8 planches  ·  Pilier « réalisations »  ·  **Solaire 66***
 
@@ -1796,7 +1716,7 @@ gravure, broderie, tampon.
 
 ---
 
-## lundi 11 janvier 2027 · 12 h 30 — n° 14
+## mercredi 3 février 2027 · 18 h 30 — n° 14
 
 *Carrousel  ·  Pilier 2, réglementation*
 
@@ -1878,7 +1798,7 @@ français en plus petit dessous.
 
 ---
 
-## mardi 12 janvier 2027 · 8 h 00 — n° 18
+## jeudi 4 février 2027 · 19 h 00 — n° 18
 
 *Carrousel  ·  Pilier 2, conformité*
 
@@ -1954,7 +1874,7 @@ une méthode validée, « on réserve la zone puis on dessine autour ».
 
 ---
 
-## mercredi 13 janvier 2027 · 18 h 30 — n° 22
+## samedi 6 février 2027 · 10 h 30 — n° 22
 
 *Carrousel  ·  Pilier 2, conformité*
 
