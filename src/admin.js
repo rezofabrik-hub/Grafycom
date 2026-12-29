@@ -37,8 +37,24 @@ async function clesPubliques(team) {
 }
 
 /** Verifie le jeton Access. Renvoie l'adresse de l'utilisateur, ou null. */
+/**
+ * Le nom d'equipe, quelle que soit la facon dont il a ete colle.
+ *
+ * Cloudflare l'affiche tantot en nom nu (« grafycom »), tantot en domaine
+ * complet (« https://grafycom.cloudflareaccess.com »). Les deux se
+ * recopient, et seul le premier marchait : le second donnait un 403 muet,
+ * impossible a diagnostiquer depuis la page. On normalise plutot que de
+ * laisser une heure se perdre sur une difference d'affichage.
+ */
+function nomEquipe(brut) {
+  return String(brut || "").trim()
+    .replace(/^https?:\/\//, "")
+    .replace(/\.cloudflareaccess\.com\/?$/, "")
+    .replace(/\/+$/, "");
+}
+
 export async function identite(request, env) {
-  const team = (env.ADMIN_TEAM || "").trim();
+  const team = nomEquipe(env.ADMIN_TEAM);
   const aud = (env.ADMIN_AUD || "").trim();
   if (!team || !aud) return null;             // ferme par defaut
 
@@ -57,6 +73,12 @@ export async function identite(request, env) {
   // valable pour une autre application du compte ouvrirait celle-ci.
   const auds = Array.isArray(corps.aud) ? corps.aud : [corps.aud];
   if (!auds.includes(aud)) return null;
+
+  // L'emetteur doit etre NOTRE equipe. Les cles publiques viennent deja
+  // de la, donc un jeton d'une autre equipe ne passerait pas la
+  // signature ; ce controle est une ceinture de plus, et c'est celui que
+  // la documentation de Cloudflare met dans tous ses exemples.
+  if (corps.iss !== `https://${team}.cloudflareaccess.com`) return null;
 
   const now = Math.floor(Date.now() / 1000);
   if (typeof corps.exp !== "number" || corps.exp < now) return null;

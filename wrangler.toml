@@ -104,11 +104,24 @@ CONTACT_FROM = "contact@grafycom.fr"
 # /admin/* repond 403 - y compris entre le deploiement et le moment ou
 # l'application Access sera creee. Il n'y a donc aucune fenetre ouverte.
 #
-# A renseigner une fois l'application Access creee (Zero Trust > Access
-# > Applications > Add, self-hosted, domaine grafycom.fr, chemin /admin) :
-#   ADMIN_TEAM  le nom d'equipe Zero Trust, sans .cloudflareaccess.com
-#   ADMIN_AUD   le « Application Audience (AUD) Tag » de l'application
+# A renseigner une fois l'application Access creee. Chemin verifie dans la
+# documentation Cloudflare le 29 decembre 2026 - le menu a change de nom :
+#
+#   Zero Trust > Access controls > Applications > Add an application
+#   > Self-hosted, domaine grafycom.fr, chemin /admin
+#
+# puis, sur l'application, Edit > Additional settings :
+#   ADMIN_TEAM  le nom d'equipe Zero Trust. Les trois ecritures passent
+#               (« grafycom », avec ou sans https://, avec ou sans
+#               .cloudflareaccess.com) : le code les normalise.
+#   ADMIN_AUD   le « Application Audience (AUD) Tag » de l'application.
+#               Il ne change jamais, sauf si l'application est recreee.
+#
 # Ce ne sont pas des secrets : ils identifient, ils n'autorisent pas.
+#
+# NE PAS utiliser « Enable Access » sur le Worker lui-meme. Ce raccourci
+# protege TOUT le Worker - donc tout le site passerait derriere une page
+# de connexion. C'est l'application limitee au chemin /admin qu'il faut.
 # ---------------------------------------------------------------------
 ADMIN_TEAM = ""
 ADMIN_AUD = ""
