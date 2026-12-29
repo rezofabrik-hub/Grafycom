@@ -90,3 +90,50 @@ CREATE TABLE IF NOT EXISTS journal (
   quoi    TEXT NOT NULL,
   cible   TEXT NOT NULL DEFAULT ''
 );
+
+-- ---------------------------------------------------------------------
+-- L'index des photos deposees dans le back-office.
+--
+-- POURQUOI UNE TABLE, alors que R2 sait deja lister ses objets.
+-- list() de R2 renvoie une cle, une taille et une date, rien de plus :
+-- ni l'ordre voulu dans un carrousel, ni le nom d'origine du fichier,
+-- ni le droit d'etre vue publiquement. Et il facture une operation de
+-- classe A a chaque appel, la plus chere. L'index vit donc ici ; R2 ne
+-- garde que les octets.
+--
+-- LE JETON. Une photo est PRIVEE par defaut : jeton NULL. Elle n'est
+-- alors servie que derriere /admin, donc derriere Access.
+-- Elle ne recoit un jeton qu'au moment de publier : Meta va chercher
+-- l'image lui-meme, depuis ses serveurs, sans pouvoir s'authentifier.
+-- Il faut donc une adresse publique - mais seulement pour ce qui part
+-- effectivement, et seulement a ce moment-la.
+-- Le jeton est aleatoire et long : l'adresse ne se devine pas. C'est la
+-- meme garantie qu'un lien de partage Drive, pas davantage, et c'est
+-- pour cela que le jeton se retire une fois la publication passee.
+--
+-- L'index UNIQUE accepte autant de NULL qu'on veut (SQLite traite les
+-- NULL comme distincts) : seules les photos publiees y occupent une
+-- place, et deux ne peuvent pas partager un jeton.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS photos (
+  cle         TEXT PRIMARY KEY,
+  cible       TEXT NOT NULL,
+  cible_id    TEXT NOT NULL,
+  nom         TEXT NOT NULL,
+  type        TEXT NOT NULL,
+  octets      INTEGER NOT NULL,
+  jeton       TEXT,
+  rang        INTEGER NOT NULL DEFAULT 0,
+  maj         TEXT NOT NULL DEFAULT '',
+  CHECK (cible IN ('publication','produit')),
+  CHECK (octets > 0),
+  -- Les memes types que l'API accepte, pas un de plus. Notamment HEIC
+  -- et HEIF : le format par defaut des iPhone. Sans eux, Sandra deposerait
+  -- une photo depuis son telephone et la base la rejetterait.
+  -- Pas de PDF : une photo de publication n'est pas un document.
+  CHECK (type IN ('image/jpeg','image/png','image/webp','image/avif',
+                  'image/gif','image/heic','image/heif'))
+);
+
+CREATE INDEX IF NOT EXISTS photos_cible ON photos (cible, cible_id, rang);
+CREATE UNIQUE INDEX IF NOT EXISTS photos_jeton ON photos (jeton);

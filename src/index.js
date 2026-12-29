@@ -37,6 +37,9 @@
 
 import { identite, api } from "./admin.js";
 import { PAGE_ADMIN } from "./admin-page.js";
+// Reconnaissance des images : partagee avec le back-office, qui depose
+// des photos par le meme chemin de verification. Voir src/images.js.
+import { signature, nomPropre, poidsLisible } from "./images.js";
 
 const CHAMPS = [
   ["nom", "Nom"],
@@ -93,44 +96,6 @@ const PHOTOS_OCTETS_MAX = 10 * 1024 * 1024;
  *
  * Renvoie { mime, ext }, ou null si rien n'est reconnu.
  */
-function signature(o) {
-  if (o.length < 12) return null;
-  const txt = (d, f) => String.fromCharCode.apply(null, o.subarray(d, f));
-  if (o[0] === 0xff && o[1] === 0xd8 && o[2] === 0xff) return { mime: "image/jpeg", ext: "jpg" };
-  if (o[0] === 0x89 && txt(1, 4) === "PNG") return { mime: "image/png", ext: "png" };
-  if (txt(0, 3) === "GIF") return { mime: "image/gif", ext: "gif" };
-  if (txt(0, 4) === "%PDF") return { mime: "application/pdf", ext: "pdf" };
-  if (txt(0, 4) === "RIFF" && txt(8, 12) === "WEBP") return { mime: "image/webp", ext: "webp" };
-  // HEIC et HEIF : conteneur ISO-BMFF, « ftyp » en position 4 puis la
-  // marque du profil. C'est le format par defaut des iPhone, et le
-  // refuser reviendrait a refuser les photos d'un visiteur sur deux.
-  if (txt(4, 8) === "ftyp") {
-    const marque = txt(8, 12);
-    if (/^(heic|heix|hevc|heim|heis|hevm|hevs|mif1|msf1)$/.test(marque)) {
-      const heif = marque === "mif1" || marque === "msf1";
-      return { mime: heif ? "image/heif" : "image/heic", ext: heif ? "heif" : "heic" };
-    }
-  }
-  return null;
-}
-
-/**
- * Un nom de fichier presentable - reconstruit, et non nettoye.
- *
- * L'extension vient de la signature, jamais du nom : c'est la seule
- * facon qu'un fichier arrive dans la boite de Sandra sous son vrai
- * type. Les accents partent parce que les clients de messagerie les
- * rendent encore de travers, et le chemin eventuel est coupe net.
- */
-function nomPropre(brut, ext, rang) {
-  let n = String(brut || "").split(/[\\/]/).pop();
-  n = n.replace(/\.[^.]*$/, "");
-  n = n.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  n = n.replace(/[^A-Za-z0-9 ._-]+/g, "-").replace(/[-\s]+/g, "-").replace(/^[-.]+|[-.]+$/g, "");
-  if (n.length > 48) n = n.slice(0, 48);
-  if (!n) n = "photo-" + rang;
-  return n + "." + ext;
-}
 
 /** base64 par tranches : fromCharCode sur 10 Mo d'un coup fait deborder la pile. */
 function base64(o) {
@@ -140,12 +105,6 @@ function base64(o) {
     s += String.fromCharCode.apply(null, o.subarray(i, i + pas));
   }
   return btoa(s);
-}
-
-function poidsLisible(n) {
-  return n >= 1048576
-    ? (n / 1048576).toFixed(1).replace(".", ",") + " Mo"
-    : Math.max(1, Math.round(n / 1024)) + " ko";
 }
 
 /**

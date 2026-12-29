@@ -17,6 +17,11 @@
  * et la configuration d'Access, ou le back-office serait ouvert.
  */
 
+// Reconnaissance des images : la meme que pour les pieces jointes du
+// formulaire de contact. Une seule fonction, pour qu'un format accepte
+// d'un cote ne soit jamais refuse de l'autre. Voir src/images.js.
+import { signature, nomPropre, poidsLisible } from "./images.js";
+
 const CLES = { valeur: null, expire: 0 };
 
 function b64url(s) {
@@ -211,58 +216,137 @@ export async function api(request, env, url, qui) {
   }
 
   // --- Photos -------------------------------------------------------
-  // Elles vivent dans R2, pas dans le depot : une photo de 3 Mo n'a rien
-  // a faire dans un historique git, qui ne l'oublierait jamais.
   //
-  // Elles ne sont pas servies publiquement. Laurent les telecharge d'ici
-  // pour les deposer dans Meta Business Suite ; une photo client mise en
-  // ligne par megarde, avant l'accord du client, serait difficile a
-  // rattraper.
+  // OU VIVENT LES OCTETS, ET OU VIT LE RESTE
+  // Les octets vont dans R2 : une photo de 3 Mo n'a rien a faire dans un
+  // historique git, qui ne l'oublierait jamais. Tout le reste - le nom
+  // d'origine, l'ordre dans un carrousel, le droit d'etre vue
+  // publiquement - vit dans la table photos. list() de R2 ne sait rien
+  // de tout cela, et facture une operation de classe A a chaque appel.
+  //
+  // ON NE CROIT PAS L'EN-TETE
+  // Content-Type vient du navigateur et se falsifie en une ligne. Le
+  // type retenu est celui qu'on lit dans les premiers octets du fichier,
+  // par la meme fonction que le formulaire de contact (src/images.js).
+  //
+  // ET ON REFUSE LE PDF, que cette fonction reconnait pourtant. Le
+  // formulaire de contact l'accepte - un client qui joint son cahier des
+  // charges. Ici, non : une photo de publication n'est pas un document,
+  // et Instagram n'en voudrait pas. La table le verifie aussi, par
+  // contrainte : les deux gardes disent la meme chose, a deux endroits.
+  //
+  // PRIVEES PAR DEFAUT
+  // Une photo n'est servie que derriere /admin, donc derriere Access.
+  // Elle ne recoit d'adresse publique qu'au moment de publier, parce que
+  // Meta va chercher l'image depuis ses propres serveurs et ne peut pas
+  // s'authentifier. Ce jeton n'existe pas encore : il viendra avec la
+  // publication directe. La colonne l'attend.
   if (chemin.startsWith("/photo")) {
     if (!env.FICHIERS) {
       return json({ erreur: "stockage non activé",
                     detail: "R2 n'est pas encore branché sur ce Worker." }, 503);
     }
 
+    // Dix, parce qu'un carrousel Instagram n'accepte pas plus de dix
+    // images. Au-dela, le surplus ne partirait jamais.
+    const PHOTOS_PAR_CIBLE = 10;
+    const PHOTO_OCTETS_MAX = 15 * 1024 * 1024;
+    const PREFIXE = { publication: "pub", produit: "prod" };
+    // Les types qu'on accepte reellement : des images, et pas de PDF.
+    const TYPES = ["image/jpeg", "image/png", "image/webp",
+                   "image/avif", "image/gif", "image/heic", "image/heif"];
+
+    /** { cible, id, prefixe } d'apres l'URL, ou null. */
+    function cibleDe(url) {
+      const cible = url.searchParams.get("cible") || "publication";
+      const id = url.searchParams.get("id") || url.searchParams.get("pub") || "";
+      const prefixe = PREFIXE[cible];
+      if (!prefixe || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) return null;
+      return { cible, id, prefixe };
+    }
+
+    /** Une cle appartient-elle bien a un prefixe connu ? */
+    function cleValide(cle) {
+      return /^(pub|prod)\/[A-Za-z0-9_-]{1,64}\/[A-Za-z0-9._-]{1,80}$/.test(cle);
+    }
+
     if (chemin === "/photos" && request.method === "GET") {
-      const pub = url.searchParams.get("pub") || "";
-      if (!pub) return json({ erreur: "publication manquante" }, 400);
-      const l = await env.FICHIERS.list({ prefix: `pub/${pub}/` });
-      return json({ photos: (l.objects || []).map((o) => ({
-        cle: o.key, nom: o.key.split("/").pop(),
-        taille: o.size, date: o.uploaded,
-      })) });
+      const c = cibleDe(url);
+      if (!c) return json({ erreur: "cible ou identifiant invalide" }, 400);
+      const { results } = await env.DB.prepare(
+        "SELECT cle, nom, type, octets, rang, maj, jeton IS NOT NULL AS publique"
+        + " FROM photos WHERE cible = ? AND cible_id = ? ORDER BY rang, maj"
+      ).bind(c.cible, c.id).all();
+      return json({ photos: results || [], max: PHOTOS_PAR_CIBLE });
     }
 
     if (chemin === "/photo" && request.method === "PUT") {
-      const pub = url.searchParams.get("pub") || "";
-      const nom = (url.searchParams.get("nom") || "").replace(/[^\w.\-]/g, "_");
-      if (!pub || !nom) return json({ erreur: "publication ou nom manquant" }, 400);
-      const type = request.headers.get("Content-Type") || "";
-      if (!/^image\/(jpeg|png|webp|avif|gif)$/.test(type)) {
-        return json({ erreur: "ce n'est pas une image" }, 415);
+      const c = cibleDe(url);
+      if (!c) return json({ erreur: "cible ou identifiant invalide" }, 400);
+
+      const deja = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM photos WHERE cible = ? AND cible_id = ?"
+      ).bind(c.cible, c.id).first();
+      if ((deja?.n || 0) >= PHOTOS_PAR_CIBLE) {
+        return json({ erreur: `${PHOTOS_PAR_CIBLE} photos au maximum` }, 409);
       }
-      const taille = Number(request.headers.get("Content-Length") || 0);
-      if (taille > 25 * 1024 * 1024) {
-        return json({ erreur: "image trop lourde (25 Mo maximum)" }, 413);
+
+      // Refus avant lecture quand la taille est annoncee : inutile de
+      // faire monter 40 Mo pour les jeter ensuite.
+      const annonce = Number(request.headers.get("Content-Length") || 0);
+      if (annonce > PHOTO_OCTETS_MAX) {
+        return json({ erreur: "image trop lourde (15 Mo maximum)" }, 413);
       }
-      const cle = `pub/${pub}/${Date.now()}-${nom}`;
-      await env.FICHIERS.put(cle, request.body, {
-        httpMetadata: { contentType: type },
-      });
-      await journalise(env, qui, "photo ajoutée", cle);
-      return json({ cle, nom });
+
+      const octets = new Uint8Array(await request.arrayBuffer());
+      // Et re-controle sur la taille reelle : l'en-tete peut mentir, ou
+      // manquer tout a fait quand le corps arrive en flux.
+      if (octets.length > PHOTO_OCTETS_MAX) {
+        return json({ erreur: "image trop lourde (15 Mo maximum)" }, 413);
+      }
+      if (!octets.length) return json({ erreur: "fichier vide" }, 400);
+
+      const sig = signature(octets);
+      if (!sig || !TYPES.includes(sig.mime)) {
+        return json({ erreur: "ce n'est pas une image",
+                      detail: sig ? `type reconnu : ${sig.mime}` : undefined }, 415);
+      }
+
+      const nom = nomPropre(url.searchParams.get("nom"), sig.ext, (deja?.n || 0) + 1);
+      const cle = `${c.prefixe}/${c.id}/${Date.now()}-${nom}`;
+
+      // Les octets d'abord, la ligne ensuite. Si l'insertion echoue, on
+      // retire l'objet : un objet orphelin dans R2 est invisible et
+      // facture, une ligne sans objet casse l'affichage.
+      await env.FICHIERS.put(cle, octets, { httpMetadata: { contentType: sig.mime } });
+      try {
+        await env.DB.prepare(
+          "INSERT INTO photos (cle, cible, cible_id, nom, type, octets, rang, maj)"
+          + " VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+        ).bind(cle, c.cible, c.id, nom, sig.mime, octets.length,
+               (deja?.n || 0) + 1, new Date().toISOString()).run();
+      } catch (e) {
+        await env.FICHIERS.delete(cle);
+        return json({ erreur: "enregistrement impossible", detail: String(e) }, 500);
+      }
+
+      await journalise(env, qui, `photo ajoutée (${poidsLisible(octets.length)})`, cle);
+      return json({ cle, nom, type: sig.mime, octets: octets.length });
     }
 
     if (chemin === "/photo" && request.method === "GET") {
       const cle = url.searchParams.get("cle") || "";
-      if (!cle.startsWith("pub/")) return json({ erreur: "clé invalide" }, 400);
+      if (!cleValide(cle)) return json({ erreur: "clé invalide" }, 400);
       const o = await env.FICHIERS.get(cle);
       if (!o) return json({ erreur: "introuvable" }, 404);
       return new Response(o.body, {
         headers: {
           "Content-Type": o.httpMetadata?.contentType || "application/octet-stream",
+          // private : jamais mise en cache par un intermediaire. Ces
+          // images sont derriere Access, elles ne doivent pas ressortir
+          // d'un cache partage.
           "Cache-Control": "private, max-age=300",
+          "X-Robots-Tag": "noindex, noimageindex",
           "Content-Disposition": `inline; filename="${cle.split("/").pop()}"`,
         },
       });
@@ -270,10 +354,29 @@ export async function api(request, env, url, qui) {
 
     if (chemin === "/photo" && request.method === "DELETE") {
       const cle = url.searchParams.get("cle") || "";
-      if (!cle.startsWith("pub/")) return json({ erreur: "clé invalide" }, 400);
+      if (!cleValide(cle)) return json({ erreur: "clé invalide" }, 400);
+      const r = await env.DB.prepare("DELETE FROM photos WHERE cle = ?").bind(cle).run();
+      // On retire l'objet meme si aucune ligne ne le decrivait : c'est
+      // le seul moyen de rattraper un orphelin.
       await env.FICHIERS.delete(cle);
+      if (!r.meta.changes) return json({ erreur: "introuvable" }, 404);
       await journalise(env, qui, "photo supprimée", cle);
       return json({ supprime: cle });
+    }
+
+    // L'ordre du carrousel. La premiere image est celle qu'on voit dans
+    // le fil ; ce n'est pas un detail d'affichage.
+    if (chemin === "/photo/ordre" && request.method === "POST") {
+      const d = await request.json().catch(() => null);
+      if (!d || !Array.isArray(d.cles)) return json({ erreur: "liste manquante" }, 400);
+      if (d.cles.length > PHOTOS_PAR_CIBLE) return json({ erreur: "liste trop longue" }, 400);
+      if (!d.cles.every(cleValide)) return json({ erreur: "clé invalide" }, 400);
+      const maj = new Date().toISOString();
+      await env.DB.batch(d.cles.map((cle, i) => env.DB.prepare(
+        "UPDATE photos SET rang = ?, maj = ? WHERE cle = ?"
+      ).bind(i + 1, maj, cle)));
+      await journalise(env, qui, "ordre des photos modifié", d.cles[0] || "");
+      return json({ ordre: d.cles });
     }
 
     return json({ erreur: "route photo inconnue" }, 404);

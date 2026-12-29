@@ -1,0 +1,64 @@
+# Les tests du Worker, à chaque poussée.
+#
+# POURQUOI CE FICHIER EXISTE
+# Jusqu'au 29 décembre 2026, le dépôt n'avait aucun test. Les
+# vérifications se faisaient à la main, en scripts jetables, et
+# disparaissaient avec la session qui les avait écrits. Le code du
+# Worker traite pourtant des pièces jointes, des prix en centimes et
+# désormais des dépôts de fichiers : trois endroits où une régression
+# silencieuse coûte cher.
+#
+# CE QUI EST COUVERT
+#   tests/images.test.mjs   la reconnaissance des images par leurs octets
+#   tests/contact.test.mjs  le formulaire de contact, de bout en bout
+#   tests/photos.test.mjs   le dépôt de photos du back-office
+#
+# Les tests tournent contre le VRAI schéma SQL (src/schema.sql, rejoué
+# dans un SQLite en mémoire). Une contrainte ajoutée au schéma et oubliée
+# dans le code fait donc échouer la suite, ce qui est précisément le but.
+#
+# AUCUNE DÉPENDANCE. Ni npm install, ni paquet, ni verrou de version :
+# node --test et node:sqlite sont dans Node lui-même. C'est ce qui rend
+# ce workflow aussi court, et c'est un choix à tenir.
+name: Tests
+
+on:
+  push:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - ".github/workflows/tests.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # node:sqlite demande Node 22 ou plus récent. Épingler la version
+      # majeure évite qu'une mise à jour du runner change la donne sans
+      # prévenir.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Lancer la suite
+        run: node --test
+
+      # Un fichier de test ajouté mais jamais découvert passerait pour
+      # vert. On compte donc ce qui a réellement tourné.
+      - name: Compter ce qui a tourné
+        run: |
+          set -euo pipefail
+          n=$(node --test 2>&1 | grep -E "^# pass " | awk '{print $3}')
+          echo "$n contrôles passés" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${n:-0}" -lt 30 ]; then
+            echo "::error::Seulement ${n:-0} contrôles ont tourné — la découverte des tests est cassée."
+            exit 1
+          fi
+          echo "::notice title=Tests::$n controles passes"
