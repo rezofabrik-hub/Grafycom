@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           n=$(node --test 2>&1 | grep -E "^# pass " | awk '{print $3}')
           echo "$n contrôles passés" >> "$GITHUB_STEP_SUMMARY"
-          if [ "${n:-0}" -lt 30 ]; then
+          if [ "${n:-0}" -lt 50 ]; then
             echo "::error::Seulement ${n:-0} contrôles ont tourné — la découverte des tests est cassée."
             exit 1
           fi

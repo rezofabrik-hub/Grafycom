@@ -22,7 +22,15 @@
 // d'un cote ne soit jamais refuse de l'autre. Voir src/images.js.
 import { signature, nomPropre, poidsLisible } from "./images.js";
 
-const CLES = { valeur: null, expire: 0 };
+// Les cles publiques d'Access, par equipe.
+//
+// Un seul emplacement partage posait deux problemes. D'abord il ne
+// gardait pas trace de l'equipe : un changement de nom d'equipe aurait
+// servi les cles de l'ancienne pendant une heure. Ensuite il mettait en
+// cache la reponse meme vide : une seule reponse anormale de Cloudflare
+// aurait ferme le back-office pendant une heure, sans erreur visible et
+// sans moyen de le relancer autrement qu'en redeployant.
+const CLES = new Map();
 
 function b64url(s) {
   const base = s.replace(/-/g, "+").replace(/_/g, "/");
@@ -32,13 +40,20 @@ function b64url(s) {
 
 async function clesPubliques(team) {
   const maintenant = Date.now();
-  if (CLES.valeur && CLES.expire > maintenant) return CLES.valeur;
+  const garde = CLES.get(team);
+  if (garde && garde.expire > maintenant) return garde.valeur;
+
   const r = await fetch(`https://${team}.cloudflareaccess.com/cdn-cgi/access/certs`);
   if (!r.ok) throw new Error(`cles Access injoignables (${r.status})`);
   const { keys } = await r.json();
-  CLES.valeur = keys || [];
-  CLES.expire = maintenant + 3600_000;
-  return CLES.valeur;
+
+  // Une reponse sans cle n'est pas une reponse : on la laisse passer
+  // comme erreur plutot que de la garder une heure.
+  if (!Array.isArray(keys) || keys.length === 0) {
+    throw new Error("aucune cle publique dans la reponse d'Access");
+  }
+  CLES.set(team, { valeur: keys, expire: maintenant + 3600_000 });
+  return keys;
 }
 
 /** Verifie le jeton Access. Renvoie l'adresse de l'utilisateur, ou null. */
