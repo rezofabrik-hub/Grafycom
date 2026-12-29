@@ -86,6 +86,7 @@ export async function identite(request, env) {
 
 const CANAUX = ["Instagram + Facebook", "Stories", "Fiche Google", "Blog", "DM"];
 const STATUTS = ["propose", "valide", "refuse", "publie"];
+const STATUTS_PRODUIT = ["brouillon", "en-vente", "epuise", "retire"];
 
 function json(donnees, code = 200) {
   return new Response(JSON.stringify(donnees), {
@@ -254,6 +255,158 @@ export async function api(request, env, url, qui) {
     }
 
     return json({ erreur: "route photo inconnue" }, 404);
+  }
+
+  // --- Le stock de la boutique --------------------------------------
+  //
+  // Les prix passent par l'API en EUROS, tels que Sandra les tape
+  // (« 12,50 »), et sont convertis ici, une seule fois, en centimes.
+  // Faire la conversion dans la page aurait mis l'arithmetique de
+  // l'argent du cote qui n'est pas verifie.
+
+  /** « 12,50 » -> 1250. Renvoie null si ce n'est pas un prix. */
+  function centimes(brut) {
+    const s = String(brut == null ? "" : brut).trim()
+      .replace(/\s/g, "").replace(",", ".").replace(/^€|€$/g, "");
+    if (s === "") return 0;
+    if (!/^\d{1,7}(\.\d{1,2})?$/.test(s)) return null;
+    const [entier, dec = ""] = s.split(".");
+    // Jamais de multiplication flottante : on assemble les deux moities.
+    return Number(entier) * 100 + Number((dec + "00").slice(0, 2));
+  }
+
+  /** Un entier positif, ou null. */
+  function entier(brut) {
+    const s = String(brut == null ? "" : brut).trim();
+    if (s === "") return 0;
+    if (!/^\d{1,7}$/.test(s)) return null;
+    return Number(s);
+  }
+
+  if (chemin === "/produits" && request.method === "GET") {
+    const { results } = await env.DB.prepare(
+      // Les retires en dernier : ils restent consultables sans encombrer.
+      "SELECT * FROM produits ORDER BY (statut = 'retire'), nom"
+    ).all();
+    return json({ qui, statuts: STATUTS_PRODUIT, produits: results || [] });
+  }
+
+  if (chemin === "/produit" && request.method === "PUT") {
+    let d;
+    try { d = await request.json(); } catch { return json({ erreur: "format" }, 400); }
+    const nom = String(d.nom || "").trim();
+    if (!nom) return json({ erreur: "il faut un nom de produit" }, 400);
+    if (nom.length > 200) return json({ erreur: "nom trop long (200 caractères)" }, 400);
+
+    const prix = centimes(d.prix);
+    if (prix === null) return json({ erreur: "prix attendu, par exemple 12,50" }, 400);
+    const quantite = entier(d.quantite);
+    if (quantite === null) return json({ erreur: "quantité attendue, nombre entier" }, 400);
+    const seuil = entier(d.seuil);
+    if (seuil === null) return json({ erreur: "seuil attendu, nombre entier" }, 400);
+
+    const id = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+    await env.DB.prepare(
+      "INSERT INTO produits (id,reference,nom,description,prix_cents,quantite,"
+      + "seuil,unite,photo,statut,note,maj) VALUES (?,?,?,?,?,?,?,?,'','brouillon',?,?)"
+    ).bind(id, String(d.reference || "").trim().slice(0, 60), nom,
+           String(d.description || ""), prix, quantite, seuil,
+           String(d.unite || "pièce").trim().slice(0, 30) || "pièce",
+           String(d.note || ""), new Date().toISOString()).run();
+    await journalise(env, qui, `produit créé — ${nom}`, id);
+    const ligne = await env.DB.prepare(
+      "SELECT * FROM produits WHERE id = ?").bind(id).first();
+    return json({ produit: ligne });
+  }
+
+  if (chemin === "/produit" && request.method === "POST") {
+    let d;
+    try { d = await request.json(); } catch { return json({ erreur: "format" }, 400); }
+    const id = String(d.id || "").trim();
+    if (!id) return json({ erreur: "id manquant" }, 400);
+
+    const champs = [], valeurs = [], dit = [];
+    if (d.statut !== undefined) {
+      if (!STATUTS_PRODUIT.includes(d.statut)) return json({ erreur: "statut inconnu" }, 400);
+      champs.push("statut = ?"); valeurs.push(d.statut); dit.push(`statut → ${d.statut}`);
+    }
+    if (d.prix !== undefined) {
+      const c = centimes(d.prix);
+      if (c === null) return json({ erreur: "prix attendu, par exemple 12,50" }, 400);
+      champs.push("prix_cents = ?"); valeurs.push(c);
+      dit.push(`prix → ${(c / 100).toFixed(2).replace(".", ",")} €`);
+    }
+    for (const nombre of ["quantite", "seuil"]) {
+      if (d[nombre] === undefined) continue;
+      const n = entier(d[nombre]);
+      if (n === null) return json({ erreur: `${nombre} attendu, nombre entier` }, 400);
+      champs.push(`${nombre} = ?`); valeurs.push(n); dit.push(`${nombre} → ${n}`);
+    }
+    for (const texte of ["reference", "nom", "description", "unite", "note"]) {
+      if (d[texte] === undefined) continue;
+      const v = String(d[texte]);
+      if (texte === "nom" && !v.trim()) return json({ erreur: "le nom ne peut pas être vide" }, 400);
+      champs.push(`${texte} = ?`); valeurs.push(v);
+    }
+    if (!champs.length) return json({ erreur: "rien à changer" }, 400);
+    champs.push("maj = ?"); valeurs.push(new Date().toISOString());
+    valeurs.push(id);
+
+    const r = await env.DB.prepare(
+      `UPDATE produits SET ${champs.join(", ")} WHERE id = ?`).bind(...valeurs).run();
+    if (!r.meta.changes) return json({ erreur: "produit introuvable" }, 404);
+    await journalise(env, qui, dit.length ? dit.join(", ") : "fiche produit modifiée", id);
+    const ligne = await env.DB.prepare(
+      "SELECT * FROM produits WHERE id = ?").bind(id).first();
+    return json({ produit: ligne });
+  }
+
+  // Une entree ou une sortie, et non une quantite ecrite par-dessus.
+  // « +12 » et « -3 » laissent une trace lisible dans le journal ; une
+  // quantite remplacee n'en laisse aucune, et on ne sait plus ce qui est
+  // sorti ni quand.
+  if (chemin === "/produit/mouvement" && request.method === "POST") {
+    let d;
+    try { d = await request.json(); } catch { return json({ erreur: "format" }, 400); }
+    const id = String(d.id || "").trim();
+    if (!id) return json({ erreur: "id manquant" }, 400);
+    const brut = String(d.delta == null ? "" : d.delta).trim().replace(/\s/g, "");
+    if (!/^[+-]?\d{1,7}$/.test(brut)) return json({ erreur: "mouvement attendu, par exemple +12 ou -3" }, 400);
+    const delta = Number(brut);
+    if (delta === 0) return json({ erreur: "un mouvement de zéro ne change rien" }, 400);
+
+    const avant = await env.DB.prepare(
+      "SELECT quantite, nom FROM produits WHERE id = ?").bind(id).first();
+    if (!avant) return json({ erreur: "produit introuvable" }, 404);
+    const apres = avant.quantite + delta;
+    if (apres < 0) {
+      return json({ erreur: `il n'y en a que ${avant.quantite} en stock` }, 400);
+    }
+
+    await env.DB.prepare(
+      "UPDATE produits SET quantite = ?, maj = ? WHERE id = ?"
+    ).bind(apres, new Date().toISOString(), id).run();
+    await journalise(env, qui,
+      `stock ${delta > 0 ? "+" : ""}${delta} — ${avant.nom} : ${avant.quantite} → ${apres}`, id);
+    const ligne = await env.DB.prepare(
+      "SELECT * FROM produits WHERE id = ?").bind(id).first();
+    return json({ produit: ligne });
+  }
+
+  if (chemin === "/produit" && request.method === "DELETE") {
+    let d;
+    try { d = await request.json(); } catch { return json({ erreur: "format" }, 400); }
+    const id = String(d.id || "").trim();
+    if (!id) return json({ erreur: "id manquant" }, 400);
+    if (env.FICHIERS) {
+      const l = await env.FICHIERS.list({ prefix: `prod/${id}/` });
+      for (const o of l.objects || []) await env.FICHIERS.delete(o.key);
+    }
+    const r = await env.DB.prepare(
+      "DELETE FROM produits WHERE id = ?").bind(id).run();
+    if (!r.meta.changes) return json({ erreur: "produit introuvable" }, 404);
+    await journalise(env, qui, "produit supprimé", id);
+    return json({ supprime: id });
   }
 
   if (chemin === "/journal" && request.method === "GET") {

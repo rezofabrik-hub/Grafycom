@@ -100,10 +100,33 @@ select,input[type=date]{width:100%;font:inherit;font-size:14px;color:var(--texte
 @media(prefers-color-scheme:dark){.creer{background:var(--violet);border-color:var(--violet)}}
 .sup{margin-left:6px;color:var(--corail);border-color:transparent;background:none;
  font-size:13px;text-decoration:underline}
+/* Onglets. Deux ecrans, un seul back-office : les publications et le stock
+   n'ont rien a voir, mais ils ont la meme porte et le meme garde. */
+.onglets{display:flex;gap:6px;margin:0 0 18px;border-bottom:1px solid var(--filet)}
+.onglets button{border:none;background:none;border-radius:0;padding:10px 16px;
+ font-size:15px;color:var(--gris);border-bottom:2px solid transparent;margin-bottom:-1px}
+.onglets button.actif{color:var(--texte);border-bottom-color:var(--violet);font-weight:600}
+.prix{font-variant-numeric:tabular-nums;white-space:nowrap}
+.qte{font-variant-numeric:tabular-nums;font-weight:600}
+/* L'alerte de seuil. Elle ne crie pas : elle se voit. */
+.bas{color:var(--corail)}
+.pastille{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;
+ border:1px solid var(--filet);color:var(--gris)}
+.pastille.vente{border-color:var(--turquoise);color:var(--turquoise)}
+.pastille.alerte{border-color:var(--corail);color:var(--corail)}
+.mouvement{display:flex;gap:6px;align-items:center}
+.mouvement input{width:84px;text-align:center}
+.grille-prod{display:grid;grid-template-columns:1fr 120px 150px 120px;gap:12px;align-items:center}
+@media(max-width:720px){.grille-prod{grid-template-columns:1fr}}
 </style></head><body>
 <div class="filet"></div>
-<header><span class="oeil">Grafycom · back-office</span><h1>Publications à relire</h1></header>
+<header><span class="oeil">Grafycom · back-office</span><h1 id="titre">Publications à relire</h1></header>
 <main>
+<nav class="onglets">
+  <button id="o-pub" class="actif">Publications</button>
+  <button id="o-stock">Stock</button>
+</nav>
+<section id="vue-pub">
 <div class="avis">Rien ne part sans ton clic. Pour Instagram, Facebook et la
 fiche Google, le texte est à recopier dans Meta Business Suite — marque
 ensuite « publié » pour garder le fil. Le blog, lui, sort tout seul à sa date
@@ -123,6 +146,31 @@ une fois validé.</div>
     <button id="n-annuler">Annuler</button><span class="etat" id="n-etat"></span></div>
 </div>
 <div id="liste"><div class="vide">Chargement…</div></div>
+</section>
+
+<section id="vue-stock" hidden>
+<div class="avis">Le stock de la boutique. Un produit créé reste en
+<strong>brouillon</strong> : il n'est en vente que le jour où tu le dis. Les
+entrées et les sorties se notent en mouvement (« +12 », « -3 »), jamais en
+réécrivant la quantité — c'est ce qui laisse une trace dans le journal.</div>
+<div style="margin:14px 0 0"><button class="creer" id="btn-np">+ Nouveau produit</button></div>
+<div class="neuve" id="np">
+  <div class="rang">
+    <div><label>Nom</label><input type=text id=np-nom placeholder="Carte de vœux A6"></div>
+    <div><label>Référence</label><input type=text id=np-reference placeholder="CV-A6"></div>
+    <div><label>Unité</label><input type=text id=np-unite placeholder="pièce"></div>
+  </div>
+  <div class="rang">
+    <div><label>Prix</label><input type=text id=np-prix placeholder="12,50" inputmode="decimal"></div>
+    <div><label>Quantité</label><input type=text id=np-quantite placeholder="40" inputmode="numeric"></div>
+    <div><label>Alerte sous</label><input type=text id=np-seuil placeholder="10" inputmode="numeric"></div>
+  </div>
+  <label>Description</label><textarea id=np-description></textarea>
+  <div class="actions"><button class="ok" id="np-ok">Créer</button>
+    <button id="np-annuler">Annuler</button><span class="etat" id="np-etat"></span></div>
+</div>
+<div id="stock"><div class="vide">Chargement…</div></div>
+</section>
 </main>
 <script>
 const E = (s) => String(s==null?"":s).replace(/[&<>"']/g,
@@ -297,5 +345,147 @@ document.getElementById("n-ok").onclick = async () => {
   document.getElementById("neuve").classList.remove("ouvert");
   dessiner();
 };
+/* ---------------------------------------------------------------- stock */
+const LIB_P = {brouillon:"brouillon", "en-vente":"en vente", epuise:"épuisé", retire:"retiré"};
+let STOCK = [];
+
+/* Les centimes ne redeviennent des euros qu'ici, au dernier moment et
+   pour l'affichage seul. Tout le reste du chemin est en entiers. */
+function euros(c){
+  const n = Number(c||0);
+  return (n/100).toFixed(2).replace(".", ",") + " €";
+}
+
+async function chargerStock(){
+  const z = document.getElementById("stock");
+  try{
+    const r = await fetch("/admin/api/produits");
+    if(!r.ok) throw new Error(r.status);
+    STOCK = (await r.json()).produits || [];
+    dessineStock();
+  }catch(e){
+    z.innerHTML = '<div class="vide">Le stock n\'a pas pu être chargé ('+E(e.message)+').</div>';
+  }
+}
+
+function dessineStock(){
+  const z = document.getElementById("stock");
+  if(!STOCK.length){
+    z.innerHTML = '<div class="vide">Aucun produit. Le premier se crée ci-dessus.</div>';
+    return;
+  }
+  let html = "";
+  for(const p of STOCK){
+    const alerte = Number(p.seuil) > 0 && Number(p.quantite) <= Number(p.seuil);
+    html += '<div class="ligne" data-id="'+E(p.id)+'">'
+      + '<div class="grille-prod">'
+      +   '<div><strong>'+E(p.nom)+'</strong>'
+      +     (p.reference ? ' <span class="pastille">'+E(p.reference)+'</span>' : '')
+      +     (p.description ? '<div class="etat">'+E(p.description).slice(0,120)+'</div>' : '')
+      +   '</div>'
+      +   '<div class="prix">'+E(euros(p.prix_cents))+'</div>'
+      +   '<div class="qte'+(alerte?" bas":"")+'">'+E(p.quantite)+' '+E(p.unite||"")
+      +     (alerte ? ' <span class="pastille alerte">sous le seuil de '+E(p.seuil)+'</span>' : '')
+      +   '</div>'
+      +   '<div><span class="pastille'+(p.statut==="en-vente"?" vente":"")+'">'
+      +     E(LIB_P[p.statut]||p.statut)+'</span></div>'
+      + '</div>'
+      + '<div class="actions">'
+      +   '<span class="mouvement">'
+      +     '<input type="text" class="m-delta" placeholder="+12 ou -3" inputmode="numeric">'
+      +     '<button data-faire="mouvement">Noter le mouvement</button>'
+      +   '</span>'
+      +   (p.statut!=="en-vente" ? '<button class="ok" data-faire="vente">Mettre en vente</button>' : '')
+      +   (p.statut==="en-vente" ? '<button data-faire="brouillon">Retirer de la vente</button>' : '')
+      +   '<button data-faire="prix">Changer le prix</button>'
+      +   '<button class="sup" data-faire="supprimer">Supprimer</button>'
+      +   '<span class="etat"></span>'
+      + '</div></div>';
+  }
+  z.innerHTML = html;
+  z.querySelectorAll("button[data-faire]").forEach(b => b.onclick = () => agirStock(b));
+}
+
+async function agirStock(bouton){
+  const ligne = bouton.closest(".ligne");
+  const id = ligne.dataset.id;
+  const etat = ligne.querySelector(".etat");
+  const faire = bouton.dataset.faire;
+  const produit = STOCK.find(p => p.id === id);
+
+  let chemin = "/admin/api/produit", methode = "POST", corps = {id:id};
+  if(faire === "mouvement"){
+    const champ = ligne.querySelector(".m-delta");
+    const v = champ.value.trim();
+    if(!v){ etat.textContent = "indique un mouvement, par exemple -3"; return; }
+    chemin = "/admin/api/produit/mouvement"; corps.delta = v;
+  } else if(faire === "vente"){
+    corps.statut = "en-vente";
+  } else if(faire === "brouillon"){
+    corps.statut = "brouillon";
+  } else if(faire === "prix"){
+    const v = prompt("Nouveau prix pour « "+produit.nom+" »", euros(produit.prix_cents).replace(" €",""));
+    if(v === null) return;
+    corps.prix = v;
+  } else if(faire === "supprimer"){
+    if(!confirm("Supprimer « "+produit.nom+" » ? Son histoire reste au journal, la fiche part.")) return;
+    methode = "DELETE";
+  }
+
+  etat.textContent = "…";
+  const r = await fetch(chemin, {method:methode,
+    headers:{"Content-Type":"application/json"}, body: JSON.stringify(corps)});
+  if(!r.ok){ const m = await r.json().catch(()=>({}));
+             etat.textContent = m.erreur || ("échec "+r.status); return; }
+  const d = await r.json();
+  if(d.supprime){ STOCK = STOCK.filter(p => p.id !== id); }
+  else { const i = STOCK.findIndex(p => p.id === id); if(i>=0) STOCK[i] = d.produit; }
+  dessineStock();
+}
+
+document.getElementById("btn-np").onclick = () =>
+  document.getElementById("np").classList.toggle("ouvert");
+document.getElementById("np-annuler").onclick = () =>
+  document.getElementById("np").classList.remove("ouvert");
+document.getElementById("np-ok").onclick = async () => {
+  const v = (i) => document.getElementById("np-"+i).value.trim();
+  const etat = document.getElementById("np-etat");
+  if(!v("nom")){ etat.textContent = "il faut au moins un nom"; return; }
+  etat.textContent = "…";
+  const r = await fetch("/admin/api/produit", {method:"PUT",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({nom:v("nom"), reference:v("reference"), unite:v("unite"),
+                          prix:v("prix"), quantite:v("quantite"), seuil:v("seuil"),
+                          description:v("description")})});
+  if(!r.ok){ const m = await r.json().catch(()=>({}));
+             etat.textContent = m.erreur || ("échec "+r.status); return; }
+  const d = await r.json();
+  STOCK.push(d.produit);
+  STOCK.sort((a,b)=> String(a.nom).localeCompare(String(b.nom)));
+  ["nom","reference","unite","prix","quantite","seuil","description"]
+    .forEach(i=>document.getElementById("np-"+i).value="");
+  etat.textContent = "créé";
+  document.getElementById("np").classList.remove("ouvert");
+  dessineStock();
+};
+
+/* Les onglets. Le stock ne se charge qu'a sa premiere ouverture : inutile
+   d'interroger la base pour un ecran que personne ne regarde. */
+let stockCharge = false;
+function onglet(quoi){
+  const pub = quoi === "pub";
+  document.getElementById("vue-pub").hidden = !pub;
+  document.getElementById("vue-stock").hidden = pub;
+  document.getElementById("o-pub").classList.toggle("actif", pub);
+  document.getElementById("o-stock").classList.toggle("actif", !pub);
+  document.getElementById("titre").textContent = pub ? "Publications à relire" : "Stock de la boutique";
+  document.title = (pub ? "Publications" : "Stock") + " — Grafycom";
+  if(!pub && !stockCharge){ stockCharge = true; chargerStock(); }
+  try{ location.hash = pub ? "" : "stock"; }catch(e){}
+}
+document.getElementById("o-pub").onclick = () => onglet("pub");
+document.getElementById("o-stock").onclick = () => onglet("stock");
+
 charger();
+if(location.hash === "#stock") onglet("stock");
 </script></body></html>`;
