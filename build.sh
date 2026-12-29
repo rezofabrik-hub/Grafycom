@@ -25,8 +25,22 @@ tar --exclude=./.git --exclude=./dist -cf - . | tar -xf - -C dist
 # Outils, sources et automatisations : pas du site.
 rm -rf dist/.github
 
+# Definitions d'agents. Leur unique fichier est un .md, que la ligne plus
+# bas supprime deja, mais le dossier vide restait dans dist/.
+rm -rf dist/.claude
+
 # Le code du Worker n'est pas un fichier statique : il ne doit pas etre servi.
 rm -rf dist/src
+
+# Les tests du Worker. Ils portent l'extension .mjs, qui est legitime pour
+# un site statique : le garde-fou de fin de script les laissait donc
+# passer, et ils sont effectivement partis dans dist/ le 29 decembre 2026,
+# le jour ou le dossier a ete cree. Rien de confidentiel dedans, mais le
+# site aurait servi grafycom.fr/tests/photos.test.mjs, et « node --test »
+# les executait en double depuis dist/, ou leurs imports ne resolvent pas.
+# C'est le meme constat que pour generateurs/ : une liste blanche
+# d'extensions ne remplace pas l'exclusion d'un dossier entier.
+rm -rf dist/tests
 
 # Dependances et cache de wrangler. Deployer le site depuis le depot cree
 # node_modules/ ; sans cette ligne, le garde-fou de fin de script refuse la
@@ -83,7 +97,34 @@ if [ -n "$inconnus" ]; then
   exit 1
 fi
 
-# Deuxieme garde-fou : une page indexable absente du sitemap.
+# Deuxieme garde-fou : un dossier inconnu a la racine de dist/.
+#
+# POURQUOI CELUI-CI S'AJOUTE AUX DEUX AUTRES
+# Le 29 decembre 2026, la creation de tests/ a envoye quatre fichiers .mjs
+# dans dist/. Le garde-fou ci-dessus ne les a pas vus, et il avait raison
+# a sa facon : .mjs est une extension parfaitement legitime pour un site
+# statique. Le probleme n'etait pas le fichier, c'etait le DOSSIER - et
+# aucun controle ne regardait les dossiers.
+#
+# Le defaut se repetera : chaque nouveau dossier a la racine du depot part
+# en ligne en silence, et il suffit qu'il contienne du .json, du .js ou du
+# .mjs pour passer entre les mailles. Celui-ci coupe la classe entiere.
+# Ajouter un dossier au site demande donc une ligne ici, consciemment.
+publiables='assets'
+
+intrus=$(find dist -mindepth 1 -maxdepth 1 -type d -printf '%P\n' | while read -r d; do
+  printf '%s\n' "$publiables" | tr '|' '\n' | grep -qxF "$d" || echo "$d"
+done)
+
+if [ -n "$intrus" ]; then
+  echo "ERREUR : dossier inconnu dans dist/, publication annulee." >&2
+  echo "Soit il ne doit pas partir en ligne - ajoutez un rm -rf plus haut -," >&2
+  echo "soit il est legitime : ajoutez-le a la liste 'publiables'." >&2
+  printf '  %s\n' $intrus >&2
+  exit 1
+fi
+
+# Troisieme garde-fou : une page indexable absente du sitemap.
 #
 # Il est arrive. actualites.html est restee des semaines hors du sitemap
 # alors qu'elle etait en « index, follow » et liee depuis 48 pages : le

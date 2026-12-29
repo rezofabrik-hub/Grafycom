@@ -78,15 +78,38 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
 .ph{position:relative;width:104px}
 .ph img{width:104px;height:104px;object-fit:cover;border-radius:10px;
  border:1px solid var(--filet);display:block;background:var(--fond)}
-.ph button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;padding:0;
+.ph button.x{position:absolute;top:-7px;right:-7px;width:24px;height:24px;padding:0;
  border-radius:50%;line-height:1;font-size:14px;background:var(--corail);
  border-color:var(--corail);color:#fff}
+/* L'ordre du carrousel. Deux fleches plutot qu'un glisser-deposer : au
+   doigt, sur un telephone, le glisser rate une fois sur deux. Les cibles
+   font 28 px de haut, ce qui reste cliquable sans ecraser la vignette. */
+.ph .rang{position:absolute;left:0;right:0;bottom:26px;display:flex;
+ align-items:center;justify-content:space-between;gap:2px;padding:0 3px}
+.ph .rang button{width:28px;height:28px;padding:0;border-radius:8px;
+ line-height:1;font-size:11px;background:rgba(255,255,255,.92);
+ border-color:var(--filet);color:var(--brun)}
+.ph .rang button:disabled{opacity:.3;cursor:default}
+.ph .rang span{font-size:11px;font-weight:600;color:#fff;
+ background:rgba(0,0,0,.55);border-radius:6px;padding:1px 6px;line-height:1.5}
+/* Les phrases d'attente et les comptes rendus de depot. Ils prennent
+   toute la largeur pour ne pas couper une rangee de vignettes en deux. */
+.photos .attente,.photos .rapport{flex-basis:100%;font-size:13px;
+ color:var(--taupe);line-height:1.5}
+.photos .rapport:empty{display:none}
+.photos .rapport b{color:var(--brun)}
+.depot span{font-size:10.5px;margin-top:5px;opacity:.75}
 .ph a{display:block;font-size:11.5px;color:var(--taupe);text-align:center;
  margin-top:3px;text-decoration:none}
 .ph a:hover{text-decoration:underline}
 .depot{width:104px;height:104px;border:2px dashed var(--filet);border-radius:10px;
- display:flex;align-items:center;justify-content:center;cursor:pointer;
- font-size:12.5px;color:var(--taupe);text-align:center;padding:8px}
+ /* En colonne, et non en ligne. Le compteur de places restantes est un
+    second element flex : en direction « row », il se mettait a cote du
+    texte et les deux debordaient du cadre, le « D » de Deposer coupe a
+    gauche. Vu a la capture d'ecran, pas a la relecture. */
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ cursor:pointer;font-size:12px;line-height:1.3;color:var(--taupe);
+ text-align:center;padding:8px;overflow:hidden}
 .depot:hover{border-color:var(--taupe)}
 .depot input{display:none}
 .neuve{background:var(--carte);border:1px solid var(--filet);border-radius:14px;
@@ -230,53 +253,138 @@ function dessiner(){
   L.querySelectorAll(".tete").forEach(t=>t.onclick=()=>{
     const li = t.parentElement;
     li.classList.toggle("ouvert");
-    if(li.classList.contains("ouvert")) photos(li);
+    if(li.classList.contains("ouvert")) photos(li, "publication");
   });
   L.querySelectorAll(".actions button").forEach(x=>x.onclick=(e)=>agir(e.target));
 }
-async function photos(ligne){
+// --- Photos -------------------------------------------------------
+// Le meme code sert les publications et les produits : une publication
+// porte le carrousel qui partira sur Instagram, un produit porte ses
+// photos de boutique. Seule la cible change.
+//
+// L'ORDRE COMPTE. La premiere image d'un carrousel est celle qu'on voit
+// dans le fil ; les suivantes demandent un geste. Ce n'est donc pas un
+// detail d'affichage, et il se regle ici, avec deux fleches plutot
+// qu'un glisser-deposer - qui ne marche pas au doigt sur telephone.
+// Le troisieme argument, s'il existe, est un compte rendu a afficher une
+// fois la zone reconstruite. Sans lui, le message ecrit avant le
+// rechargement etait efface par le innerHTML de dessinePhotos : un
+// fichier refuse disparaissait alors sans un mot. Trouve au navigateur,
+// pas a la relecture.
+async function photos(ligne, cible, rapport){
   const zone = ligne.querySelector("[data-photos]");
   if(!zone || zone.dataset.charge) return;
   zone.dataset.charge = "1";
   const id = ligne.dataset.id;
-  const r = await fetch("/admin/api/photos?pub=" + encodeURIComponent(id));
+  zone.innerHTML = '<span class="attente">chargement…</span>';
+  const r = await fetch("/admin/api/photos?cible=" + cible
+    + "&id=" + encodeURIComponent(id));
   if(r.status === 503){
-    zone.innerHTML = '<span style="font-size:13px;color:var(--taupe)">'
-      + "Stockage des photos pas encore activé.</span>";
+    zone.innerHTML = '<span class="attente">Stockage des photos pas encore '
+      + "activé. Les photos arriveront ici dès que le seau existera.</span>";
+    zone.dataset.charge = "";
     return;
   }
-  const d = r.ok ? await r.json() : {photos:[]};
-  dessinePhotos(zone, id, d.photos || []);
+  if(!r.ok){
+    zone.innerHTML = '<span class="attente">Lecture impossible (' + r.status + ")</span>";
+    zone.dataset.charge = "";
+    return;
+  }
+  const d = await r.json();
+  dessinePhotos(zone, cible, id, d.photos || [], d.max || 10, rapport);
 }
-function dessinePhotos(zone, id, liste){
-  const u = (c) => "/admin/api/photo?cle=" + encodeURIComponent(c);
-  zone.innerHTML = liste.map(p =>
-      '<div class="ph" data-cle="'+E(p.cle)+'"><img src="'+u(p.cle)+'" alt="">'
-      + '<button title="Retirer">&times;</button>'
-      + '<a href="'+u(p.cle)+'" download>télécharger</a></div>').join("")
-    + '<label class="depot">Déposer une photo<input type=file accept="image/*" multiple></label>';
 
-  zone.querySelectorAll(".ph button").forEach(b => b.onclick = async () => {
+function poids(n){
+  return n >= 1048576 ? (n/1048576).toFixed(1).replace(".", ",") + " Mo"
+                      : Math.max(1, Math.round(n/1024)) + " ko";
+}
+
+function dessinePhotos(zone, cible, id, liste, max, rapport){
+  const u = (c) => "/admin/api/photo?cle=" + encodeURIComponent(c);
+  const reste = max - liste.length;
+
+  zone.innerHTML = liste.map((p, i) =>
+      '<div class="ph" data-cle="' + E(p.cle) + '">'
+      + '<img src="' + u(p.cle) + '" alt="" loading="lazy">'
+      + '<button class="x" title="Retirer">&times;</button>'
+      + '<div class="rang">'
+      +   '<button data-sens="-1" title="Avancer"' + (i === 0 ? " disabled" : "") + ">&#9664;</button>"
+      +   "<span>" + (i + 1) + "</span>"
+      +   '<button data-sens="1" title="Reculer"' + (i === liste.length - 1 ? " disabled" : "") + ">&#9654;</button>"
+      + "</div>"
+      + '<a href="' + u(p.cle) + '" download title="' + E(p.nom) + '">'
+      + poids(p.octets) + "</a></div>").join("")
+    + (reste > 0
+        ? '<label class="depot">Déposer une photo'
+          + '<input type=file accept="image/*" multiple>'
+          + "<span>" + reste + (reste > 1 ? " places restantes" : " place restante") + "</span></label>"
+        : '<span class="attente">' + max + " photos, c’est le maximum d’un carrousel.</span>")
+    + '<div class="rapport"></div>';
+
+  // Le compte rendu est pose apres la reconstruction, jamais avant.
+  if(rapport) zone.querySelector(".rapport").innerHTML = rapport;
+
+  const recharge = (message) => {
+    zone.dataset.charge = "";
+    photos(zone.closest(".ligne"), cible, message);
+  };
+
+  zone.querySelectorAll(".ph .x").forEach(b => b.onclick = async () => {
     const cle = b.closest(".ph").dataset.cle;
-    await fetch("/admin/api/photo?cle=" + encodeURIComponent(cle), {method:"DELETE"});
-    zone.dataset.charge = ""; photos(zone.closest(".ligne"));
+    b.disabled = true;
+    const r = await fetch("/admin/api/photo?cle=" + encodeURIComponent(cle),
+                          {method:"DELETE"});
+    if(!r.ok){ b.disabled = false;
+      recharge("Suppression impossible (" + r.status + ")."); return; }
+    recharge("");
   });
-  zone.querySelector(".depot input").onchange = async (e) => {
+
+  // Deplacer une image : on recalcule la liste entiere et on l'envoie,
+  // plutot que d'echanger deux rangs. Le serveur ecrit le tout dans une
+  // seule transaction, donc l'ordre ne peut pas rester a moitie fait.
+  zone.querySelectorAll(".ph .rang button").forEach(b => b.onclick = async () => {
+    const cle = b.closest(".ph").dataset.cle;
+    const sens = Number(b.dataset.sens);
+    const cles = liste.map(p => p.cle);
+    const i = cles.indexOf(cle), j = i + sens;
+    if(i < 0 || j < 0 || j >= cles.length) return;
+    cles[i] = cles[j]; cles[j] = cle;
+    zone.querySelectorAll(".rang button").forEach(x => x.disabled = true);
+    const r = await fetch("/admin/api/photo/ordre", {method:"POST",
+      headers:{"Content-Type":"application/json"}, body:JSON.stringify({cles})});
+    recharge(r.ok ? "" : "Ordre non enregistré (" + r.status + ").");
+  });
+
+  const entree = zone.querySelector(".depot input");
+  if(!entree) return;
+  entree.onchange = async (e) => {
     const depot = zone.querySelector(".depot");
-    for(const f of e.target.files){
-      depot.textContent = "envoi…";
-      const r = await fetch("/admin/api/photo?pub=" + encodeURIComponent(id)
+    const fichiers = [...e.target.files];
+    const soucis = [];
+    let passees = 0;
+
+    for(let k = 0; k < fichiers.length; k++){
+      const f = fichiers[k];
+      depot.firstChild.textContent = "envoi " + (k+1) + " sur " + fichiers.length + "…";
+      const r = await fetch("/admin/api/photo?cible=" + cible
+          + "&id=" + encodeURIComponent(id)
           + "&nom=" + encodeURIComponent(f.name),
-        {method:"PUT", headers:{"Content-Type": f.type}, body: f});
-      if(!r.ok){
-        const m = await r.json().catch(()=>({}));
-        depot.textContent = m.erreur || ("échec " + r.status);
-        return;
-      }
+        {method:"PUT", body: f});
+      if(r.ok){ passees++; continue; }
+      // On ne s'arrete pas au premier refus : les suivants peuvent
+      // passer, et l'utilisateur merite de savoir lesquels ont echoue
+      // plutot que de voir disparaitre son depot en silence.
+      const m = await r.json().catch(() => ({}));
+      soucis.push(f.name + " — " + (m.erreur || "échec " + r.status));
     }
-    zone.dataset.charge = ""; photos(zone.closest(".ligne"));
+
+    recharge(soucis.length
+      ? (passees ? "<b>" + passees + " déposée" + (passees > 1 ? "s" : "") + ".</b> " : "")
+        + "Refusée" + (soucis.length > 1 ? "s" : "") + " : " + soucis.map(E).join(" · ")
+      : "");
   };
 }
+
 async function agir(bouton){
   const ligne = bouton.closest(".ligne");
   const etat = ligne.querySelector(".etat");
@@ -398,9 +506,12 @@ function dessineStock(){
       +   (p.statut!=="en-vente" ? '<button class="ok" data-faire="vente">Mettre en vente</button>' : '')
       +   (p.statut==="en-vente" ? '<button data-faire="brouillon">Retirer de la vente</button>' : '')
       +   '<button data-faire="prix">Changer le prix</button>'
+      +   '<button data-faire="photos">Photos</button>'
       +   '<button class="sup" data-faire="supprimer">Supprimer</button>'
       +   '<span class="etat"></span>'
-      + '</div></div>';
+      + '</div>'
+      + '<div class="photos" data-photos hidden></div>'
+      + '</div>';
   }
   z.innerHTML = html;
   z.querySelectorAll("button[data-faire]").forEach(b => b.onclick = () => agirStock(b));
@@ -412,6 +523,16 @@ async function agirStock(bouton){
   const etat = ligne.querySelector(".etat");
   const faire = bouton.dataset.faire;
   const produit = STOCK.find(p => p.id === id);
+
+  // Ouvrir les photos n'est pas une modification du produit : on sort
+  // avant toute requete d'ecriture.
+  if(faire === "photos"){
+    const zone = ligne.querySelector("[data-photos]");
+    zone.hidden = !zone.hidden;
+    bouton.classList.toggle("on", !zone.hidden);
+    if(!zone.hidden) photos(ligne, "produit");
+    return;
+  }
 
   let chemin = "/admin/api/produit", methode = "POST", corps = {id:id};
   if(faire === "mouvement"){
